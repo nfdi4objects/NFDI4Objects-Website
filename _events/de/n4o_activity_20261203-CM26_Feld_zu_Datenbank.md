@@ -5,8 +5,7 @@ translation_key: n4o_activity_20261203-CM26_Feld_zu_Datenbank
 title: 'Vom Feld in die Datenbank - Bring your Data(problems) and Workflows'
 excerpt: ''
 date: 2026-05-27
-event_date: 2026-12-03
-event_end_date: 2026-12-04
+event_date:
 location: Varusschlacht – Museum und Park, Venner Straße 69. D-49565 Bramsche-Kalkriese
 areas: 
 - ta1
@@ -62,7 +61,7 @@ Der Workshop findet im Rahmen des NFDI4Objects-TRAILs zu Referenzworkflows für 
 
 *Hinweis: Reise- und Übernachtungskosten können nicht übernommen werden. Anreise und Unterkunft sind selbst zu organisieren.*
 
-**Datum:** 03. - 04. Dezember 2026     
+**Datum:** Verschoben auf 2027    
 **Anmeldeschluss:** 17 August 2026      
 **Chairs:** [Fabian Riebschläger](https://www.nfdi4objects.net/persons/fabianriebschl%C3%A4ger/), [Marc Rappe](),[Jonas Abele](https://www.nfdi4objects.net/persons/jonasabele/), [Benjamin Höke](https://www.nfdi4objects.net/persons/benjaminh%C3%B6ke/), [Steffen Berger](https://www.nfdi4objects.net/persons/steffenberger/), [Julian Hollaender](https://www.nfdi4objects.net/persons/julianhollaender/), Sarah Nöcker  
 **Max. Teilnehmendenzahl:** 15        
