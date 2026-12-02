@@ -39,4 +39,3 @@ In addition to expert input and discussion, there will be time set aside for a c
     To the report on the first event
   </a>
 </div> 
-</div>

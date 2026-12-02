@@ -39,4 +39,3 @@ Neben fachlichen Impulsen und dem gemeinsamen Austausch ist Raum für eine kolla
     Zum Bericht des 1. Events
   </a>
 </div> 
-</div>
