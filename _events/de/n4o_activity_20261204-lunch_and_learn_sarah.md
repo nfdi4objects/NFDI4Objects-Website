@@ -19,4 +19,6 @@ Objekte haben Geschichten: Sie werden hergestellt und genutzt, wechseln ihre Bes
 
 Der Vortrag stellt einen in [NFDI4Objects](https://www.nfdi4objects.net/) entwickelten Ansatz zur Modellierung digitaler Objektbiografien vor. Auf Grundlage des [CIDOC CRM](https://cidoc-crm.org/) entsteht ein ereignisorientiertes Datenmodell, das heterogene Forschungs- und Sammlungsdaten zusammenführen und zugleich unterschiedliche Perspektiven, Unsicherheiten und die Herkunft von Informationen transparent abbilden soll. Anhand von Use Cases aus der Kunst- und Sammlungsforschung wird gezeigt, wie das Modell in der virtuellen Forschungsumgebung [WissKI](https://wiss-ki.eu/) umgesetzt und erprobt wird – und welche Möglichkeiten sich daraus für die vernetzte Erschließung und Erforschung von Kulturerbe ergeben.
 
+**Datum & Uhrzeit: 04. Dezember 2026, 13 Uhr**
+
 Hier sind die Zoom-Zugangsdaten, eine Anmeldung ist nicht erforderlich: [https://us02web.zoom.us/j/84286572737?pwd=VrT2D61m8S2g1CCD6QlD3qVVgy8yCL.1.](https://us02web.zoom.us/j/84286572737?pwd=VrT2D61m8S2g1CCD6QlD3qVVgy8yCL.1)

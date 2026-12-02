@@ -28,9 +28,9 @@ During the consultation period **up to and including 11 January 2027**, you can 
 
 **Click here to go directly to the post:**
 
-<br> 
 <div style="text-align:center; margin-top:20px;">
-  <a href="https://community.nfdi4objects.net/de/assemblies/commons/f/1/proposals/103"        style="display:inline-block; background:#0084ff; color:#ffffff; padding:10px 16px; text-decoration:none; border-radius:6px;">
-To the Contribution
-  </a>
-</div> 
+  <a href="https://community.nfdi4objects.net/de/assemblies/commons/f/1/proposals/103"
+     style="display:inline-block; background:#0084ff; color:#ffffff; padding:10px 16px; text-decoration:none; border-radius:6px;">
+    To the Contribution
+  </a>
+</div>

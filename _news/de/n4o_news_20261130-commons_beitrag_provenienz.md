@@ -28,9 +28,9 @@ Während der Kommentierungsphase **bis einschließlich des 11. Januar 2027** bes
 
 **Hier geht es direkt zum Beitrag:**
 
-<br> 
 <div style="text-align:center; margin-top:20px;">
-  <a href="https://community.nfdi4objects.net/de/assemblies/commons/f/1/proposals/103"        style="display:inline-block; background:#0084ff; color:#ffffff; padding:10px 16px; text-decoration:none; border-radius:6px;">
- Zum Beitrag
-  </a>
-</div> 
+  <a href="https://community.nfdi4objects.net/de/assemblies/commons/f/1/proposals/103"
+     style="display:inline-block; background:#0084ff; color:#ffffff; padding:10px 16px; text-decoration:none; border-radius:6px;">
+    Zum Beitrag
+  </a>
+</div>
