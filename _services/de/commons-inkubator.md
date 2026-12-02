@@ -1,33 +1,45 @@
 ---
 layout: service
 lang: de
-translation_key: commons-inkubator
-title: Commons Inkubator
-short_title: 'N4O-Wissenspeicher zur <strong>Entwicklung neuer, gemeinsamer Dienste</strong> und Werkzeuge durch die Community.'
+translation_key: inkubator
+title: NFDI4Objects Inkubator
+short_title: 'Der NFDI4Objects-Wissenspeicher'
 logo: /assets/images/services/n4o_inkubator_logo_500px.png
-homepage: https://commons.nfdi4objects.net/incubatormain/
-access_url: https://commons.nfdi4objects.net/incubatormain/
+homepage: https://incubator.nfdi4objects.net/en/incubatormain/
+access_url: https://incubator.nfdi4objects.net/en/incubatormain/
+organization: "hochschule-mainz-university-of-applied-sciences"
+contact_email: "kai-christian.bruhn@hs-mainz.de"
 areas:
 - ta6
 - ta7
 trails: []
-nfdi_category: training
-nfdi_service_types:
-- sus
-- quas
-permalink: /services/commons-inkubator/
+nfdi_categories: 
+- training
+- support
+lifecycle-phases:
+- planung
+- erhebung
+- verarbeitung
+- archivierung
+- datenzugang
+- nachnutzung
+- lernen-beraten
+contacts:
+- name: Kai-christian Bruhn
+- person_ref: kai-christian_bruhn
+permalink: /en/services/commons-inkubator/
 ---
 
 # Beschreibung
 
-Der **Inkubator** ist ein erster Schritt hin zu den Commons, in denen das Konsortium das Wissen zum Forschungsdatenamangement sammelt. Der Inkubator ist eine Vorstufe, in dem das Konsortium vorhandene Materialien sammelt, die bei der Erarbeitung der [Commons](../../../commons/) unterstützen. Er fungiert zudem als **Knowledge Base**, um dem Konsortium Orientierung in Diskussionen und damit **praktische Hilfe bei der Entscheidungsfindung** in der täglichen Praxis zu bieten.
+Der **Inkubator** ist ein erster Schritt hin zu den Commons, in denen das Konsortium das Wissen zum Forschungsdatenamangement sammelt. Der Inkubator ist eine Vorstufe, in dem das Konsortium vorhandene Materialien sammelt, die bei der Erarbeitung der [Commons](https://www.nfdi4objects.net/commons/) unterstützen. Er fungiert zudem als **Knowledge Base**, um dem Konsortium Orientierung in Diskussionen und damit **praktische Hilfe bei der Entscheidungsfindung** in der täglichen Praxis zu bieten.
 
 {% include blocks/image-text-grid.html
    image="/assets/images/services/n4o_website_inkubator_01.png"
    alt="Screenshot der Startseite des N4O Inkubators"
    caption="Screenshot der Startseite des N4O Inkubators von Kai-Christian Bruhn, CC0"
    text= 
-   "Der Inkubator ist ein offenes Portal, das in acht Kategorien Materialien nachweist. Alle Einträge werden konform zur NFDI CoreOntology modelliert und werden über Schlagworte zusätzlich erschlossen. Der Inkubator ist, wie die Commons auch, kein Repository sondern ein Katalog. Die Ressourcen selbst werden extern über persistente URLs vorgehalten."
+   "Der Inkubator ist ein offenes Portal, das in acht Kategorien Materialien nachweist. Alle Einträge werden konform zur NFDI CoreOntology modelliert und werden über Schlagworte zusätzlich erschlossen. Der Inkubator ist kein Repository sondern ein Katalog. Die Ressourcen selbst werden extern über persistente URLs vorgehalten."
    image_order="2"
    text_order="1"
 %}
@@ -37,7 +49,7 @@ Der Inkubator erschließt die Ressourcen über Kategorien und Tags.
 
 ### Kategorien
 
-Für eine strukturelle Erschließung der Ressourcen im Inkubator und in den Commons gelten folgende Kategorien:
+Für eine strukturelle Erschließung der Ressourcen im Inkubator gelten folgende Kategorien:
 
 * **Empfehlung**: Allgemeine Hinweise oder Best Practices für das Forschungsdatenmanagement allgemein oder bezogen auf eine bestimmte Anwendungsdomäne.
 * **Anleitung**: Detaillierte Verfahrensanweisungen oder Schritt-für-Schritt-Anleitungen für spezifische Prozesse im Forschungsdatenmanagement.

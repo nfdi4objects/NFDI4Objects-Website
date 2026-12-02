@@ -1,26 +1,38 @@
 ---
 layout: service
 lang: en
-translation_key: commons-inkubator
-title: Commons Incubator
+translation_key: inkubator
+title: Incubator
 short_title: 'N4O knowledge repository for the <strong>development of new, collaborative services</strong> and tools by the community.'
 logo: /assets/images/services/n4o_inkubator_logo_500px.png
-homepage: https://commons.nfdi4objects.net/en/incubatormain/
-access_url: https://commons.nfdi4objects.net/en/incubatormain/
+homepage: https://incubator.nfdi4objects.net/en/incubatormain/
+access_url: https://incubator.nfdi4objects.net/en/incubatormain/
+organization: "hochschule-mainz-university-of-applied-sciences"
+contact_email: "kai-christian.bruhn@hs-mainz.de"
 areas:
 - ta6
 - ta7
 trails: []
-nfdi_category: training
-nfdi_service_types:
-- sus
-- quas
+nfdi_categories: 
+- training
+- support
+lifecycle-phases:
+- planung
+- erhebung
+- verarbeitung
+- archivierung
+- datenzugang
+- nachnutzung
+- lernen-beraten
+contacts:
+- name: Kai-christian Bruhn
+- person_ref: kai-christian_bruhn
 permalink: /en/services/commons-inkubator/
 ---
 
 # Description
 
-The **Incubator** is a first step towards the commons, in which the consortium collects knowledge on research data management. The incubator is a preliminary stage in which the consortium collects existing materials that support the development of the [commons](../../../commons/). It also acts as a **knowledge base** to provide the consortium with orientation in discussions and thus **practical help in decision-making** in daily practice.
+The **Incubator** is a first step towards the commons, in which the consortium collects knowledge on research data management. The incubator is a preliminary stage in which the consortium collects existing materials that support the development of the [commons](https://www.nfdi4objects.net/en/commons/). It also acts as a **knowledge base** to provide the consortium with orientation in discussions and thus **practical help in decision-making** in daily practice.
 
 {% include blocks/image-text-grid.html
    image="/assets/images/services/n4o_website_inkubator_01.png"
