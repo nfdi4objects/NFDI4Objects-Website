@@ -3,7 +3,7 @@ layout: event
 lang: de
 translation_key: n4o_activity_20261215-CC_Experimentelle_Archäologie
 title: 'Clustertreffen des CC Experimentelle Archäologie' 
-excerpt: ''
+excerpt: 'Von 9 bis 10 Uhr'
 date: 2026-12-03
 event_date: 2026-12-15
 location: online

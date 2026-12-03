@@ -3,7 +3,7 @@ layout: event
 lang: en
 translation_key: n4o_activity_20270121-CC_Objekte_Inschriftentraeger
 title: 'Meeting of the CC Objects as information carriers' 
-excerpt: ''
+excerpt: 'from 11 a. m.'
 date: 2026-12-03
 event_date: 2027-01-21
 location: online

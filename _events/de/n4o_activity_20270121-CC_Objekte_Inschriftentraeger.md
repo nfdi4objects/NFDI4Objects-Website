@@ -3,7 +3,7 @@ layout: event
 lang: de
 translation_key: n4o_activity_20270121-CC_Objekte_Inschriftentraeger
 title: 'Treffen des CC Objekte als Informationsträger' 
-excerpt: ''
+excerpt: 'ab 11 Uhr'
 date: 2026-12-03
 event_date: 2027-01-21
 location: online
