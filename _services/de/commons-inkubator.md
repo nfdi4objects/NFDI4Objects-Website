@@ -5,8 +5,8 @@ translation_key: inkubator
 title: NFDI4Objects Inkubator
 short_title: 'Der NFDI4Objects-Wissenspeicher'
 logo: /assets/images/services/n4o_inkubator_logo_500px.png
-homepage: https://incubator.nfdi4objects.net/en/incubatormain/
-access_url: https://incubator.nfdi4objects.net/en/incubatormain/
+homepage: https://incubator.nfdi4objects.net/incubatormain/
+access_url: https://incubator.nfdi4objects.net/incubatormain/
 organization: "hochschule-mainz-university-of-applied-sciences"
 contact_email: "kai-christian.bruhn@hs-mainz.de"
 areas:
