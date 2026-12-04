@@ -27,7 +27,7 @@ lifecycle-phases:
 contacts:
 - name: Kai-christian Bruhn
 - person_ref: kai-christian_bruhn
-permalink: /en/services/commons-inkubator/
+permalink: /services/commons-inkubator/
 ---
 
 # Beschreibung
