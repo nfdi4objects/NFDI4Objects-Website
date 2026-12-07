@@ -57,6 +57,11 @@ Der Helpdesk bietet individuelle Unterstützung und Beratung zu Fragen des Forsc
   <input id="readdataprotection" type="checkbox" required>
   <label for="readdataprotection">Ich habe die <a href="https://www.dainst.org/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a> zur Kenntnis genommen</label><br><br>
 
+  <div class="hp-field" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+    <label for="website">Website</label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+  </div>
+
   <input type="submit" value="Senden">
   <input type="reset" value="Zurücksetzen">
 </form>

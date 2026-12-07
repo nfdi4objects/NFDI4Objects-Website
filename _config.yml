@@ -22,6 +22,7 @@ exclude:
   - nul
   - "**/nul"
   - venv/
+  - server/
 
 
 sass:
@@ -83,6 +84,7 @@ defaults:
 include:
   - "en"
 
-# Zammad API token: NOT configured here.
-# It is injected at build time from ENV['ZAMMAD_TOKEN'] via _plugins/env.rb
-# (see systemd unit jekyll_builder.service, EnvironmentFile=/etc/nfdi4objects/zammad.env)
+# Helpdesk-/Kommentarformulare: Endpoint des Ticket-Proxys auf unserem Server.
+# Der Zammad-API-Token liegt NUR dort (server/ticket-proxy/README.md),
+# niemals in der Website oder im Build.
+ticket_endpoint: /api/ticket

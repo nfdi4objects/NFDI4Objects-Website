@@ -56,6 +56,11 @@ The Helpdesk offers personalized support and advice on research data management 
   <input id="readdataprotection" type="checkbox" required>
   <label for="readdataprotection">I have read the <a href="https://www.dainst.org/en/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></label><br><br>
 
+  <div class="hp-field" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+    <label for="website">Website</label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+  </div>
+
   <input type="submit" value="Send">
   <input type="reset" value="Reset">
 </form>
