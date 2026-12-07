@@ -26,8 +26,8 @@ cards:
     url: "/help/"
     description: "<strong>Consulting and support</strong> for research data management questions."
   - title: "Interfaces for Heritage and Restoration Data"
-    icon: "/assets/images/services/logo-schnittstelle.png"
-    url: "/en/services/schnittstellen-zum-austausch-von-denkmal-und-restaurierungsbezogenen-daten/"
+    icon: "/assets/images/services/Briwas_Icon.png"
+    url: "/en/services/briwas/"
     description: "<strong>APIs and standardized formats</strong> for exchanging heritage and restoration-related data."
 ---
 

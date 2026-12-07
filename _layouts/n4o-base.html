@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.language }}">
+<html lang="{{ page.lang | default: site.default_lang | default: 'de' }}">
   {% include head.html %}
 <body class="bg-sand-light-img">
-  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+  <a href="#main-content" class="skip-link">{% if page.lang == "en" %}Skip to main content{% else %}Zum Hauptinhalt springen{% endif %}</a>
   {% include header.html %}
    {{ content }}
   {% include footer.html %}

@@ -219,50 +219,15 @@
       <!-- Language Switcher -->
 <div class="language-switcher">
   {% comment %}
-  Aktuelle Seite und Sprache ermitteln
-  {% endcomment %}
-  {% assign current_key = page.translation_key | default: "home" %}
-  {% assign current_lang = page.lang | default: site.default_lang | default: "de" %}
-
-  {% if current_lang == "en" %}
-    {% assign target_lang = "de" %}
-  {% else %}
-    {% assign target_lang = "en" %}
-  {% endif %}
-
-  {% comment %}
-  Alle Seiten und Collections sammeln (pages + news + events + persons + areas + ccs + twgs + trails + services + commons + oers)
-  {% endcomment %}
-  {% assign all_docs = site.pages %}
-  {% assign all_docs = all_docs | concat: site.news %}
-  {% assign all_docs = all_docs | concat: site.events %}
-  {% assign all_docs = all_docs | concat: site.persons %}
-  {% assign all_docs = all_docs | concat: site.areas %}
-  {% assign all_docs = all_docs | concat: site.ccs %}
-  {% assign all_docs = all_docs | concat: site.twgs %}
-  {% assign all_docs = all_docs | concat: site.trails %}
-  {% assign all_docs = all_docs | concat: site.services %}
-  {% assign all_docs = all_docs | concat: site.commons %}
-  {% assign all_docs = all_docs | concat: site.oers %}
-
-
-  {% comment %}
-  Passende Gegen-Seite finden (gleiche translation_key, andere Sprache)
-  {% endcomment %}
-  {% assign alt_page = nil %}
-  {% for doc in all_docs %}
-    {% if doc.translation_key == current_key and doc.lang == target_lang %}
-      {% assign alt_page = doc %}
-      {% break %}
-    {% endif %}
-  {% endfor %}
-
-  {% comment %}
+  Gegen-Seite (gleiche translation_key, andere Sprache) kommt aus
+  translation-lookup.html (bereits in head.html ausgeführt).
   Wenn keine Entsprechung gefunden → Fallback zur Sprach-Startseite
   {% endcomment %}
-  {% if alt_page and alt_page.url %}
-    {% assign target_url = alt_page.url %}
-  {% elsif target_lang == "en" %}
+  {% unless tr_lookup_done %}{% include translation-lookup.html %}{% endunless %}
+  {% assign current_lang = tr_lang %}
+  {% if tr_alt and tr_alt.url %}
+    {% assign target_url = tr_alt.url %}
+  {% elsif tr_target == "en" %}
     {% assign target_url = "/en/" %}
   {% else %}
     {% assign target_url = "/" %}
@@ -295,8 +260,8 @@
           <label for="overlay-search-input" class="sr-only">
             {% if lang == "en" %}Search{% else %}Suchen{% endif %}
           </label>
-          <input type="search" id="overlay-search-input" placeholder="{% if lang == " en" %}Type to search…{% else
-            %}Suchbegriff eingeben…{% endif %}" aria-label="{% if lang == " en" %}Search{% else %}Suchen{% endif %}"
+          <input type="search" id="overlay-search-input" placeholder="{% if lang == "en" %}Type to search…{% else
+            %}Suchbegriff eingeben…{% endif %}" aria-label="{% if lang == "en" %}Search{% else %}Suchen{% endif %}"
             autofocus>
         </form>
         <ul id="overlay-search-results" class="search-results"></ul>    

@@ -9,5 +9,5 @@ groups:
 institution: deutsches-archäologisches-institut-dai
 areas: 
 - ta5
-permalink: /persons/nadinemarcinczik/
+permalink: /persons/myrtokoukouli/
 ---

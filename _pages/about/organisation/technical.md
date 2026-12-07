@@ -2,7 +2,7 @@
 layout: page
 title: Technical Unit
 lang: de
-translation_key: steering_committee
+translation_key: technical_unit
 permalink: /about/organisation/technical/
 ---
 

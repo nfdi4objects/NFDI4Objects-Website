@@ -2,7 +2,7 @@
 layout: page
 title: Geschäftsstelle
 lang: de
-translation_key: steering_committee
+translation_key: executive_office
 permalink: /about/organisation/executive/
 ---
 

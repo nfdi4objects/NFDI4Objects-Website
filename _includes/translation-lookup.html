@@ -1,0 +1,28 @@
+{% comment %}
+  ========================================
+  ÜBERSETZUNGS-LOOKUP (einmal pro Seite)
+  ========================================
+  Sucht die Sprachversionen der aktuellen Seite anhand von translation_key
+  in allen Seiten und Collections. Wird in head.html eingebunden; header.html
+  nutzt die Ergebnisse weiter (Liquid-Variablen gelten seitenweit).
+
+  Ergebnis-Variablen:
+    tr_lang   – Sprache der aktuellen Seite ("de" / "en")
+    tr_target – die jeweils andere Sprache
+    tr_de     – deutsche Fassung (oder nil)
+    tr_en     – englische Fassung (oder nil)
+    tr_alt    – Fassung in der anderen Sprache (oder nil)
+{% endcomment %}
+{% assign tr_lang = page.lang | default: site.default_lang | default: "de" %}
+{% if tr_lang == "en" %}{% assign tr_target = "de" %}{% else %}{% assign tr_target = "en" %}{% endif %}
+{% assign tr_key = page.translation_key | default: "home" %}
+{% assign tr_docs = site.documents | where: "translation_key", tr_key %}
+{% comment %} site.pages wird von der Collection "pages" (_pages/) überdeckt;
+   site.html_pages enthält die echten Root-Seiten (index.md, en/index.md …).
+   Die _pages-Dokumente stecken bereits in site.documents. {% endcomment %}
+{% assign tr_pages = site.html_pages | where: "translation_key", tr_key %}
+{% assign tr_all = tr_pages | concat: tr_docs %}
+{% assign tr_de = tr_all | where: "lang", "de" | first %}
+{% assign tr_en = tr_all | where: "lang", "en" | first %}
+{% if tr_target == "en" %}{% assign tr_alt = tr_en %}{% else %}{% assign tr_alt = tr_de %}{% endif %}
+{% assign tr_lookup_done = true %}

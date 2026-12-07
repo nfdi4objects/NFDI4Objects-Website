@@ -28,8 +28,8 @@ cards:
     url: "/help/"
     description: "<strong>Beratung und Unterstützung</strong> für Forschungsdatenmanagment-Fragen."
   - title: "Schnittstellen für Denkmal- und Restaurierungsdaten"
-    icon: "/assets/images/services/logo-schnittstelle.png"
-    url: "/services/schnittstellen-zum-austausch-von-denkmal-und-restaurierungsbezogenen-daten/"
+    icon: "/assets/images/services/Briwas_Icon.png"
+    url: "/services/briwas/"
     description: "<strong>APIs und standardisierte Formate</strong> für den Austausch von denkmal- und restaurierungsbezogenen Daten."
 ---
 
