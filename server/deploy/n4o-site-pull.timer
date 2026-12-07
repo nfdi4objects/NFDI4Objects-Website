@@ -1,0 +1,14 @@
+[Unit]
+Description=NFDI4Objects Website: Sicherheitsnetz, falls ein Webhook verloren geht
+
+# Normalerweise startet der GitHub-Webhook n4o-site-pull.service direkt nach
+# jedem Build. Der Timer holt zusätzlich stündlich ab, falls eine
+# Webhook-Zustellung fehlschlägt.
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1h
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target

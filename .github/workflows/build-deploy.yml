@@ -1,0 +1,99 @@
+# Baut die Website mit Jekyll und veröffentlicht das Ergebnis im Branch "deploy".
+# Der Webserver holt sich den fertigen Build von dort (server/deploy/README.md).
+#
+#  - Push auf main        -> bauen + veröffentlichen
+#  - Pull Request         -> nur bauen (Test)
+#  - täglich 00:15 (MEZ)  -> neu bauen, damit "kommende Events" aktuell bleiben
+#  - manuell              -> Actions-Tab -> "Build & Deploy" -> "Run workflow"
+#
+# Der Build braucht keine Secrets (der Zammad-Token liegt nur im Ticket-Proxy).
+
+name: Build & Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "15 23 * * *"   # UTC
+  workflow_dispatch:
+
+concurrency:
+  group: build-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DEPLOY_BRANCH: deploy
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write   # nur für den Push in den deploy-Branch
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Ruby + Gems (aus Gemfile.lock, mit Cache)
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Node (für JS-Minifizierung)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Jekyll build
+        env:
+          JEKYLL_ENV: production
+          TZ: Europe/Berlin
+        run: bundle exec jekyll build --future --destination _site
+
+      - name: Suchindex prüfen (gültiges JSON)
+        run: ruby check_json_validity.rb
+
+      - name: JavaScript minifizieren
+        run: |
+          npm install --no-save --no-audit --no-fund
+          npm run minify-all
+
+      - name: Build-Infos
+        run: |
+          echo "### Build" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Dateien: $(find _site -type f | wc -l)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Größe: $(du -sh _site | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: In Branch "${{ env.DEPLOY_BRANCH }}" veröffentlichen
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          git config --global user.name  "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Letzten Stand des deploy-Branches holen (falls vorhanden),
+          # damit nur geänderte Dateien übertragen werden.
+          if git fetch --depth 1 origin "$DEPLOY_BRANCH"; then
+            git worktree add -B "$DEPLOY_BRANCH" ../deploy-wt FETCH_HEAD
+          else
+            git worktree add --orphan -b "$DEPLOY_BRANCH" ../deploy-wt
+          fi
+
+          # Build 1:1 übernehmen (gelöschte Seiten verschwinden auch im Branch).
+          # --checksum: Inhalte vergleichen, nicht nur Größe/Zeitstempel.
+          rsync -a --checksum --delete --exclude .git _site/ ../deploy-wt/
+          cd ../deploy-wt
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen – nichts zu veröffentlichen."
+            exit 0
+          fi
+          git commit -q -m "Build von ${GITHUB_SHA::8} (${GITHUB_EVENT_NAME})" \
+                        -m "Quelle: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
+          git push origin "$DEPLOY_BRANCH"
+          echo "- Veröffentlicht: \`$(git rev-parse --short HEAD)\` in \`$DEPLOY_BRANCH\`" >> "$GITHUB_STEP_SUMMARY"

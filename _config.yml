@@ -23,6 +23,16 @@ exclude:
   - "**/nul"
   - venv/
   - server/
+  # Interne Doku, Skripte und Logs – nicht Teil der Website
+  - "README*.md"
+  - "REDAKTION_*.md"
+  - "SPARQL-*.md"
+  - JS-OPTIMIZATION.md
+  - TTL-DOKUMENTATION.md
+  - build_profile.log
+  - check_json_validity.rb
+  - generate_ttl_files.py
+  - package.json
 
 
 sass:
