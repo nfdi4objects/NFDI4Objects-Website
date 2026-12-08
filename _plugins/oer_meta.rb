@@ -9,6 +9,10 @@
 #   oer_target_groups  Namen aus target_group (bzw. target_groups)
 #   oer_keywords       Namen aus keywords (bzw. keyword)
 #   oer_license        {"name", "url"} aus license
+#   entry_types        Arten für den Typ-Filter der Übersicht
+#                      (_includes/sections/entry-grid.html, type_filter=true):
+#                      Liste von {"id", "name"} aus categories; die ID kommt aus
+#                      dem Vokabular, bei unbekannten Werten aus dem Wert selbst
 #
 # Nachgeschlagen wird in _data/oer_categories.yml. Ein Wert im Front Matter
 # darf die ID oder der deutsche/englische Name sein (Groß-/Kleinschreibung und
@@ -35,6 +39,7 @@ module Jekyll
           data["oer_target_groups"] = names(list(data["target_group"], data["target_groups"]), vocab["target_groups"], lang)
           data["oer_keywords"] = names(list(data["keywords"], data["keyword"]), vocab["keywords"], lang)
           data["oer_license"] = license(list(data["license"]).first, vocab["licenses"], lang)
+          data["entry_types"] = types(list(data["categories"], data["category"]), vocab["categories"], lang)
         end
       end
 
@@ -70,6 +75,17 @@ module Jekyll
           entry = lookup(v, entries)
           entry ? entry["name_#{lang}"].to_s : v
         end.uniq
+      end
+
+      def types(values, entries, lang)
+        values.map do |v|
+          entry = lookup(v, entries)
+          if entry
+            { "id" => entry["id"].to_s, "name" => entry["name_#{lang}"].to_s }
+          else
+            { "id" => Jekyll::Utils.slugify(v), "name" => v }
+          end
+        end.uniq { |t| t["id"] }
       end
 
       def license(value, entries, lang)

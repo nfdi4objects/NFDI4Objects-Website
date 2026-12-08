@@ -1,12 +1,14 @@
 {%- comment -%}
   OER-KATALOG (/oers/, /en/oers/): alle OER der Sprache als Karten,
   gemeinsame Darstellung mit den Commons in _includes/sections/entry-grid.html.
-  Parameter (optional): lang, intro (Absatz unter der Überschrift), limit, all_url
+  Parameter (optional): lang, intro (Absatz unter der Überschrift), limit, all_url,
+  type_filter (true = zusätzlich nach Art filtern, z.B. Skript/Übung; die Arten
+  kommen aus categories, Namen aus _data/oer_categories.yml)
 {%- endcomment -%}
 {%- assign od_lang = include.lang | default: page.lang | default: "de" -%}
 {%- assign od_items = site.oers | where: "lang", od_lang -%}
 {%- if od_lang == "en" -%}
-{% include sections/entry-grid.html items=od_items lang=od_lang id="oers" title="OER Catalogue" intro=include.intro empty_text="No OER available." filter_empty_text="No learning materials of this origin." limit=include.limit all_url=include.all_url all_text="All OER" %}
+{% include sections/entry-grid.html items=od_items lang=od_lang id="oers" title="OER Catalogue" intro=include.intro type_filter=include.type_filter empty_text="No OER available." filter_empty_text="No matching learning materials." limit=include.limit all_url=include.all_url all_text="All OER" %}
 {%- else -%}
-{% include sections/entry-grid.html items=od_items lang=od_lang id="oers" title="OER-Katalog" intro=include.intro empty_text="Keine OER verfügbar." filter_empty_text="Keine Lernmaterialien dieser Herkunft." limit=include.limit all_url=include.all_url all_text="Alle OER" %}
+{% include sections/entry-grid.html items=od_items lang=od_lang id="oers" title="OER-Katalog" intro=include.intro type_filter=include.type_filter empty_text="Keine OER verfügbar." filter_empty_text="Keine passenden Lernmaterialien." limit=include.limit all_url=include.all_url all_text="Alle OER" %}
 {%- endif -%}

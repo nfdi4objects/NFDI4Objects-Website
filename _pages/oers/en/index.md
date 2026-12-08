@@ -18,4 +18,8 @@ The materials are developed and made available in collaboration with the NFDI4Ob
 
 They are based on the [FAIR-OER-Templates](https://nfdi4objects.github.io/oer-template-dokumentation/) also provided by NFDI4Objects.
 
+{% comment %}
+  Filter nach Art (Skript, Übung, …) einschalten: im Aufruf unten
+  type_filter=true ergänzen. Die Arten kommen aus "categories" der OER.
+{% endcomment %}
 {% include sections/oers-dynamic.html intro="A continuously growing collection of FAIR OER developed within NFDI4Objects can be accessed through this central catalogue." %}

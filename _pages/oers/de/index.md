@@ -17,4 +17,8 @@ Die Materialien werden in Zusammenarbeit mit dem NFDI4Objects Qualification Serv
 
 Sie basieren auf den ebenfalls von NFDI4Objects bereitgestellten [FAIR-OER-Templates](https://nfdi4objects.github.io/oer-template-dokumentation/).
 
+{% comment %}
+  Filter nach Art (Skript, Übung, …) einschalten: im Aufruf unten
+  type_filter=true ergänzen. Die Arten kommen aus "categories" der OER.
+{% endcomment %}
 {% include sections/oers-dynamic.html intro="Eine stetig anwachsende Sammlung der in NFDI4Objects entwickelten FAIR OER ist über diesen zentralen Katalog auffindbar." %}

@@ -76,3 +76,13 @@ article.card {
 [data-filter-tags][hidden] {
     display: none;
 }
+// mehrere Filterleisten übereinander (z.B. Herkunft und Art)
+.card-filter:has(+ .card-filter:not([hidden])) {
+    margin-bottom: var(--spacing-md);
+}
+.card-filter-label {
+    align-self: center;
+    min-width: 5.5rem;
+    font-weight: 700;
+    color: var(--color-blue-dark);
+}

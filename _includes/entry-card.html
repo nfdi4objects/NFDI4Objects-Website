@@ -3,12 +3,17 @@
   (_includes/sections/entry-grid.html): Datum, Titel, Autor:innen,
   Anreißer und die zugeordneten Task Areas, CCs, TWGs, TRAILs als Links.
   Parameter: item (Dokument), lang ("de"/"en")
-  entry_* kommen aus _plugins/entry_cards.rb; data-filter-tags für
-  assets/js/card-filter.js.
+  entry_* kommen aus _plugins/entry_cards.rb (entry_types bei OER aus
+  _plugins/oer_meta.rb); data-filter-tags für assets/js/card-filter.js:
+  Herkünfte ("areas", "ccs", …) und Arten mit Präfix ("type-script", …).
 {%- endcomment -%}
 {%- assign item = include.item -%}
 {%- assign ec_lang = include.lang | default: "de" -%}
 {%- assign has_image = item.teaser_image -%}
+{%- assign ec_tags = item.entry_origins | join: " " -%}
+{%- for t in item.entry_types -%}
+  {%- assign ec_tags = ec_tags | append: " type-" | append: t.id -%}
+{%- endfor -%}
 {%- if item.teaser_image_srcset -%}
   {%- comment -%} srcset: relative_url für jeden Pfad {%- endcomment -%}
   {%- assign srcset_parts = item.teaser_image_srcset | split: ", " -%}
@@ -22,7 +27,7 @@
     {%- endif -%}
   {%- endfor -%}
 {%- endif %}
-<article class="card entry-card{% if has_image %} teaser-img{% endif %}" data-filter-tags="{{ item.entry_origins | join: ' ' }}">
+<article class="card entry-card{% if has_image %} teaser-img{% endif %}" data-filter-tags="{{ ec_tags | strip }}">
   {%- if has_image %}
   <img src="{{ item.teaser_image | relative_url }}"
        {% if item.teaser_image_srcset %}srcset="{{ processed_srcset }}"
