@@ -13,4 +13,4 @@
     skos:prefLabel "3D-Annotation von Meshes mit dem Web Annotation Data Model"@de ;
     dcterms:identifier "TWG 2024.10" ;
     n4o:status "active" ;
-    dcterms:date "2026-12-08 18:39:04 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-08 19:45:15 +0100"^^xsd:date ;.

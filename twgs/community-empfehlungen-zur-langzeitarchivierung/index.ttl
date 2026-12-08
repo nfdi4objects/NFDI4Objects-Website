@@ -13,4 +13,4 @@
     skos:prefLabel "Community Empfehlungen zur Langzeitarchivierung"@de ;
     dcterms:identifier "TWG 2025.2" ;
     n4o:status "active" ;
-    dcterms:date "2026-12-08 18:39:04 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-08 19:45:15 +0100"^^xsd:date ;.

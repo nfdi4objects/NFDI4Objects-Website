@@ -39,7 +39,7 @@
   <meta property="og:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
   
   
-  <meta property="article:published_time" content="2026-12-08T18:39:04+01:00">
+  <meta property="article:published_time" content="2026-12-08T19:45:15+01:00">
   
   
   <meta name="twitter:card" content="summary_large_image">
@@ -87,7 +87,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
 <link rel="manifest" href="/assets/images/site.webmanifest">
 <link rel="alternate" type="application/atom+xml" title="NFDI4Objects – News" href="/en/feed.xml">
-  <link rel="stylesheet" href="/assets/css/n4o.css?v=202612081839">
+  <link rel="stylesheet" href="/assets/css/n4o.css?v=202612081945">
   <style>
     :root {
       --bg-image-sand-light: url('/assets/images/basic/Bg-Sandton-Hell-Backgroundimage.png');
@@ -687,8 +687,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-    
-
   
     
         
@@ -738,6 +736,8 @@ document.addEventListener("DOMContentLoaded", () => {
     
     
 
+
+  
 
   
 
@@ -810,7 +810,7 @@ document.addEventListener("DOMContentLoaded", () => {
         Upcoming events
         <span class="events-count">(5)</span>
       </h2>
-      <div class="category-tags events-filter" role="group" aria-label="Filter by event type" hidden="">
+      <div class="category-tags card-filter events-filter" data-card-filter="events-upcoming-grid" data-filter-empty="events-filter-empty" role="group" aria-label="Filter by event type" hidden="">
         <button type="button" class="category-tag btn btn-primary-outline active" data-filter="all" aria-pressed="true">
           All
         </button>
@@ -825,8 +825,8 @@ document.addEventListener("DOMContentLoaded", () => {
         </button>
       </div>
 
-      <div class="col3-grid events-upcoming-grid">
-        <article class="card event-card event-upcoming" data-event-types="CC-TWG-Treffen">
+      <div class="col3-grid events-upcoming-grid" id="events-upcoming-grid">
+        <article class="card event-card event-upcoming" data-filter-tags="CC-TWG-Treffen">
     <div class="event-card-meta">
       <span class="event-type">CC- &amp; TWG-Meetings</span>
     </div>
@@ -842,7 +842,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <p>Invitation to the last meeting of the CC 2026</p>
 </article>
 
-        <article class="card event-card event-upcoming" data-event-types="CC-TWG-Treffen">
+        <article class="card event-card event-upcoming" data-filter-tags="CC-TWG-Treffen">
     <div class="event-card-meta">
       <span class="event-type">CC- &amp; TWG-Meetings</span>
     </div>
@@ -858,7 +858,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <p>From 9 a.m. to 10 a.m.</p>
 </article>
 
-        <article class="card event-card event-upcoming" data-event-types="CC-TWG-Treffen">
+        <article class="card event-card event-upcoming" data-filter-tags="CC-TWG-Treffen">
     <div class="event-card-meta">
       <span class="event-type">CC- &amp; TWG-Meetings</span>
     </div>
@@ -874,7 +874,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <p>from 11 a. m.</p>
 </article>
 
-        <article class="card event-card event-upcoming" data-event-types="Netzwerktreffen">
+        <article class="card event-card event-upcoming" data-filter-tags="Netzwerktreffen">
     <div class="event-card-meta">
       <span class="event-type">Networking meetings</span>
     </div>
@@ -890,7 +890,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <p>relating to "vocabularies"</p>
 </article>
 
-        <article class="card event-card teaser-img event-upcoming" data-event-types="Konferenz">
+        <article class="card event-card teaser-img event-upcoming" data-filter-tags="Konferenz">
   <img src="/assets/images/activities/FORGE27_Savethedate.png" alt="Save-the-Date-Grafik der FORGE 27" loading="lazy" />
   <div class="card-content">
     <div class="event-card-meta">
@@ -906,7 +906,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </article>
 
       </div>
-      <p class="no-events events-filter-empty" hidden="">
+      <p class="no-events events-filter-empty" id="events-filter-empty" hidden="">
         No upcoming events of this type.
       </p>
     </section>
@@ -1374,7 +1374,7 @@ document.addEventListener("DOMContentLoaded", () => {
     </section>
   </div>
 </section>
-<script src="/assets/js/events-filter.js?v=202612081839" defer=""></script>
+<script src="/assets/js/card-filter.js?v=202612081945" defer=""></script>
 
 </main>
 
@@ -1468,11 +1468,11 @@ document.addEventListener("DOMContentLoaded", () => {
     </footer>
   <!-- _includes/scripts.html -->
 <!-- Core Bundle: Navigation + Accessibility (combined) -->
-<script src="/assets/js/core.js?v=202612081839"></script>
+<script src="/assets/js/core.js?v=202612081945"></script>
 
 <!-- Suche: search.js ist klein; lunr.js und der Suchindex werden erst beim
      Öffnen der Suche nachgeladen (siehe loadLunr in search.js) -->
-<script src="/assets/js/search.js?v=202612081839" defer></script>
+<script src="/assets/js/search.js?v=202612081945" defer></script>
 
 
 
