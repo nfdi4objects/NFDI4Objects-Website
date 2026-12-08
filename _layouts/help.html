@@ -16,4 +16,4 @@ layout: n4o-base
 <script>
   window.TICKET_ENDPOINT = "{{ site.ticket_endpoint | default: '/api/ticket' | relative_url }}";
 </script>
-<script src="{{ '/assets/js/ticket-form.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/ticket-form.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>
