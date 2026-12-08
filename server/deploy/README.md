@@ -83,6 +83,7 @@ Empfänger auf dem Server (`webhook_receiver.service`, gunicorn/Flask) wird durc
 
 ```bash
 # 1. Secret aus der alten Unit in eine eigene Datei verschieben (nur root lesbar)
+sudo install -d -m 755 /etc/nfdi4objects      # sudoedit legt das Verzeichnis nicht an
 sudoedit /etc/nfdi4objects/webhook.env        # Inhalt: WEBHOOK_SECRET=...
 sudo chmod 600 /etc/nfdi4objects/webhook.env
 
