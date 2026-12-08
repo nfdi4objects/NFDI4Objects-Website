@@ -13,4 +13,4 @@
     skos:prefLabel "VocFlow – Workflows für Vokabularveröffentlichung und -pflege"@de ;
     dcterms:identifier "TWG 2026.2" ;
     n4o:status "active" ;
-    dcterms:date "2026-12-08 18:25:42 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-08 18:30:38 +0100"^^xsd:date ;.

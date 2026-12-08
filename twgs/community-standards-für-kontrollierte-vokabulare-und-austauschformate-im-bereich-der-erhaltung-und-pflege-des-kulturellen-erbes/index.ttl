@@ -13,4 +13,4 @@
     skos:prefLabel "Community-Standards für kontrollierte Vokabulare und Austauschformate im Bereich der Erhaltung und Pflege des kulturellen Erbes"@de ;
     dcterms:identifier "TWG 2024.9" ;
     n4o:status "active" ;
-    dcterms:date "2026-12-08 18:25:42 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-08 18:30:38 +0100"^^xsd:date ;.
