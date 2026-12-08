@@ -1,11 +1,17 @@
+# Vokabulare für OER (_oers/*): Schlagwörter, Arten, Zielgruppen, Lizenzen
+#
+# Im Front Matter einer OER darf die ID oder der deutsche bzw. englische Name
+# stehen (Groß-/Kleinschreibung egal), z.B. "Metadaten", "metadata" oder
+# "Metadata". _plugins/oer_meta.rb ersetzt den Eintrag beim Build durch den
+# Namen in der Sprache der Seite. Unbekannte Werte erscheinen unverändert –
+# neue Begriffe deshalb hier ergänzen, damit sie übersetzt werden.
 
-# NFDI Service Categories (technisch, aus alter Website)
 keywords:
   - id: collections
     name_de: "Museen & Sammlungen"
     name_en: "Museums & Collections"
   - id: rdm
-    name_de: "Forschungsdatenmanagment"
+    name_de: "Forschungsdatenmanagement"
     name_en: "Research Data Management"
   - id: db
     name_de: "Datenbanken"
@@ -13,22 +19,39 @@ keywords:
   - id: archiv
     name_de: "Archive"
     name_en: "Archives"
-  - id: reuse 
+  - id: archiving
+    name_de: "Archivierung"
+    name_en: "Archiving"
+  - id: reuse
     name_de: "Nachnutzung"
     name_en: "Reuse"
   - id: metadata
     name_de: "Metadaten"
     name_en: "Metadata"
-  - id:
+  - id: metadata-types
+    name_de: "Metadatentypen"
+    name_en: "Metadata types"
+  - id: spreadsheets
+    name_de: "Tabellendateien"
+    name_en: "Spreadsheet files"
+  - id: xml
+    name_de: "XML"
+    name_en: "XML"
 
+# Art des Lernmaterials
 categories:
   - id: collections
     name_de: "Museen & Sammlungen"
     name_en: "Museums & Collections"
   - id: rdm
-    name_de: "Forschungsdatenmanagment"
+    name_de: "Forschungsdatenmanagement"
     name_en: "Research Data Management"
-
+  - id: script
+    name_de: "Skript"
+    name_en: "Script"
+  - id: exercise
+    name_de: "Übung"
+    name_en: "Exercise"
 
 target_groups:
   - id: researchers
@@ -37,27 +60,27 @@ target_groups:
 
 licenses:
   - id: cc0
-    name_de: "CC0"
-    name_en: "CC0"
+    name_de: "CC0 1.0"
+    name_en: "CC0 1.0"
     url_en: "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
     url_de: "https://creativecommons.org/publicdomain/zero/1.0/deed.de"
   - id: cc-by
-    name_de: "CC BY"
-    name_en: "CC BY"
+    name_de: "CC BY 4.0"
+    name_en: "CC BY 4.0"
     url_en: "https://creativecommons.org/licenses/by/4.0/deed.en"
     url_de: "https://creativecommons.org/licenses/by/4.0/deed.de"
   - id: cc-by-sa
-    name_de: "CC BY-SA"
-    name_en: "CC BY-SA"
+    name_de: "CC BY-SA 4.0"
+    name_en: "CC BY-SA 4.0"
     url_en: "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
     url_de: "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
   - id: cc-by-nc
-    name_de: "CC BY-NC"
-    name_en: "CC BY-NC"
-    url_en: "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
-    url_de: "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+    name_de: "CC BY-NC 4.0"
+    name_en: "CC BY-NC 4.0"
+    url_en: "https://creativecommons.org/licenses/by-nc/4.0/deed.en"
+    url_de: "https://creativecommons.org/licenses/by-nc/4.0/deed.de"
   - id: cc-by-nc-sa
-    name_de: "CC BY-NC-SA"
-    name_en: "CC BY-NC-SA"
+    name_de: "CC BY-NC-SA 4.0"
+    name_en: "CC BY-NC-SA 4.0"
     url_en: "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en"
     url_de: "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de"

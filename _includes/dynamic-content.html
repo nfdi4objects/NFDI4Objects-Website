@@ -725,28 +725,60 @@ Unterstützte Collections:
 {%- comment -%} === OERs === {%- endcomment -%}
 {%- if page.collection == "oers" -%}
 
-  {%- comment -%} Link-Button wenn URL im Front Matter {%- endcomment -%}
+  {%- comment -%} Button zum Lernmaterial, wenn URL im Front Matter {%- endcomment -%}
   {%- if page.link_url -%}
-    {%- assign link_text = "Link" -%}
+    {%- if current_lang == "en" -%}
+      {%- assign link_text = "Open learning material" -%}
+    {%- else -%}
+      {%- assign link_text = "Lernmaterial öffnen" -%}
+    {%- endif -%}
     {%- if page.link_pages -%}
       {%- assign link_text = link_text | append: " " | append: page.link_pages -%}
     {%- endif -%}
-    <h2 class="text-center size-sm">
-      {%- if current_lang == "de" -%}
-        Link zu {{ page.title }}
-      {%- else -%}
-        Link to {{ page.title }}
-      {%- endif -%}
-    </h2>
-    {%- include cta-button.html text=link_text url=page.link_url style="primary" new_window=true -%}
+    <div class="cta-row">
+      {%- include cta-button.html wrapper=false text=link_text url=page.link_url style="primary" new_window=true -%}
+    </div>
   {%- endif -%}
 
-  {%- comment -%}
-    Hinweis: OER Keywords werden
-    jetzt im oers-infobox.html oben auf der Seite angezeigt.
-  {%- endcomment -%}
-
   {% include authors-list.html authors=page.authors %}
+
+  {%- comment -%}
+    Art, Zielgruppe, Schlagwörter, Lizenz und Datum in einem Abschnitt;
+    oer_* kommen aus _plugins/oer_meta.rb (übersetzt über _data/oer_categories.yml)
+  {%- endcomment -%}
+  {%- if page.oer_categories.size > 0 or page.oer_target_groups.size > 0 or page.oer_keywords.size > 0 or page.oer_license or page.date -%}
+  <section class="oer-about space-md">
+    <h3 class="arrow arrow-left">{% if current_lang == "en" %}About this learning material{% else %}Über dieses Lernmaterial{% endif %}</h3>
+    <dl class="meta-list">
+      {%- if page.oer_categories.size > 0 %}
+      <dt>{% if current_lang == "en" %}Type{% else %}Art{% endif %}</dt>
+      <dd>{{ page.oer_categories | join: ", " }}</dd>
+      {%- endif %}
+      {%- if page.oer_target_groups.size > 0 %}
+      <dt>{% if current_lang == "en" %}{% if page.oer_target_groups.size > 1 %}Target groups{% else %}Target group{% endif %}{% else %}{% if page.oer_target_groups.size > 1 %}Zielgruppen{% else %}Zielgruppe{% endif %}{% endif %}</dt>
+      <dd>{{ page.oer_target_groups | join: ", " }}</dd>
+      {%- endif %}
+      {%- if page.oer_keywords.size > 0 %}
+      <dt>{% if current_lang == "en" %}Keywords{% else %}Schlagwörter{% endif %}</dt>
+      <dd>{{ page.oer_keywords | join: ", " }}</dd>
+      {%- endif %}
+      {%- if page.oer_license %}
+      <dt>{% if current_lang == "en" %}License{% else %}Lizenz{% endif %}</dt>
+      <dd>
+        {%- if page.oer_license.url -%}
+        <a href="{{ page.oer_license.url }}" target="_blank" rel="noopener license">{{ page.oer_license.name }}</a>
+        {%- else -%}
+        {{ page.oer_license.name }}
+        {%- endif -%}
+      </dd>
+      {%- endif %}
+      {%- if page.date %}
+      <dt>{% if current_lang == "en" %}Date{% else %}Datum{% endif %}</dt>
+      <dd><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if current_lang == "en" %}{{ page.date | date: "%-m/%-d/%Y" }}{% else %}{{ page.date | date: "%-d. %-m. %Y" }}{% endif %}</time></dd>
+      {%- endif %}
+    </dl>
+  </section>
+  {%- endif -%}
 
   {%- comment -%} Task Areas (task_areas oder areas) {%- endcomment -%}
   {%- if page.task_areas -%}
@@ -848,112 +880,6 @@ Unterstützte Collections:
       {%- endfor -%}
     </div>
   </section>
-  {%- endif -%}
-
-  {%- comment -%} Keywords {%- endcomment -%}
-  {%- assign keyword_ids = page.keywords | default: page.keyword -%}
-  {%- if keyword_ids -%}
-    {%- assign keyword_count = 0 -%}
-    {%- for k in keyword_ids -%}{%- assign keyword_count = keyword_count | plus: 1 -%}{%- endfor -%}
-    {%- if keyword_count > 0 -%}
-    <section class="taxonomy-section space-md">
-      <h3 class="arrow arrow-left">
-        {% if current_lang == "en" %}
-          {% if keyword_count > 1 %}Keywords{% else %}Keyword{% endif %}
-        {% else %}
-          {% if keyword_count > 1 %}Keywords{% else %}Keyword{% endif %}
-        {% endif %}
-      </h3>
-      <div class="keyword-badges">
-        {%- for keyword_id in keyword_ids -%}
-          {%- assign keyword_data = site.data.oer_categories.keywords | where: "id", keyword_id | first -%}
-          {%- if keyword_data -%}
-            <span class="info-badge info-badge--keyword"><strong>{% if current_lang == "en" %}{{ keyword_data.name_en }}{% else %}{{ keyword_data.name_de }}{% endif %}</strong></span>
-          {%- else -%}
-            <span class="info-badge info-badge--keyword"><strong>{{ keyword_id }}</strong></span>
-          {%- endif -%}
-          {% unless forloop.last %}, {% endunless %}
-        {%- endfor -%}
-      </div>
-    </section>
-    {%- endif -%}
-  {%- endif -%}
-
-  {%- comment -%} Kategorien {%- endcomment -%}
-  {%- assign category_ids = page.categories | default: page.category -%}
-  {%- if category_ids -%}
-    {%- assign category_count = 0 -%}
-    {%- for c in category_ids -%}{%- assign category_count = category_count | plus: 1 -%}{%- endfor -%}
-    {%- if category_count > 0 -%}
-    <section class="taxonomy-section space-md">
-      <h3 class="arrow arrow-left">
-        {% if current_lang == "en" %}
-          {% if category_count > 1 %}Categories{% else %}Category{% endif %}
-        {% else %}
-          {% if category_count > 1 %}Kategorien{% else %}Kategorie{% endif %}
-        {% endif %}
-      </h3>
-      <div class="category-badges">
-        {%- for category_id in category_ids -%}
-          {%- assign category_data = site.data.oer_categories.categories | where: "id", category_id | first -%}
-          {%- if category_data -%}
-            <span class="info-badge info-badge--category"><strong>{% if current_lang == "en" %}{{ category_data.name_en }}{% else %}{{ category_data.name_de }}{% endif %}</strong></span>
-          {%- else -%}
-            <span class="info-badge info-badge--category"><strong>{{ category_id }}</strong></span>
-          {%- endif -%}
-          {% unless forloop.last %}, {% endunless %}
-        {%- endfor -%}
-      </div>
-    </section>
-    {%- endif -%}
-  {%- endif -%}
-
-  {%- comment -%} Zielgruppen {%- endcomment -%}
-  {%- assign target_group_ids = page.target_groups | default: page.target_group -%}
-  {%- if target_group_ids -%}
-    {%- assign target_group_count = 0 -%}
-    {%- for tg in target_group_ids -%}{%- assign target_group_count = target_group_count | plus: 1 -%}{%- endfor -%}
-    {%- if target_group_count > 0 -%}
-    <section class="taxonomy-section space-md">
-      <h3 class="arrow arrow-left">
-        {% if current_lang == "en" %}
-          {% if target_group_count > 1 %}Target Groups{% else %}Target Group{% endif %}
-        {% else %}
-          {% if target_group_count > 1 %}Zielgruppen{% else %}Zielgruppe{% endif %}
-        {% endif %}
-      </h3>
-      <div class="target-group-badges">
-        {%- for tg_id in target_group_ids -%}
-          {%- assign tg_data = site.data.oer_categories.target_groups | where: "id", tg_id | first -%}
-          {%- if tg_data -%}
-            <span class="info-badge info-badge--target-group"><strong>{% if current_lang == "en" %}{{ tg_data.name_en }}{% else %}{{ tg_data.name_de }}{% endif %}</strong></span>
-          {%- else -%}
-            <span class="info-badge info-badge--target-group"><strong>{{ tg_id }}</strong></span>
-          {%- endif -%}
-          {% unless forloop.last %}, {% endunless %}
-        {%- endfor -%}
-      </div>
-    </section>
-    {%- endif -%}
-  {%- endif -%}
-
-  {%- comment -%} Lizenz {%- endcomment -%}
-  {%- if page.license -%}
-    {%- assign license_data = site.data.oer_categories.licenses | where: "id", page.license | first -%}
-    <section class="taxonomy-section space-md">
-      <h3 class="arrow arrow-left">
-        {% if current_lang == "en" %}License{% else %}Lizenz{% endif %}
-      </h3>
-      <div class="license-badges">
-        {%- if license_data -%}
-          <a href="{% if current_lang == "en" %}{{ license_data.url_en }}{% else %}{{ license_data.url_de }}{% endif %}" target="_blank" rel="noopener noreferrer" class="license-link">
-            <strong>{% if current_lang == "en" %}{{ license_data.name_en }}{% else %}{{ license_data.name_de }}{% endif %}</strong>
-          </a>
-        {%- else -%}
-          <strong>{{ page.license }}</strong>
-        {%- endif -%}
-      </div>
-    </section>
   {%- endif -%}
 
   {% include ttl-download-button.html %}

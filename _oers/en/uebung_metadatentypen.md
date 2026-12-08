@@ -4,8 +4,7 @@ date: 2025-09-21
 title: "Exercise on different types of metadata"
 excerpt: This module contains exercises on different types of metadata. Using datasets from the Archaeology Data Service, the metadata associated with various files are examined. The exercises explain the different types of metadata used to describe a dataset and compare metadata across different datasets.
 link_url: https://nfdi4objects.github.io/oer-uebung-metadatentypen/
-license: 
- - CC BY
+license: cc-by
 keywords: 
  - Metadaten
  - Metadatentypen
