@@ -26,7 +26,7 @@ permalink: /en/services/re3dragon/
 
 Responsible persons: Florian Thiery (LEIZA) / Allard W. Mees (LEIZA)
 
-The **FAIRification Research Tool** [re3dragon]((https://doi.org/10.32028/Groma-Issue-7-2022-2429)) (REsearch REsource REgistry for DataDragons) provides an **online catalogue of Linked Open Data (LOD) resources** (e.g., **controlled vocabularies, gazetteers**). These online resources can be searched using the re3dragon research tool, and the results are output in the standardised JSKOS format as RDF to ensure FAIR data accessibility.
+The **FAIRification Research Tool** [re3dragon](https://doi.org/10.32028/Groma-Issue-7-2022-2429) (REsearch REsource REgistry for DataDragons) provides an **online catalogue of Linked Open Data (LOD) resources** (e.g., **controlled vocabularies, gazetteers**). These online resources can be searched using the re3dragon research tool, and the results are output in the standardised JSKOS format as RDF to ensure FAIR data accessibility.
 
 The **Open Source tool** [re3dragon](https://tools.leiza.de/re3dragon/) pursues two main objectives:
 

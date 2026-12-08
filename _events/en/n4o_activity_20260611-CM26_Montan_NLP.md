@@ -22,5 +22,5 @@ In this workshop, we will provide an introductory overview of NLP methods and th
 
 **Date:** to be announced (expected in October/November 2026)  
 **Chairs:** Ilirian Ibrahimi  
-**Contact:** [jan.sessing@Bergbaumuseum.de](jan.sessing@Bergbaumuseum.de)  
+**Contact:** [jan.sessing@Bergbaumuseum.de](mailto:jan.sessing@Bergbaumuseum.de)  
 **Zoom:** [https://thga-de.zoom-x.de/j/63144280926?pwd=aZpax6uszacQfVGh0kylx86kscq3YX.1](https://thga-de.zoom-x.de/j/63144280926?pwd=aZpax6uszacQfVGh0kylx86kscq3YX.1)

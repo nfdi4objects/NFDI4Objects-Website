@@ -1,7 +1,7 @@
 ---
 layout: person
 title: Eduoard Grigwoski
-lang: deen
+lang: en
 translation_key: eduoardgrigwoski
 image: /assets/images/persons/n4o_website_person_grey.png
 groups:

@@ -38,7 +38,7 @@ Die Terminübersicht ist [hier](https://www.nfdi.de/humanitiesnfdi/) zu finden.
 
  **NFDI4Memory** [Helpdesk](https://4memory.de/unterstuetzung/offene-sprechstunde)       
 
- **NFDI4Objects:** [Helpdesk](https://www.nfdi4objects.net/portal/helpdesk/)       
+ **NFDI4Objects:** [Helpdesk](/help/)       
 
  **Text+:** [Helpdesk](https://text-plus.org/helpdesk/)
 

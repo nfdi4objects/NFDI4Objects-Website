@@ -1,0 +1,10 @@
+---
+layout: organisation-group-ttl
+permalink: /about/organisation/executive/index.ttl
+group: executive
+lang: de
+title_de: "Geschäftsstelle"
+title_en: "Executive Office"
+description_de: "Die Geschäftsstelle von NFDI4Objects"
+description_en: "The Executive Office of NFDI4Objects"
+---

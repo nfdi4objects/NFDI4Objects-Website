@@ -26,7 +26,7 @@ style="width:75%; display:block; margin:auto;">
 
 **Das Programm für das virtuelle Event und weitere Neuigkeiten zur Workshopreihe finden Sie hier:**
 
-<a href="https://www.nfdi4objects.net/events/n40_activity_20260612-CM2026/" style="
+<a href="/events/n4o_activity_20260612-CM2026/" style="
   background:#13294b;
   color:white;
   padding:10px 16px;

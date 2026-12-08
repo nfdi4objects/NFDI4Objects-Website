@@ -16,7 +16,7 @@ ccs:
 twgs: []
 event_type: 
 - Workshop
-permalink: /events/n4o_activity_20260818-CM26-RS_Wikidata/ 
+permalink: /events/n4o_activity_20260818-CM26-RS_Wikidata/
 registration_url: 'https://terminplaner6.dfn.de/b/1439bb751afd1e9fc42ebc30069eb685-1762199'
 ---
 Forschungssoftware ist ein wesentlicher Bestandteil moderner wissenschaftlicher Praxis, bleibt jedoch häufig schwer auffindbar und nur lose mit Publikationen, Forschungsdaten und Personen verknüpft. Wikidata bietet als offene, kollaborativ gepflegte Wissensbasis eine niedrigschwellige Möglichkeit, Forschungssoftware sichtbar zu machen, mit Normdaten und Publikationen zu verbinden und damit insbesondere das "F" (Findable) der FAIR4RS-Prinzipien praktisch umzusetzen. Dieser zweistündige Online-Editathon der NFDI4Objects-Community-Cluster "Semantic Modelling & Linked Open Data" und "Research Software Engineering" richtet sich an Forschende und Softwareentwickelnde. Vorkenntnisse in semantischer Modellierung und in Wikidata sind sehr wünschenswert. Gemeinsam schauen wir uns an, wie Software-Einträge in Wikidata strukturiert werden und wie sich Software mit Publikationen, zugehörigen Forschungsdaten, Personen und Institutionen verknüpfen lässt. Anschließend zeigen wir, wie diese Verknüpfungen über SPARQL abgefragt und mit Scholia visualisiert werden können, etwa um Software-Publikations-Netzwerke und Nutzungskontexte sichtbar zu machen. Begleitend wird ein Quarto-basiertes OER bereitgestellt, das die Inhalte, Beispielabfragen und Editier-Workflows zum Nacharbeiten und Wiederverwenden bündelt.  

@@ -23,5 +23,5 @@ In diesem Workshop geben wir eine erste Einführung in NLP-Methoden und deren Gr
 
 **Datum:** noch bekannt zu geben (vorraussichtlich Oktober/ November 2026)  
 **Chairs:** Ilirian Ibrahimi  
-**Kontakt:** [jan.sessing@Bergbaumuseum.de](jan.sessing@Bergbaumuseum.de)  
+**Kontakt:** [jan.sessing@Bergbaumuseum.de](mailto:jan.sessing@Bergbaumuseum.de)  
 **Zoom:** [https://thga-de.zoom-x.de/j/63144280926?pwd=aZpax6uszacQfVGh0kylx86kscq3YX.1](https://thga-de.zoom-x.de/j/63144280926?pwd=aZpax6uszacQfVGh0kylx86kscq3YX.1)

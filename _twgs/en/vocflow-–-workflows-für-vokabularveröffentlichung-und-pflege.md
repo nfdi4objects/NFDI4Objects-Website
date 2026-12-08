@@ -56,7 +56,7 @@ The results of the working group will be made openly available under a *Creative
 
 ## Contact:
 
-If you have any questions or are interested in working with us, please contact the two chairs of the TWG, [](<>)[Dr. Michael Markert](/_persons/en/michaelmarkert.md) (Verbundzentrale des GBV) and [Anja Gerber](/_persons/en/anjagerber.md)  (Klassik Stiftung Weimar).
+If you have any questions or are interested in working with us, please contact the two chairs of the TWG, [](<>)[Dr. Michael Markert](/en/persons/michaelmarkert/) (Verbundzentrale des GBV) and [Anja Gerber](/en/persons/anjagerber/)  (Klassik Stiftung Weimar).
 
 Further Information can be found at: 
 <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:20px 0;">

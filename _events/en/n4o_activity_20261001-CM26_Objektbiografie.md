@@ -32,6 +32,6 @@ Due to its participatory nature, the workshop has a very limited number of place
 
 **Date & time:** 6 November 2026, 9.30 am – 3 pm (with a break from 12 noon to 1 pm)
 
-**Registration:** We require a letter of motivation in which you briefly describe your experience in the fields of digital provenance research and data modelling. Please also mention which use cases you would bring to the workshop. Please email your letter of motivation by 15 September 2026 to [anja.gerber@klassik-stiftung.de](anja.gerber@klassik-stiftung.de) and [sarah.wagner@fau.de](sarah.wagner@fau.de).
+**Registration:** We require a letter of motivation in which you briefly describe your experience in the fields of digital provenance research and data modelling. Please also mention which use cases you would bring to the workshop. Please email your letter of motivation by 15 September 2026 to [anja.gerber@klassik-stiftung.de](mailto:anja.gerber@klassik-stiftung.de) and [sarah.wagner@fau.de](mailto:sarah.wagner@fau.de).
 
 **End of Registration:** 31. August 2026

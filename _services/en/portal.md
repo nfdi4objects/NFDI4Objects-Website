@@ -5,8 +5,8 @@ translation_key: portal
 title: NFDI4Objects Portal
 short_title: 'Central <strong>information portal</strong> for NFDI4Objects services and resources.'
 logo: /assets/images/services/n4o_portal_logo_500px.png
-homepage: https://nfdi4objects.net/portal/en/
-access_url: https://nfdi4objects.net/portal/en/
+homepage: https://www.nfdi4objects.net/en/
+access_url: https://www.nfdi4objects.net/en/
 areas:
 - ta7
 - ta6

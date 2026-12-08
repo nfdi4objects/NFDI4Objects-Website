@@ -15,11 +15,11 @@ ccs:
 twgs: []
 event_type: 
 - Konferenz
-permalink: de/events/n4o_activity_20261126-FAU-Sarah_Wagner_Ground_Truth/
+permalink: /events/n4o_activity_20261126-FAU-Sarah_Wagner_Ground_Truth/
 ---
 Am 26. und 27. November 2026 findet im Deutschen Museum die Tagung „Ground Truth? Museen, Maschinen und die Ordnung des Wissens“ statt. Sie fragt danach, wie museales Wissen entsteht, geordnet und in digitalen Systemen weiterverarbeitet wird, und welche Rolle dabei Künstliche Intelligenz, Wissensgraphen, Klassifikationen und historische Wissensordnungen spielen.
 
-[Sarah Wagner](/_persons/de/sarahwagner.md) (FAU Competence Center for Research Data and Information, FAU CDI | NFDI4Objects) stellt in der Postersession am 26. November, die durch kurze Lightning Talks eingeleitet wird, das Poster „Wie entsteht Ground Truth? Perspektivität und Informationsprovenienz in der NFDI4Objects-Objektbiografie“ vor.
+[Sarah Wagner](/persons/sarahwagner/) (FAU Competence Center for Research Data and Information, FAU CDI | NFDI4Objects) stellt in der Postersession am 26. November, die durch kurze Lightning Talks eingeleitet wird, das Poster „Wie entsteht Ground Truth? Perspektivität und Informationsprovenienz in der NFDI4Objects-Objektbiografie“ vor.
 
 ### Worum es geht
 

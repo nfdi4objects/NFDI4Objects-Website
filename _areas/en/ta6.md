@@ -16,7 +16,7 @@ Task Area 6 Qualification, Integration and Harmonisation combines two central as
 
 * We are developing a competence framework for research data management in the subject area of NFDI4Objects, which is to be integrated into curricula and from which qualification profiles for RDM employees will be derived. 
 * Together with the other task areas, we are developing [FAIR Open Educational Resources (OER)](https://zenodo.org/records/8114314) for our community and, together with the community, we are developing standards for OER in the subject area of NFDI4Objects. [Existing teaching materials on RDM](https://commons.nfdi4objects.net/en/incubator/?category=open-educational-resource) are collected as preparation in the NFDI4Objects [incubator](https://commons.nfdi4objects.net/en/incubatormain/).
-* We regularly offer workshops, training courses and teaching formats and promote the exchange of information on qualification measures in research data management. You can find our Qualification service [here](https://www.nfdi4objects.net/en/portal/services/nfdi4objects-qualification/)
+* We regularly offer workshops, training courses and teaching formats and promote the exchange of information on qualification measures in research data management. You can find our Qualification service [here](/en/services/nfdi4objects-qualification/)
 
 **Harmonization & integration**
 

@@ -22,4 +22,4 @@ permalink: /en/twgs/twg_arbodat/
 This TWG is still in preparation. 
 
 
-Here you will soon find all information about the TWG . If you are curious and interested in participating in our TWG, please contact the staff of [Task Area 3](/_areas/en/ta3.md)).
+Here you will soon find all information about the TWG . If you are curious and interested in participating in our TWG, please contact the staff of [Task Area 3](/en/areas/ta3/)).

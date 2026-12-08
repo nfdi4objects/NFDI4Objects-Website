@@ -27,7 +27,7 @@ permalink: /ccs/cc_data_capture_and_creation/
 
 Das Community Cluster besteht aus einer Gruppe von Experten, die sich mit der Generierung, Sammlung und Beschreibung von Daten aus technischer Sicht beschäftigen, um diese für den Knowledge Graph vorzubereiten. Der Schwerpunkt liegt hierbei auf der Optimierung von Prozessen zur Datenerfassung, der Standardisierung von Datenformaten und deren Dokumentation. Darüber hinaus werden die Möglichkeiten und die Notwendigkeit einer automatischen Datenvalidierung analysiert. Auch die Vor- und Nachteile verschiedener Datenformate im Hinblick auf Kriterien der Datenintegrität, Langzeitarchivierung, Zugänglichkeit und Interoperabilität werden analysiert. Durch die Kooperation von Experten mit sich ergänzenden Kompetenzen können ein breites Spektrum an Wissen abgedeckt und fundierte Lösungen für komplexe Herausforderungen entwickelt werden. 
 
-Eine enge Zusammenarbeit mit der TWG „[N4O Object Core Metadata Profile (OCMDP) & Material Cultural Heritage Crosswalk Ontology (MaCHeCO)](https://www.nfdi4objects.net/portal/twgs/twg2024-1_omds_oo/)“ wird durch die gemeinsame Teilnahme der Vorsitzenden und Mitglieder beider Gruppen gewährleistet. 
+Eine enge Zusammenarbeit mit der TWG „[N4O Object Core Metadata Profile (OCMDP) & Material Cultural Heritage Crosswalk Ontology (MaCHeCO)](/twgs/twg2024-1_omds_oo/)“ wird durch die gemeinsame Teilnahme der Vorsitzenden und Mitglieder beider Gruppen gewährleistet. 
 
 ## Kontakt:
 
@@ -39,7 +39,7 @@ Das Cluster im N4O Community Hub: <https://community.nfdi4objects.net/assemblies
 
 ### Chairs:
 
-[Frank Dührkohp, Verbundzentrale des GBV](/_persons/de/frank_duehrkohp.md)
+[Frank Dührkohp, Verbundzentrale des GBV](/persons/frank_duehrkohp/)
 [Nachricht an Frank Dührkohp schreiben](https://www.gbv.de/kontakt/sendmessageform?mto=Frank%20Duehrkohp)
 
-[Anja Gerber, Klassik Stiftung Weimar](/_persons/de/anjagerber.md)
+[Anja Gerber, Klassik Stiftung Weimar](/persons/anjagerber/)

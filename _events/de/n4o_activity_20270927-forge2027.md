@@ -16,7 +16,7 @@ ccs:
 twgs: []
 event_type: 
 - Konferenz
-permalink: de/events/n4o_activity_20270927-forge2027/
+permalink: /events/n4o_activity_20270927-forge2027/
 ---
 
 

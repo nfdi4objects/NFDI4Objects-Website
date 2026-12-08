@@ -23,4 +23,4 @@ permalink: /twgs/twg_arbodat/
 Diese TWG befindet sich noch in Vorbereitung. 
 
 
-Hier finden Sie schon bald alle Informationen rund um die TWG ArboDat+. Wenn Sie neugierig sind und Interesse an der Mitarbeit in unserer TWG  haben,  melden Sie sich gerne bei den Verantwortlichen aus [Task Area 3](/_areas/de/ta3.md).
+Hier finden Sie schon bald alle Informationen rund um die TWG ArboDat+. Wenn Sie neugierig sind und Interesse an der Mitarbeit in unserer TWG  haben,  melden Sie sich gerne bei den Verantwortlichen aus [Task Area 3](/areas/ta3/).
