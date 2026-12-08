@@ -1,5 +1,5 @@
 /**
- * NFDI4Objects – Filter für "Demnächst" auf /events/all/
+ * NFDI4Objects – Filter für "Demnächst" auf /events/
  * Blendet Karten aus, deren data-event-types den gewählten Typ nicht enthält.
  * Ohne JavaScript bleibt die Filterleiste verborgen und alle Karten sichtbar.
  */

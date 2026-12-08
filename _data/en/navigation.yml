@@ -63,12 +63,7 @@ main:
   - title: "News"
     url: "/en/news/"
   - title: "Events"
-    url: "#"
-    children:
-      - title: "All Events"
-        url: "/en/events/all/"
-      - title: "Workshops"
-        url: "/en/events/workshops/"
+    url: "/en/events/"
   - title: "Help & Contact"
     url: "#"
     children:

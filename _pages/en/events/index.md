@@ -3,7 +3,7 @@ layout: n4o-base
 title: "All Events"
 description: "Upcoming and past NFDI4Objects events: workshops, conferences, networking meetings, Community Cluster and TWG meetings, consultation hours and action days."
 lang: en
-permalink: /en/events/all/
+permalink: /en/events/
 translation_key: events-overview
 ---
 
