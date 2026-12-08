@@ -130,17 +130,23 @@
 
 // Karten der Übersichten (Commons, OER, Angebote): _includes/entry-card.html
 .entry-card {
+   // Logo als Bild oben auf der Karte (wie das Teaser-Bild der
+   // Veranstaltungen): weißes Band über die volle Breite, in dem Logos mit
+   // weißem Hintergrund aufgehen; Seitenverhältnis wie Teaser-Grafiken
    .entry-card-logo {
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 8rem;
-      margin-bottom: var(--spacing-md);
+      aspect-ratio: 2 / 1;
+      padding: var(--spacing-md) var(--spacing-lg);
+      background-color: var(--color-white);
+      border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
 
       img {
-         max-width: 100%;
-         max-height: 100%;
+         width: 100%;
+         height: 100%;
          object-fit: contain;
+         border-radius: 0;
       }
    }
    h2 {

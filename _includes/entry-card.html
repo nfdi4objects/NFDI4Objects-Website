@@ -2,7 +2,8 @@
   Gemeinsame Karte für die Übersichten von Commons, OER
   (_includes/sections/entry-grid.html) und Angeboten
   (_includes/sections/services-overview.html), von oben nach unten:
-  Logo (logo, nur Angebote), Datum, Titel, Autor:innen bzw. Organisationen,
+  Bild oben bündig wie bei den Veranstaltungen (teaser_image, sonst logo auf
+  weißem Band – Angebote), Datum, Titel, Autor:innen bzw. Organisationen,
   Anreißer und die zugeordneten Task Areas, CCs, TWGs, TRAILs als Links.
   Was ein Eintrag nicht hat, entfällt.
   Parameter: item (Dokument), lang ("de"/"en")
@@ -14,6 +15,7 @@
 {%- assign item = include.item -%}
 {%- assign ec_lang = include.lang | default: "de" -%}
 {%- assign has_image = item.teaser_image -%}
+{%- if has_image or item.logo -%}{%- assign has_media = true -%}{%- else -%}{%- assign has_media = false -%}{%- endif -%}
 {%- assign ec_tags = item.entry_origins | join: " " -%}
 {%- for t in item.entry_types -%}
   {%- assign ec_tags = ec_tags | append: " type-" | append: t.id -%}
@@ -37,19 +39,20 @@
     {%- endif -%}
   {%- endfor -%}
 {%- endif %}
-<article class="card entry-card{% if has_image %} teaser-img{% endif %}" data-filter-tags="{{ ec_tags | strip }}">
+<article class="card entry-card{% if has_media %} teaser-img{% endif %}" data-filter-tags="{{ ec_tags | strip }}">
   {%- if has_image %}
   <img src="{{ item.teaser_image | relative_url }}"
        {% if item.teaser_image_srcset %}srcset="{{ processed_srcset }}"
        sizes="{{ item.teaser_image_sizes | default: '(min-width: 768px) 600px, 100vw' }}"{% endif %}
        alt="{{ item.teaser_image_alt | default: item.title | escape }}" loading="lazy">
+  {%- elsif item.logo %}
+  <div class="entry-card-logo">
+    <img src="{{ item.logo | relative_url }}" alt="" loading="lazy">
+  </div>
+  {%- endif %}
+  {%- if has_media %}
   <div class="card-content">
   {%- endif %}
-    {%- if item.logo %}
-    <div class="entry-card-logo">
-      <img src="{{ item.logo | relative_url }}" alt="" loading="lazy">
-    </div>
-    {%- endif %}
     {%- if item.entry_date %}
     <div class="card-date">
       <i class="fa fa-calendar-days" aria-hidden="true"></i>
@@ -94,7 +97,7 @@
       {%- endfor %}
     </ul>
     {%- endif %}
-  {%- if has_image %}
+  {%- if has_media %}
   </div>
   {%- endif %}
 </article>
