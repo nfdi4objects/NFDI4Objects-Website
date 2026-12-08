@@ -23,6 +23,6 @@ Der Workshop orientiert sich in Aufbau und Inhalt an den ersten Kapiteln der [L
 
 Die Veranstaltung ist kostenfrei und findet in deutscher Sprache statt.
 
-Weitere Informationen: [https://nfdi4culture.de/id/E6761]([https://nfdi4culture.de/id/E6761)
+Weitere Informationen: [https://nfdi4culture.de/id/E6761](https://nfdi4culture.de/id/E6761)
 
 Anmeldung: [https://events.nfdi4culture.de/event/53/](https://events.nfdi4culture.de/event/53/)

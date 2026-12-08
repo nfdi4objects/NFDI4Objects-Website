@@ -20,5 +20,5 @@ Mining archaeology research data is diverse, heterogeneous and, to date, largely
 
 **Date:** to be announced (expected to be between mid-September and mid-October 2026)  
 **Chairs:** Mitja Musberg   
-**Contact:** [Mitja.Musberg@Bergbaumuseum.de](Mitja.Musberg@Bergbaumuseum.de)  
+**Contact:** [Mitja.Musberg@Bergbaumuseum.de](mailto:Mitja.Musberg@Bergbaumuseum.de)  
 **Zoom:** [https://thga-de.zoom-x.de/j/69656684823?pwd=0BgPsnQgb0u9OyfZ4zHDvG9osVJDK8.1](https://thga-de.zoom-x.de/j/69656684823?pwd=0BgPsnQgb0u9OyfZ4zHDvG9osVJDK8.1)

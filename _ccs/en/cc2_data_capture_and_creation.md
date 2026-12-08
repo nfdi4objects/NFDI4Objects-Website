@@ -27,7 +27,7 @@ permalink: /en/ccs/cc_data_capture_and_creation/
 
 The Community Cluster is a group of experts who deal with the generation, collection and description of data from a technical perspective in order to prepare it for the Knowledge Graph. The group works on the optimisation of data collection processes, the standardisation of data formats and their documentation. In addition, the possibilities and necessity of automatic data validation will be analysed. The advantages and disadvantages of different data formats with regard to data integrity criteria, long-term archiving, accessibility and interoperability are also being analysed. Through the collaboration of experts with complementary skills, the group is able to cover a broad spectrum of knowledge and develop in-depth solutions to complex challenges. 
 
-The close collaboration with the TWG „[N4O Object Core Metadata Profile (OCMDP) & Material Cultural Heritage Crosswalk Ontology (MaCHeCO)](https://www.nfdi4objects.net/portal/twgs/twg2024-1_omds_oo)“ is ensured by the joint participation of chairs and members in both groups.
+The close collaboration with the TWG „[N4O Object Core Metadata Profile (OCMDP) & Material Cultural Heritage Crosswalk Ontology (MaCHeCO)](/twgs/twg2024-1_omds_oo)“ is ensured by the joint participation of chairs and members in both groups.
 
 ## Contact:
 
@@ -40,6 +40,6 @@ Cluster meeting notes and participation in the N4O Community Hub: [https://commu
 
 ### Chairs:
 
-[Frank Dührkohp, Verbundzentrale des GBV](/_persons/en/frank_duehrkohp.md)
+[Frank Dührkohp, Verbundzentrale des GBV](/en/persons/frank_duehrkohp/)
 
-[Anja Gerber, Klassik Stiftung Weimar](/_persons/de/anjagerber.md)
+[Anja Gerber, Klassik Stiftung Weimar](/persons/anjagerber/)

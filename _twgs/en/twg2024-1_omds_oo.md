@@ -26,7 +26,7 @@ permalink: /en/twgs/twg2024-1_omds_oo/
 
 ## Description
 
-**Chairs:** [Fabian Fricke](/_persons/en/fabianfricke.md), [Anja Gerber](/_persons/en/anjagerber.md), and [Florian Thiery](/_persons/en/florian_thiery.md)
+**Chairs:** [Fabian Fricke](/en/persons/fabianfricke/), [Anja Gerber](/en/persons/anjagerber/), and [Florian Thiery](/en/persons/florian_thiery/)
 
 The primary goal is to develop an Object Core Metadata Profile (OCMDP) supported by the NFDI4Objects community. This core data schema ensures compatibility with the NFDI Core Meta Data Profile (NFDI sections) and the NFDI Core (FIZ Karlsruhe), which are currently under development, so that metadata in NFDI4Objects is available in an interoperable manner within the NFDI consortia. To this end, coordinated N4O-specific elements/terms (properties) and entities (classes) must be created and linked to other schemas (including schema.org, DCAT, DataCite, DublinCore) via a cross-walk. The OCMDP is the basis for an RDF-based exchange format (Objects Metadata Junction Ontology - OMJO), which imports data into an N4O Metadata Knowledge Graph (N4O MKG) and makes it available in a FAIR manner. To make research data FAIR and ensure compatibility with international cultural heritage data based on CIDOC CRM and its extensions, a Material Cultural Heritage Crosswalk Ontology (MaCHeCO) is being developed to define basic entities (classes)  in individual ontologies through a hierarchical crosswalk to CIDOC CRM as a crosswalk ontology in the N4O Knowledge Graph (N4O KG). For interaction between MaCHeCO and OMJO, linking classes are defined for federated querying of the two knowledge graphs (KG and MKG).
 

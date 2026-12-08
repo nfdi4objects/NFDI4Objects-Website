@@ -25,4 +25,4 @@ The fourth NFDI4Objects Community Meeting of 2026 will take place **virtually**!
      style="width:75%; display:block; margin:auto;">
 
 
-**Further information and every Update will be available [here](https://www.nfdi4objects.net/en/events/n40_activity_20260612-CM2026/)—be sure to save the date!**
+**Further information and every Update will be available [here](/en/events/n4o_activity_20260612-CM2026/)—be sure to save the date!**

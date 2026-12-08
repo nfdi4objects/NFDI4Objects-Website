@@ -24,4 +24,4 @@ The meeting will feature **two keynote presentations** on the topic of CARE Prin
 Further information about the event can be found at:  
 [https://community.nfdi4objects.net/assemblies/TWG-CARE/f/45/meetings/25](https://community.nfdi4objects.net/assemblies/TWG-CARE/f/45/meetings/25)
 
-**Registration is requested.** Please send a brief email to [tolin.jojo@dainst.de](tolin.jojo@dainst.de).
+**Registration is requested.** Please send a brief email to [tolin.jojo@dainst.de](mailto:tolin.jojo@dainst.de).

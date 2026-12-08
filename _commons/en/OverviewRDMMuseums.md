@@ -6,7 +6,7 @@ date: 2025-12-02
 title: 'An overview of research data management in museums and university collections (2024)'
 excerpt: ''
 zenodo_url: https://zenodo.org/records/14926511
-comment_url: []
+comment_url: ''
 keywords: 
 authors:
 - name: Johannes Schäffer 

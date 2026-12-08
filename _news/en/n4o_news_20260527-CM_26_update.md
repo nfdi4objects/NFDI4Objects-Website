@@ -27,7 +27,7 @@ style="width:75%; display:block; margin:auto;">
 
 **The Schedule for the virtual event and further Updates on the workshop series is here available:**
 
-<a href="https://www.nfdi4objects.net/en/events/n40_activity_20260612-CM2026/" style="
+<a href="/en/events/n4o_activity_20260612-CM2026/" style="
   background:#13294b;
   color:white;
   padding:10px 16px;

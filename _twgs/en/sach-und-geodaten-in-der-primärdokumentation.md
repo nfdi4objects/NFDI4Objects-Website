@@ -32,4 +32,4 @@ For on-site documentation, the minimum data set comprises the necessary metadata
 
 The concepts developed are to be tested in practice with existing database systems for data acquisition (IDAI.field, Spatialist, DokuBook, ArchaeoNotes, possibly other systems)
 
-[^1]:In a similar way to [zenodo.org/records/11209289](zenodo.org/records/11209289)
+[^1]:In a similar way to [zenodo.org/records/11209289](https://zenodo.org/records/11209289)

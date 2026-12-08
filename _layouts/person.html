@@ -27,19 +27,4 @@ layout: n4o-base
 </article>
 </main>
 <!-- JSON-LD für semantische Beziehungen -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org/",
-  "@type": "Person",
-  "name": "{{ page.title | escape }}",
-  "email": "{{ page.email }}",
-  "affiliation": [
-    {% for id in page.areas %}
-      {
-        "@type": "Organization",
-        "name": "{{ site.data.areas | where: 'id', id | first | dig: 'name_en' }}"
-      }{% unless forloop.last %},{% endunless %}
-    {% endfor %}
-  ]
-}
-</script>
+{%- comment -%} JSON-LD (Person) kommt aus _includes/schema-jsonld.html {%- endcomment -%}

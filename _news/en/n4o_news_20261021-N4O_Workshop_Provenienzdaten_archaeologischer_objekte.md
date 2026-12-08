@@ -18,7 +18,7 @@ This international workshop aims to bring together interdisciplinary perspective
 
 The full programme can be found here:
 <div style="text-align: centre; margin: 20px 0;">
-<a href="/_events/de/n4o_activity_20261112-CM26_Provenance_of_Archaeological_Objects.md" style="
+<a href="/en/events/n4o_activity_20261112-CM26_Provenienz_archäologischer_Objekte/" style="
   background: #13294b;
   color: white;
   padding:10px 16px;

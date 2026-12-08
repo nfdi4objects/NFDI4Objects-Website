@@ -86,8 +86,9 @@
 </div>
 
 <!-- Load YASGUI -->
-<link href="https://unpkg.com/@triply/yasgui/build/yasgui.min.css" rel="stylesheet" type="text/css" />
-<script src="https://unpkg.com/@triply/yasgui/build/yasgui.min.js"></script>
+<!-- YASGUI 4.2.28, selbst gehostet (assets/vendor/README.md) -->
+<link href="{{ '/assets/vendor/yasgui/yasgui.min.css' | relative_url }}" rel="stylesheet" type="text/css" />
+<script src="{{ '/assets/vendor/yasgui/yasgui.min.js' | relative_url }}"></script>
 
 <script>
   (async function() {
@@ -131,6 +132,11 @@
     } catch (error) {
       console.error('❌ Failed to load TTL data:', error);
     }
+
+    // Autovervollständigung ohne Fremddienste: "prefixes" lädt prefix.cc,
+    // "class"/"property" fragen beim Tippen lov.linkeddata.es ab.
+    Yasgui.Yasqe.defaults.autocompleters = Yasgui.Yasqe.defaults.autocompleters
+      .filter((name) => !["prefixes", "class", "property"].includes(name));
 
     // Initialize YASGUI with custom request config
     const yasgui = new Yasgui(document.getElementById('yasgui-container'), {

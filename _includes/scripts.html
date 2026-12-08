@@ -2,8 +2,8 @@
 <!-- Core Bundle: Navigation + Accessibility (combined) -->
 <script src="{{ '/assets/js/core.js' | relative_url }}"></script>
 
-<!-- Search (only loaded on search pages, kept separate) -->
-<script src="https://unpkg.com/lunr/lunr.js"></script>
+<!-- Suche: search.js ist klein; lunr.js und der Suchindex werden erst beim
+     Öffnen der Suche nachgeladen (siehe loadLunr in search.js) -->
 <script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>
 
 

@@ -22,4 +22,4 @@ permalink: /en/twgs/integration-von-community-driven-vocabularies-in-das-wikiver
 
 This TWG is still in preparation.
 
-Here you will soon find all information about the TWG . If you are curious and interested in participating in our TWG, please contact our [Helpdesk](https://www.nfdi4objects.net/portal/helpdesk/).
+Here you will soon find all information about the TWG . If you are curious and interested in participating in our TWG, please contact our [Helpdesk](/help/).

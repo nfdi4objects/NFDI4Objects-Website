@@ -24,4 +24,4 @@ Im Rahmen des Treffens erwarten Sie **zwei Impulsvorträge** von Dr. Sabine Imer
 Weiterführende Informationen zur Veranstaltung finden Sie unter:  
 [https://community.nfdi4objects.net/assemblies/TWG-CARE/f/45/meetings/25](https://community.nfdi4objects.net/assemblies/TWG-CARE/f/45/meetings/25)
 
-**Eine Anmeldung ist erwünscht.** Bitte senden Sie hierfür eine kurze E-Mail an [tolin.jojo@dainst.de](tolin.jojo@dainst.de).
+**Eine Anmeldung ist erwünscht.** Bitte senden Sie hierfür eine kurze E-Mail an [tolin.jojo@dainst.de](mailto:tolin.jojo@dainst.de).

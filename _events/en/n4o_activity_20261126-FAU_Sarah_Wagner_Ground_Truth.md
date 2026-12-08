@@ -19,7 +19,7 @@ permalink: en/events/n4o_activity_20261126-FAU-Sarah_Wagner_Ground_Truth/
 ---
 On 26 and 27 November 2026, the conference ‘Ground Truth? Museums, Machines and the Organisation of Knowledge’ will take place at the Deutsches Museum. It will explore how museum knowledge is created, organised and processed in digital systems, and what role artificial intelligence, knowledge graphs, classifications and historical systems of knowledge play in this process.
 
-[Sarah Wagner](/_persons/de/sarahwagner.md) (FAU Competence Centre for Research Data and Information, FAU CDI | NFDI4Objects) will present the poster ‘How is Ground Truth Created? Perspective and Information Provenance in the NFDI4Objects Object Biography’ during the poster session on 26 November, which will be introduced by short lightning talks.
+[Sarah Wagner](/persons/sarahwagner/) (FAU Competence Centre for Research Data and Information, FAU CDI | NFDI4Objects) will present the poster ‘How is Ground Truth Created? Perspective and Information Provenance in the NFDI4Objects Object Biography’ during the poster session on 26 November, which will be introduced by short lightning talks.
 
 ### What it’s about
 

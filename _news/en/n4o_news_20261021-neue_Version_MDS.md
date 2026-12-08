@@ -84,4 +84,4 @@ We would appreciate it if you could register using the following form (please se
 
 Minimum Data Set Working Group
 [info@minimaldatensatz.de](mailto:info@minimaldatensatz.de)
-[www.minimaldatensatz.de](www.minimaldatensatz.de)
+[www.minimaldatensatz.de](https://www.minimaldatensatz.de)

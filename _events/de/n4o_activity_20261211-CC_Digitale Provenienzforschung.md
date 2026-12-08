@@ -15,7 +15,7 @@ ccs:
 twgs: []
 event_type: 
 - CC-TWG-Treffen
-permalink: /events/n4o_activity_20261211-CC_Digitale_Provenienzforschung
+permalink: /events/n4o_activity_20261211-CC_Digitale_Provenienzforschung/
 ---
 ### Am Donnerstag, den 11. Dezember 2026 trifft sich das Community Cluster Digitale Provenienzforschung online ab 11 Uhr zur letzten Sitzung des Jahres 2026.
 

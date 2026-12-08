@@ -23,4 +23,4 @@ permalink: /twgs/integration-von-community-driven-vocabularies-in-das-wikiversum
 
 Diese TWG befindet sich noch in Vorbereitung.
 
-Hier finden Sie schon bald alle Informationen rund um die TWG. Wenn Sie neugierig sind und Interesse an der Mitarbeit in unserer TWG haben, melden Sie sich gerne bei unserem [Helpdesk](https://www.nfdi4objects.net/portal/helpdesk/).
+Hier finden Sie schon bald alle Informationen rund um die TWG. Wenn Sie neugierig sind und Interesse an der Mitarbeit in unserer TWG haben, melden Sie sich gerne bei unserem [Helpdesk](/help/).

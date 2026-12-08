@@ -32,7 +32,7 @@ Der Workshop hat aufgrund seines partizipativen Charakters eine sehr begrenzte T
 
 **Datum & Uhrzeit:** 06. November 2026, 09:30 - 15 Uhr (mit Pause von 12-13 Uhr)
 
-**Anmeldung:** Wir benötigen ein Motivationsschreiben, in dem Ihr Eure Erfahrungen in den Bereichen digitale Provenienzforschung und Datenmodellierung kurz schildert. Schreibt auch gern schon, welche Use Cases Ihr mitbringen würdet. Sendet das Motivationsschreiben bitte per E-Mail bis 15.9.2026 an [anja.gerber@klassik-stiftung.de](anja.gerber@klassik-stiftung.de) und [sarah.wagner@fau.de](sarah.wagner@fau.de). 
+**Anmeldung:** Wir benötigen ein Motivationsschreiben, in dem Ihr Eure Erfahrungen in den Bereichen digitale Provenienzforschung und Datenmodellierung kurz schildert. Schreibt auch gern schon, welche Use Cases Ihr mitbringen würdet. Sendet das Motivationsschreiben bitte per E-Mail bis 15.9.2026 an [anja.gerber@klassik-stiftung.de](mailto:anja.gerber@klassik-stiftung.de) und [sarah.wagner@fau.de](mailto:sarah.wagner@fau.de). 
 
 **Anmeldeschluss:** 31. August 2026
 

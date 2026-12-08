@@ -15,7 +15,7 @@ ccs:
 twgs: []
 event_type: 
 - Workshop
-permalink: de/events/n4o_activity_20261203-CM26_Feld_zu_Datenbank/
+permalink: /events/n4o_activity_20261203-CM26_Feld_zu_Datenbank/
 ---
 Der Workshop richtet sich an Kolleg\*innen, die im Arbeitsalltag mit der digitalen Dokumentation archäologischer Feldforschung befasst sind - von Grabungsdokumentation, Vermessung und GIS-Bearbeitung über Datenaufbereitung und Qualitätssicherung bis zur Vorbereitung von Daten für Auswertung und Nachnutzung. Angesprochen sind Kolleg\*innen aus universitären Forschungsprojekten, Denkmalpflege, archäologische Fachfirmen und weiteren Bereichen der archäologischen Praxis.
 
@@ -42,7 +42,7 @@ konkrete Praxisfragen: Fragestellungen zu Datenstrukturen, Formaten, Schnittstel
 
 Geeignet sind u. a. Grabungs- und Sachdaten, Vermessungs- und Geodaten und Bilddaten. Mögliche Formate sind z. B. TIFF, JPEG, Shapefile, GeoTIFF,  GeoJSON, CSV oder XSLX.
 
-Für die Einreichung bitten wir **bis 17.08.2026** um ein kurzes Abstract von max. 300 Wörtern an [fabian.riebschlaeger@dainst.de](fabian.riebschlaeger@dainst.de).
+Für die Einreichung bitten wir **bis 17.08.2026** um ein kurzes Abstract von max. 300 Wörtern an [fabian.riebschlaeger@dainst.de](mailto:fabian.riebschlaeger@dainst.de).
 
 #### Daraus sollte hervorgehen:
 

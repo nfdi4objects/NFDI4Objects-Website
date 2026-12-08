@@ -86,7 +86,7 @@ back_buttons:
   ccs: "View all Community Clusters"
   ccs_url: "/en/ccs/"
   twgs: "View all TWGs"
-  twgs_url: "/en/community/twgs/"
+  twgs_url: "/en/twgs/"
   services_planning: "View all Services"
   services_planning_url: "/en/services/planning/"
   services_collection: "View all Services"

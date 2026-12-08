@@ -12,7 +12,7 @@ social_links:
     url: "https://bsky.app/profile/nfdi4objects.bsky.social"
     icon: "fa-brands fa-bluesky"
   - name: "RSS"
-    url: "/feed.xml"
+    url: "/en/feed.xml"
     icon: "fa-solid fa-rss"
 
 navigation:
@@ -25,7 +25,7 @@ navigation:
   - title: "News"
     url: "/en/news/"
   - title: "Events"
-    url: "/events/"
+    url: "/en/events/all/"
   - title: "Help"
     url: "/en/help/"
 
@@ -33,9 +33,7 @@ legal:
   - title: "Imprint"
     url: "https://www.dainst.org/en/imprint"
   - title: "Data protection"
-    url: "/en/legal/dataprotection/"
-  - title: "Accessibility"
-    url: "/en/accessibility/"
+    url: "/en/dataprotection/"
 
 about:
   title: "NFDI4Objects"

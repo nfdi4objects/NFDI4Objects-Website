@@ -1,0 +1,10 @@
+---
+layout: organisation-group-ttl
+permalink: /about/organisation/technical/index.ttl
+group: technical
+lang: de
+title_de: "Technical Unit"
+title_en: "Technical Unit"
+description_de: "Die Technical Unit von NFDI4Objects"
+description_en: "The Technical Unit of NFDI4Objects"
+---

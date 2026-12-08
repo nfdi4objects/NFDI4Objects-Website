@@ -92,4 +92,4 @@ Dropdown-Menü auswählen): [nfdi4culture.de/de/helpdesk.html](https://nfdi4cult
   
 AG Minimaldatensatz  
 [info@minimaldatensatz.de](mailto:info@minimaldatensatz.de)  
-[www.minimaldatensatz.de](www.minimaldatensatz.de)
+[www.minimaldatensatz.de](https://www.minimaldatensatz.de)

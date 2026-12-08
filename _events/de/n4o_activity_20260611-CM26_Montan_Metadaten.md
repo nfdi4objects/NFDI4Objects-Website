@@ -21,7 +21,7 @@ Montanarchäologische Forschungsdaten sind vielfältig, heterogen und bislang ka
 
 **Datum:** noch bekannt zu geben (voraussichtlich zwischen Mitte September und Mitte Oktober 2026)  
 **Chairs:** Mitja Musberg   
-**Kontakt:** [Mitja.Musberg@Bergbaumuseum.de](Mitja.Musberg@Bergbaumuseum.de)  
+**Kontakt:** [Mitja.Musberg@Bergbaumuseum.de](mailto:Mitja.Musberg@Bergbaumuseum.de)  
 **Zoom:** [https://thga-de.zoom-x.de/j/69656684823?pwd=0BgPsnQgb0u9OyfZ4zHDvG9osVJDK8.1](https://thga-de.zoom-x.de/j/69656684823?pwd=0BgPsnQgb0u9OyfZ4zHDvG9osVJDK8.1)
 
 

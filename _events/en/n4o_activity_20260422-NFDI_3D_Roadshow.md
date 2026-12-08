@@ -36,4 +36,4 @@ The event is free of charge. The presentations will be held in German. Questions
 
 Further information: [https://nfdi4culture.de/de/veranstaltungen/details/3dnfdi-roadshow-2026.html](https://nfdi4culture.de/de/veranstaltungen/details/3dnfdi-roadshow-2026.html)
 
-![3D@NFDI Roadshow 2026](\assets\images\content\1024-576.png)
+![3D@NFDI Roadshow 2026](/assets/images/content/1024-576.png)

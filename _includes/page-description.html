@@ -1,0 +1,56 @@
+{%- comment -%}
+  ========================================
+  SEITENBESCHREIBUNG (einmal pro Seite, in head.html)
+  ========================================
+  Ergebnis: page_description – reiner Text, max. 30 Wörter, NICHT escaped
+  (beim Ausgeben "| escape" bzw. "| jsonify" verwenden).
+
+  Reihenfolge:
+    1. description aus dem Front Matter
+    2. excerpt (Front Matter oder automatisch: erster Absatz)
+    3. wenn das leer ist oder nur "Beschreibung"/"Description" (Überschrift
+       als erster Absatz): Personen -> Name, Position, Institution;
+       sonst Anfang des Seitentextes
+    4. site.description
+{%- endcomment -%}
+{%- assign page_description = page.description | strip_html | normalize_whitespace | strip -%}
+{%- if page_description == "" -%}
+  {%- assign page_description = page.excerpt | strip_html | normalize_whitespace | strip -%}
+{%- endif -%}
+{%- assign pd_check = page_description | downcase -%}
+{%- if pd_check == "" or pd_check == "beschreibung" or pd_check == "description" -%}
+  {%- assign pd_lang = page.lang | default: site.default_lang | default: "de" -%}
+  {%- if page.collection == "persons" -%}
+    {%- assign page_description = page.title -%}
+    {%- assign pd_position = page.position | strip -%}
+    {%- if pd_position != "" -%}
+      {%- assign page_description = page_description | append: ", " | append: pd_position -%}
+    {%- endif -%}
+    {%- if page.institution -%}
+      {%- assign pd_inst = site.data[pd_lang].institutions | where: "id", page.institution | first -%}
+      {%- if pd_inst -%}
+        {%- assign page_description = page_description | append: " (" | append: pd_inst.name | append: ")" -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if pd_lang == "en" -%}
+      {%- assign page_description = page_description | append: " – profile at NFDI4Objects" -%}
+    {%- else -%}
+      {%- assign page_description = page_description | append: " – Profil bei NFDI4Objects" -%}
+    {%- endif -%}
+  {%- else -%}
+    {%- assign page_description = page.content | strip_html | normalize_whitespace | strip -%}
+    {%- assign pd_start = page_description | slice: 0, 13 | downcase -%}
+    {%- if pd_start == "beschreibung " -%}
+      {%- assign page_description = page_description | slice: 13, 100000 -%}
+    {%- else -%}
+      {%- assign pd_start = page_description | slice: 0, 12 | downcase -%}
+      {%- if pd_start == "description " -%}
+        {%- assign page_description = page_description | slice: 12, 100000 -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if page_description == "" -%}
+  {%- assign page_description = site.description -%}
+{%- endif -%}
+{%- assign page_description = page_description | truncatewords: 30 -%}

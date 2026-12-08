@@ -19,6 +19,6 @@ Der **Call for Papers** ist **ab sofort geöffnet** und [verfügbar](https://www
 
 Bitte senden Sie Ihre Abstracts und Präsentationsvorschläge (max. 250 Wörter) **bis zum 15. Mai 2026 direkt an den Veranstalter.**
 
-E-Mail Jan Miera: [jmiera@uni-muenster.de](jmiera@uni-muenster.de)
+E-Mail Jan Miera: [jmiera@uni-muenster.de](mailto:jmiera@uni-muenster.de)
 
 Weitere Informationen und Details finden Sie auf der [Workshop-Webseite](https://ag-caa.de/).

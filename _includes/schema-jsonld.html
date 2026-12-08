@@ -1,122 +1,132 @@
+{%- comment -%}
+  JSON-LD für Suchmaschinen. Alle Texte laufen durch "jsonify" – so bleiben
+  Anführungszeichen, Zeilenumbrüche usw. gültiges JSON.
+  page_title und page_description setzt head.html (page-description.html).
+{%- endcomment -%}
+{%- assign ld_url = page.url | absolute_url -%}
+{%- assign ld_site_url = site.url | append: site.baseurl -%}
+{%- assign ld_lang = page.lang | default: site.site_lang | default: 'de' -%}
+{%- if page.og_image -%}{%- assign ld_image = page.og_image | absolute_url -%}{%- elsif site.og_image -%}{%- assign ld_image = site.og_image | absolute_url -%}{%- else -%}{%- assign ld_image = nil -%}{%- endif -%}
+{%- capture ld_publisher -%}
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ site.title | jsonify }},
+    "url": {{ ld_site_url | jsonify }}{% if site.og_image %},
+    "logo": {
+      "@type": "ImageObject",
+      "url": {{ site.og_image | absolute_url | jsonify }}
+    }{% endif %}
+  }
+{%- endcapture %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "{{ page.schema_type | default: 'WebPage' }}",
-  "url": "{{ page.url | absolute_url }}",
-  "name": "{{ page.title | default: site.title }}",
-  "headline": "{{ page.title | default: site.title }}",
-  "description": "{{ page.description | default: page.excerpt | default: site.description | strip_html | truncatewords: 30 }}",
-  {% if page.date %}
-  "datePublished": "{{ page.date | date_to_xmlschema }}",
-  {% endif %}
-  {% if page.date_modified %}
-  "dateModified": "{{ page.date_modified | date_to_xmlschema }}",
-  {% else %}
-  {% if page.date %}
-  "dateModified": "{{ page.date | date_to_xmlschema }}",
-  {% endif %}
-  {% endif %}
-  {% if page.author %}
+  "@type": {{ page.schema_type | default: 'WebPage' | jsonify }},
+  "url": {{ ld_url | jsonify }},
+  "name": {{ page_title | jsonify }},
+  "headline": {{ page_title | jsonify }},
+  "description": {{ page_description | jsonify }},
+  {%- if page.collection == "news" or page.collection == "events" %}
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.date_modified | default: page.date | date_to_xmlschema | jsonify }},
+  {%- endif %}
+  {%- if page.author %}
   "author": {
     "@type": "Person",
-    "name": "{{ page.author }}"
+    "name": {{ page.author | jsonify }}
   },
-  {% elsif site.author %}
+  {%- elsif site.author %}
   "author": {
     "@type": "Organization",
-    "name": "{{ site.author }}"
+    "name": {{ site.author | jsonify }}
   },
-  {% endif %}
-  "publisher": {
-    "@type": "Organization",
-    "name": "{{ site.title }}",
-    "url": "{{ site.url }}{{ site.baseurl }}"
-    {% if site.og_image %}
-    ,
-    "logo": {
-      "@type": "ImageObject",
-      "url": "{{ site.og_image | absolute_url }}"
-    }
-    {% endif %}
-  },
-  {% if page.og_image %}
-  "image": "{{ page.og_image | absolute_url }}",
-  {% elsif site.og_image %}
-  "image": "{{ site.og_image | absolute_url }}",
-  {% endif %}
-  "inLanguage": "{{ page.lang | default: site.site_lang | default: 'de' }}",
+  {%- endif %}
+{{ ld_publisher }},
+  {%- if ld_image %}
+  "image": {{ ld_image | jsonify }},
+  {%- endif %}
+  "inLanguage": {{ ld_lang | jsonify }},
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "{{ page.url | absolute_url }}"
+    "@id": {{ ld_url | jsonify }}
   }
 }
 </script>
-{% if page.layout == 'news' or page.collection == 'news' %}
+{%- if page.layout == 'news' or page.collection == 'news' %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "NewsArticle",
-  "headline": "{{ page.title }}",
-  "description": "{{ page.excerpt | default: page.description | strip_html }}",
-  "url": "{{ page.url | absolute_url }}",
-  "datePublished": "{{ page.date | date_to_xmlschema }}",
-  {% if page.date_modified %}
-  "dateModified": "{{ page.date_modified | date_to_xmlschema }}",
-  {% else %}
-  "dateModified": "{{ page.date | date_to_xmlschema }}",
-  {% endif %}
+  "headline": {{ page_title | jsonify }},
+  "description": {{ page_description | jsonify }},
+  "url": {{ ld_url | jsonify }},
+  "inLanguage": {{ ld_lang | jsonify }},
+  {%- if page.date %}
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.date_modified | default: page.date | date_to_xmlschema | jsonify }},
+  {%- endif %}
   "author": {
     "@type": "Organization",
-    "name": "{{ site.author | default: site.title }}"
+    "name": {{ site.author | default: site.title | jsonify }}
   },
-  "publisher": {
-    "@type": "Organization",
-    "name": "{{ site.title }}",
-    "url": "{{ site.url }}{{ site.baseurl }}"
-    {% if site.og_image %}
-    ,
-    "logo": {
-      "@type": "ImageObject",
-      "url": "{{ site.og_image | absolute_url }}"
-    }
-    {% endif %}
-  },
-  {% if page.og_image %}
-  "image": "{{ page.og_image | absolute_url }}",
-  {% endif %}
+{{ ld_publisher }},
+  {%- if page.og_image %}
+  "image": {{ page.og_image | absolute_url | jsonify }},
+  {%- endif %}
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "{{ page.url | absolute_url }}"
+    "@id": {{ ld_url | jsonify }}
   }
 }
 </script>
-{% endif %}
-{% if page.layout == 'person' or page.collection == 'persons' %}
+{%- endif %}
+{%- if page.layout == 'person' or page.collection == 'persons' %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "{{ page.title }}",
-  "url": "{{ page.url | absolute_url }}",
-  {% if page.description %}
-  "description": "{{ page.description }}",
-  {% endif %}
-  {% if page.email %}
-  "email": "{{ page.email }}",
-  {% endif %}
-  {% if page.affiliation %}
+  "name": {{ page_title | jsonify }},
+  "url": {{ ld_url | jsonify }},
+  {%- if page.description %}
+  "description": {{ page.description | strip_html | normalize_whitespace | jsonify }},
+  {%- endif %}
+  {%- assign ld_position = page.position | strip -%}
+  {%- assign ld_orcid = page.orcid | strip -%}
+  {%- assign ld_email = page.email | strip -%}
+  {%- assign ld_affiliation = page.affiliation | strip -%}
+  {%- if ld_position != "" %}
+  "jobTitle": {{ ld_position | jsonify }},
+  {%- endif %}
+  {%- comment -%} nur echte ORCID-iDs (0000-0000-0000-000X) {%- endcomment -%}
+  {%- assign ld_orcid_check = ld_orcid | size -%}
+  {%- if ld_orcid_check == 19 %}
+  "sameAs": {{ "https://orcid.org/" | append: ld_orcid | jsonify }},
+  {%- endif %}
+  {%- if ld_email != "" %}
+  "email": {{ ld_email | jsonify }},
+  {%- endif %}
+  {%- if page.institution %}
+    {%- assign ld_inst = site.data[ld_lang].institutions | where: "id", page.institution | first -%}
+    {%- if ld_inst %}
   "affiliation": {
     "@type": "Organization",
-    "name": "{{ page.affiliation }}"
+    "name": {{ ld_inst.name | jsonify }}{% if ld_inst.url %},
+    "url": {{ ld_inst.url | jsonify }}{% endif %}
   },
-  {% endif %}
-  {% if page.og_image %}
-  "image": "{{ page.og_image | absolute_url }}",
-  {% endif %}
+    {%- endif %}
+  {%- elsif ld_affiliation != "" %}
+  "affiliation": {
+    "@type": "Organization",
+    "name": {{ ld_affiliation | jsonify }}
+  },
+  {%- endif %}
+  {%- if page.og_image %}
+  "image": {{ page.og_image | absolute_url | jsonify }},
+  {%- endif %}
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "{{ page.url | absolute_url }}"
+    "@id": {{ ld_url | jsonify }}
   }
 }
 </script>
-{% endif %}
+{%- endif %}

@@ -155,6 +155,82 @@ ein paar Tage stabil läuft, können auch `/home/ffricke/NFDI4Objects-Website`
 (alter Klon + `_site`) und `/home/ffricke/NFDI4Objects-Website-Deployment`
 (alter Webhook-Empfänger) weg.
 
+### 8. Sicherheits- und Cache-Header
+
+Caddy schickt von sich aus keine Sicherheits-Header. In `/etc/caddy/Caddyfile`
+im Block `www.nfdi4objects.net { … }` ergänzen:
+
+```caddy
+    # Sicherheits-Header für alle Antworten
+    header {
+        # Nur noch HTTPS (1 Jahr). Ohne includeSubDomains, solange nicht
+        # sicher ist, dass alle Subdomains HTTPS können.
+        Strict-Transport-Security "max-age=31536000"
+        # Browser sollen Dateitypen nicht raten
+        X-Content-Type-Options "nosniff"
+        # Fremde Seiten bekommen nur die Domain als Referrer, nicht den Pfad
+        Referrer-Policy "strict-origin-when-cross-origin"
+        # Website darf nicht in fremde Seiten eingebettet werden (Clickjacking)
+        X-Frame-Options "SAMEORIGIN"
+        # Die Website braucht weder Kamera, Mikrofon noch Standort
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        # Server-Software nicht verraten
+        -Server
+    }
+
+    # CSS/JS/Bilder/Fonts eine Stunde zwischenspeichern; danach fragt der
+    # Browser per ETag nach, ob sich etwas geändert hat. (Länger nicht, weil
+    # die Dateinamen bei Änderungen gleich bleiben.)
+    @assets path /assets/*
+    header @assets Cache-Control "public, max-age=3600"
+```
+
+Prüfen und ohne Ausfall neu laden:
+
+```bash
+sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+sudo systemctl reload caddy
+curl -sI https://www.nfdi4objects.net/ | grep -iE "strict-transport|x-content-type|referrer-policy|x-frame|permissions-policy"
+```
+
+> Eine Content-Security-Policy (CSP) fehlt noch bewusst: Dafür müssen erst die
+> Inline-Skripte (z.B. in `_includes/header.html`) in eigene Dateien wandern.
+
+### 9. Weiterleitungen für geänderte Event-URLs
+
+Sieben Events hatten fehlerhafte Permalinks und liegen seit der Korrektur unter
+neuen Adressen:
+
+* `/de/events/<name>/` → `/events/<name>/` (sechs Events)
+* `/events/n4o_activity_20261211-CC_Digitale_Provenienzforschung.html`
+  → `/events/n4o_activity_20261211-CC_Digitale_Provenienzforschung/`
+
+Damit alte Links (Newsletter, Social Media, Kalender) weiter funktionieren, in
+`/etc/caddy/Caddyfile` im Block `www.nfdi4objects.net { … }` ergänzen –
+direkt in den Block, **nicht** in den `route { … }`-Block mit `try_files`
+(Caddy führt `redir` auf oberster Ebene vor `route` und `handle` aus):
+
+```caddy
+    # Alte Event-URLs dauerhaft weiterleiten (301)
+    @old_de_events path_regexp old_de_events ^/de/events/(.+)$
+    redir @old_de_events /events/{re.old_de_events.1} permanent
+    redir /events/n4o_activity_20261211-CC_Digitale_Provenienzforschung.html /events/n4o_activity_20261211-CC_Digitale_Provenienzforschung/ permanent
+```
+
+> **Erst eintragen, wenn der Build mit den neuen Adressen live ist.** Vorher
+> gibt es die Seiten unter `/events/…` noch nicht, die Weiterleitung würde ins
+> Leere führen.
+
+Prüfen und neu laden:
+
+```bash
+sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+sudo systemctl reload caddy
+curl -sI https://www.nfdi4objects.net/de/events/n4o_activity_20261120-varm2026/ | grep -iE "^HTTP|^location"
+# -> 301, location: /events/n4o_activity_20261120-varm2026/
+curl -sI https://www.nfdi4objects.net/events/n4o_activity_20261211-CC_Digitale_Provenienzforschung.html | grep -iE "^HTTP|^location"
+```
+
 ---
 
 ## Betrieb
