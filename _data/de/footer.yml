@@ -25,7 +25,7 @@ navigation:
   - title: "News"
     url: "/news/"
   - title: "Events"
-    url: "/events/"
+    url: "/events/all/"
   - title: "Hilfe"
     url: "/help/"
 
@@ -34,8 +34,6 @@ legal:
     url: "https://www.dainst.org/impressum"
   - title: "Datenschutz"
     url: "/dataprotection/"
-  - title: "Barrierefreiheit"
-    url: "/accessibility/"
 
 about:
   title: "NFDI4Objects"

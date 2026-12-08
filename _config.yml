@@ -23,6 +23,8 @@ exclude:
   - "**/nul"
   - venv/
   - server/
+  - scripts/
+  - assets/vendor/README.md
   # Interne Doku, Skripte und Logs – nicht Teil der Website
   - "README*.md"
   - "REDAKTION_*.md"

@@ -1,7 +1,29 @@
 /**
  * NFDI4Objects – Lunr-basierte Volltextsuche
  * Funktioniert für klassische Suchseite UND Overlay-Suche
+ *
+ * lunr.js und der Suchindex werden erst geladen, wenn tatsächlich gesucht
+ * wird (Suchseite oder Overlay geöffnet) – nicht auf jeder Seite.
  */
+
+let lunrPromise = null;
+function loadLunr() {
+  if (typeof lunr !== "undefined") return Promise.resolve();
+  if (!lunrPromise) {
+    lunrPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "/assets/vendor/lunr/lunr.js";
+      script.onload = () => resolve();
+      script.onerror = () => {
+        lunrPromise = null;
+        reject(new Error("lunr.js konnte nicht geladen werden"));
+      };
+      document.head.appendChild(script);
+    });
+  }
+  return lunrPromise;
+}
+
 function initSearch(indexPath, lang, selectors = {}) {
   // Dynamisch die richtigen Felder erkennen
   const input =
@@ -48,13 +70,18 @@ function initSearch(indexPath, lang, selectors = {}) {
     return text.replace(pattern, "<mark>$1</mark>");
   };
 
-  // Index laden
+  // Index und lunr parallel laden. Der Index darf vom Browser zwischen-
+  // gespeichert werden (der Server prüft per ETag, ob er sich geändert hat).
   setLoading(true);
-  fetch(indexPath, { cache: "no-store" })
-    .then((res) => res.json())
-    .then((data) => {
+  Promise.all([
+    fetch(indexPath).then((res) => {
+      if (!res.ok) throw new Error(`search.json: HTTP ${res.status}`);
+      return res.json();
+    }),
+    loadLunr(),
+  ])
+    .then(([data]) => {
       if (!Array.isArray(data)) throw new Error("search.json ist ungültig");
-      if (typeof lunr === "undefined") throw new Error("lunr.js fehlt");
 
       const idx = lunr(function () {
         this.ref("url");
@@ -83,6 +110,9 @@ function initSearch(indexPath, lang, selectors = {}) {
       if (qParam) {
         input.value = qParam;
         performSearch(qParam);
+      } else if (input.value.trim().length > 1) {
+        // Schon getippt, während der Index noch geladen wurde
+        performSearch(input.value.trim());
       } else {
         setLoading(false);
       }
