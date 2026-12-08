@@ -128,8 +128,21 @@
    margin-bottom: var(--spacing-xl);
 }
 
-// Karten der Übersichten (Commons, OER): _includes/entry-card.html
+// Karten der Übersichten (Commons, OER, Angebote): _includes/entry-card.html
 .entry-card {
+   .entry-card-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 8rem;
+      margin-bottom: var(--spacing-md);
+
+      img {
+         max-width: 100%;
+         max-height: 100%;
+         object-fit: contain;
+      }
+   }
    h2 {
       font-size: var(--font-size-lg);
       margin: var(--spacing-sm) 0;

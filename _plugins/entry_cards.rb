@@ -2,15 +2,18 @@
 
 require "uri"
 
-# NFDI4Objects – Felder für die Karten der Übersichten (Commons, OER)
-# ===================================================================
+# NFDI4Objects – Felder für die Karten der Übersichten (Commons, OER, Angebote)
+# ============================================================================
 # Ergänzt jedes Dokument der Collections in COLLECTIONS beim Build um Felder,
 # die _includes/entry-card.html und _includes/sections/entry-grid.html nutzen:
 #
 #   entry_authors   Liste der Autor:innen-Namen (aus authors)
-#   entry_teaser    Anreißer als HTML: excerpt aus dem Front Matter, sonst der
-#                   erste Absatz des Textes (Überschriften wie
-#                   "### Beschreibung" übersprungen)
+#   entry_date      date, aber nur wenn es gesetzt ist (nicht die Build-Zeit,
+#                   die Jekyll sonst einsetzt – etwa bei den Angeboten)
+#   entry_teaser    Anreißer als HTML: short_title (Kurzbeschreibung der
+#                   Angebote) oder excerpt aus dem Front Matter, sonst der erste
+#                   Absatz des Textes (Überschriften wie "### Beschreibung"
+#                   übersprungen)
 #   entry_origins   Herkunft für den Filter: Liste aus "areas", "ccs", "twgs",
 #                   "trails" – je nachdem, welche dieser Felder gefüllt sind
 #                   (Text oder Liste)
@@ -25,7 +28,7 @@ module Jekyll
       safe true
       priority :high
 
-      COLLECTIONS = %w[commons oers].freeze
+      COLLECTIONS = %w[commons oers services].freeze
       ORIGINS = %w[areas ccs twgs trails].freeze
 
       def generate(site)
@@ -38,6 +41,8 @@ module Jekyll
           collection.docs.each do |doc|
             data = doc.data
             data["entry_authors"] = authors(data["authors"])
+            # ohne Datum im Front Matter setzt Jekyll die Build-Zeit ein
+            data["entry_date"] = data["date"] == site.time ? nil : data["date"]
             data["entry_teaser"] = teaser(doc, markdown)
             data["entry_origins"] = ORIGINS.reject { |key| ids(data[key]).empty? }
             data["entry_groups"] = groups(site, data)
@@ -60,8 +65,10 @@ module Jekyll
       end
 
       def teaser(doc, markdown)
-        excerpt = doc.data["excerpt"]
-        return excerpt.strip if excerpt.is_a?(String) && !excerpt.strip.empty?
+        %w[short_title excerpt].each do |field|
+          value = doc.data[field]
+          return value.strip if value.is_a?(String) && !value.strip.empty?
+        end
 
         first = doc.content.to_s.split(/\n\s*\n/).map(&:strip).find do |block|
           !block.empty? && !block.start_with?("#")
