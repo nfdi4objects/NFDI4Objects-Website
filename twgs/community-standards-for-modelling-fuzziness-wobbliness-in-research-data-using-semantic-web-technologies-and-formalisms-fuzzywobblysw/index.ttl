@@ -13,4 +13,4 @@
     skos:prefLabel "Community-Standards for modelling fuzziness & wobbliness in research data using Semantic Web technologies and formalisms (FuzzyWobblySW)"@de ;
     dcterms:identifier "TWG 2025.1" ;
     n4o:status "active" ;
-    dcterms:date "2026-12-08 18:01:19 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-08 18:25:42 +0100"^^xsd:date ;.

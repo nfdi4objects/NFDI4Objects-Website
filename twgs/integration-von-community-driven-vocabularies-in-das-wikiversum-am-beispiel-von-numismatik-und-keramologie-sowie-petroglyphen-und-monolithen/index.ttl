@@ -13,4 +13,4 @@
     skos:prefLabel "Integration von community-driven vocabularies in das Wikiversum am Beispiel von Numismatik und Keramologie sowie Petroglyphen und Monolithen"@de ;
     dcterms:identifier "TWG 2023.4" ;
     n4o:status "planned" ;
-    dcterms:date "2026-12-08 18:01:19 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-08 18:25:42 +0100"^^xsd:date ;.
