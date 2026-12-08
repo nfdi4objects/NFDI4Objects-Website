@@ -183,6 +183,12 @@ im Block `www.nfdi4objects.net { … }` ergänzen:
     # die Dateinamen bei Änderungen gleich bleiben.)
     @assets path /assets/*
     header @assets Cache-Control "public, max-age=3600"
+
+    # Der Wissensgraph darf auch von anderen Websites per JavaScript geladen
+    # werden (z.B. SPARQL-Werkzeuge im Browser). Nur diese eine Datei, nur
+    # lesend – für den Rest der Website gibt es bewusst keinen CORS-Header.
+    @knowledge_graph path /nfdi4objects.ttl
+    header @knowledge_graph Access-Control-Allow-Origin "*"
 ```
 
 Prüfen und ohne Ausfall neu laden:
@@ -191,6 +197,8 @@ Prüfen und ohne Ausfall neu laden:
 sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 sudo systemctl reload caddy
 curl -sI https://www.nfdi4objects.net/ | grep -iE "strict-transport|x-content-type|referrer-policy|x-frame|permissions-policy"
+curl -sI https://www.nfdi4objects.net/nfdi4objects.ttl | grep -i access-control   # -> access-control-allow-origin: *
+curl -sI https://www.nfdi4objects.net/ | grep -i access-control                   # -> (nichts)
 ```
 
 > Eine Content-Security-Policy (CSP) fehlt noch bewusst: Dafür müssen erst die
