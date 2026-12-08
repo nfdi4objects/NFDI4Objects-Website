@@ -25,7 +25,7 @@ navigation:
   - title: "News"
     url: "/news/"
   - title: "Events"
-    url: "/events/all/"
+    url: "/events/"
   - title: "Hilfe"
     url: "/help/"
 

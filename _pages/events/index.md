@@ -3,7 +3,7 @@ layout: n4o-base
 title: "Alle Veranstaltungen"
 description: "Kommende und vergangene Veranstaltungen von NFDI4Objects: Workshops, Konferenzen, Netzwerktreffen, Treffen der Community Cluster und TWGs, Sprechstunden und Aktionstage."
 lang: de
-permalink: /events/all/
+permalink: /events/
 translation_key: events-overview
 ---
 

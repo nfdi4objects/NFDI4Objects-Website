@@ -239,30 +239,38 @@ curl -sI https://www.nfdi4objects.net/de/events/n4o_activity_20261120-varm2026/ 
 curl -sI https://www.nfdi4objects.net/events/n4o_activity_20261211-CC_Digitale_Provenienzforschung.html | grep -iE "^HTTP|^location"
 ```
 
-### 10. Weiterleitung der entfernten Workshop-Seite
+### 10. Weiterleitungen der Veranstaltungsübersicht
 
-Die Seiten `/events/workshops/` und `/en/events/workshops/` gibt es nicht
-mehr; die Workshops stehen jetzt in der Veranstaltungsübersicht im Abschnitt
-`#workshop`. Im Block `www.nfdi4objects.net { … }` ergänzen (wie in Schritt 9
-direkt im Block, nicht im `route { … }`):
+Die Veranstaltungsübersicht liegt jetzt wie die News direkt unter
+`/events/` bzw. `/en/events/` (vorher `/events/all/`). Die eigene
+Workshop-Seite gibt es nicht mehr; die Workshops stehen in der Übersicht im
+Abschnitt `#workshop`. Im Block `www.nfdi4objects.net { … }` ergänzen (wie in
+Schritt 9 direkt im Block, nicht im `route { … }`):
 
 ```caddy
-    # Entfernte Workshop-Seite -> Workshops in der Veranstaltungsübersicht
-    redir /events/workshops     /events/all/#workshop permanent
-    redir /events/workshops/    /events/all/#workshop permanent
-    redir /en/events/workshops  /en/events/all/#workshop permanent
-    redir /en/events/workshops/ /en/events/all/#workshop permanent
+    # Alte Adressen der Veranstaltungsübersicht
+    redir /events/all          /events/ permanent
+    redir /events/all/         /events/ permanent
+    redir /en/events/all       /en/events/ permanent
+    redir /en/events/all/      /en/events/ permanent
+    # Entfernte Workshop-Seite -> Workshops in der Übersicht
+    redir /events/workshops    /events/#workshop permanent
+    redir /events/workshops/   /events/#workshop permanent
+    redir /en/events/workshops  /en/events/#workshop permanent
+    redir /en/events/workshops/ /en/events/#workshop permanent
 ```
 
-> **Erst eintragen, wenn der Build ohne Workshop-Seite live ist.** Solange
-> die alte Seite noch existiert, ist es egal – danach führt die Weiterleitung
-> direkt zur richtigen Stelle.
+> **Erst eintragen, wenn der Build mit der Übersicht unter `/events/` live
+> ist.** Vorher gibt es dort noch keine Seite, die Weiterleitung würde auf die
+> Startseite (Fallback) führen.
 
 ```bash
 sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 sudo systemctl reload caddy
+curl -sI https://www.nfdi4objects.net/events/all/ | grep -iE "^HTTP|^location"
+# -> 301, location: /events/
 curl -sI https://www.nfdi4objects.net/events/workshops/ | grep -iE "^HTTP|^location"
-# -> 301, location: /events/all/#workshop
+# -> 301, location: /events/#workshop
 ```
 
 ---
