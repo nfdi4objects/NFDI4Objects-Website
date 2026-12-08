@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "uri"
+
 # NFDI4Objects – Metadaten der Commons-Beiträge aufbereiten
 # ==========================================================
 # Ergänzt jedes Dokument der Collection "commons" beim Build um Felder, die
@@ -22,7 +24,10 @@
 #   commons_origins    Herkunft für den Filter der Übersicht: Liste aus
 #                      "areas", "ccs", "twgs", "trails" – je nachdem, welche
 #                      dieser Felder gefüllt sind (Text oder Liste)
-#   commons_areas      areas als Liste, z.B. ["ta2", "ta6"]
+#   commons_groups     die konkreten Task Areas, CCs, TWGs und TRAILs in der
+#                      Sprache des Beitrags: Liste von {"type", "title", "url"}
+#                      (Zuordnung wie in dynamic-content.html: translation_key
+#                      oder ID im Pfad; nicht gefundene IDs fehlen)
 
 module Jekyll
   module N4O
@@ -61,8 +66,8 @@ module Jekyll
           data["commons_license"] = license.empty? ? nil : license
           data["commons_citation"] = citation(authors, year, data["commons_title"], doi) if doi
           data["commons_teaser"] = teaser(doc, markdown)
-          data["commons_areas"] = ids(data["areas"])
           data["commons_origins"] = ORIGINS.reject { |key| ids(data[key]).empty? }
+          data["commons_groups"] = groups(site, data)
         end
       end
 
@@ -80,6 +85,28 @@ module Jekyll
         elsif (m = url.match(ZENODO_RECORD))
           "10.5281/zenodo.#{m[1]}"
         end
+      end
+
+      def groups(site, data)
+        lang = data["lang"].to_s
+        ORIGINS.flat_map do |key|
+          docs = site.collections[key]&.docs || []
+          ids(data[key]).filter_map do |id|
+            doc = docs.find do |d|
+              d.data["lang"].to_s == lang &&
+                (d.data["translation_key"].to_s == id || unescape(d.url).include?(id))
+            end
+            next unless doc
+
+            { "type" => key, "title" => doc.data["title"].to_s.strip, "url" => doc.url }
+          end
+        end
+      end
+
+      def unescape(url)
+        URI.decode_www_form_component(url.to_s)
+      rescue ArgumentError
+        url.to_s
       end
 
       # Text oder Liste -> Liste nicht-leerer IDs

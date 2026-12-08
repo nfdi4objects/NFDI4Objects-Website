@@ -4,8 +4,8 @@
   ========================================
   Alle Commons-Beiträge der Sprache als Karten, neueste zuerst, nach Herkunft
   filterbar (Task Areas, Community Cluster, TWGs, TRAILs; assets/js/card-filter.js,
-  ohne JS alle sichtbar). Herkunft, Autor:innen und Anreißer kommen aus
-  _plugins/commons_meta.rb.
+  ohne JS alle sichtbar). Auf jeder Karte stehen die konkreten Gruppen als Links.
+  Herkunft, Gruppen, Autor:innen und Anreißer kommen aus _plugins/commons_meta.rb.
 
   Parameter (optional): lang, limit, all_url
 {%- endcomment -%}
@@ -14,10 +14,8 @@
 {%- assign cd_origins = "areas,ccs,twgs,trails" | split: "," -%}
 {%- if cd_lang == "en" -%}
   {%- assign cd_origin_names = "Task Areas|Community Clusters|Temporary Working Groups|TRAILs" | split: "|" -%}
-  {%- assign cd_origin_short = "Task Area|Community Cluster|TWG|TRAIL" | split: "|" -%}
 {%- else -%}
   {%- assign cd_origin_names = "Task Areas|Community Cluster|Temporary Working Groups|TRAILs" | split: "|" -%}
-  {%- assign cd_origin_short = "Task Area|Community Cluster|TWG|TRAIL" | split: "|" -%}
 {%- endif -%}
 
 {% if filtered.size == 0 %}
@@ -99,17 +97,18 @@
                 {%- if teaser != "" %}
                 <p>{{ teaser | truncatewords: 30 }}</p>
                 {%- endif %}
-                {%- if item.commons_origins.size > 0 %}
+                {%- if item.commons_groups.size > 0 %}
                 <ul class="commons-origins" aria-label="{% if cd_lang == 'en' %}Origin{% else %}Herkunft{% endif %}">
-                  {%- for o in cd_origins -%}
-                    {%- unless item.commons_origins contains o -%}{%- continue -%}{%- endunless -%}
-                    {%- if o == "areas" -%}
-                      {%- for a in item.commons_areas %}
-                  <li>TA {{ a | remove_first: "ta" }}</li>
-                      {%- endfor -%}
-                    {%- else %}
-                  <li>{{ cd_origin_short[forloop.index0] }}</li>
-                    {%- endif -%}
+                  {%- for g in item.commons_groups -%}
+                    {%- if g.type == "areas" -%}
+                      {%- assign g_name = g.title | remove_first: "Task Area " | split: " – " | last -%}
+                      {%- assign g_num = g.title | remove_first: "Task Area " | split: " – " | first -%}
+                      {%- assign g_type = "TA " | append: g_num -%}
+                    {%- elsif g.type == "ccs" -%}{%- assign g_type = "CC" -%}{%- assign g_name = g.title -%}
+                    {%- elsif g.type == "twgs" -%}{%- assign g_type = "TWG" -%}{%- assign g_name = g.title -%}
+                    {%- else -%}{%- assign g_type = "TRAIL" -%}{%- assign g_name = g.title -%}
+                    {%- endif %}
+                  <li><a href="{{ g.url | relative_url }}" title="{{ g.title | escape }}"><span class="origin-type">{{ g_type }}</span><span>{{ g_name | truncatewords: 9, " …" }}</span></a></li>
                   {%- endfor %}
                 </ul>
                 {%- endif %}
