@@ -13,4 +13,4 @@
     skos:prefLabel "Sach- und Geodaten in der Primärdokumentation"@de ;
     dcterms:identifier "TWG 2024.4" ;
     n4o:status "active" ;
-    dcterms:date "2026-12-08 17:42:59 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-08 18:01:19 +0100"^^xsd:date ;.
