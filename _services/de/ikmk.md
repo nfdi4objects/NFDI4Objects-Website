@@ -21,7 +21,7 @@ lifecycle_phases:
 contacts:
 - name: Bernhard Weisser
   person_ref: bernhard_weisser
-- Karsten Dahmen
+- name: Karsten Dahmen
   person_ref: karsten_dahmen
 - name: Johannes Wienand
   person_ref: johannes_wienand

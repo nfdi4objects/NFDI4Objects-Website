@@ -1,7 +1,7 @@
 ---
 layout: n4o-base
 title: "Workshops"
-lang: de
+lang: en
 permalink: /en/events/workshops/
 translation_key: events-workshops
 ---

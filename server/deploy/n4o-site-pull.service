@@ -1,0 +1,22 @@
+[Unit]
+Description=NFDI4Objects Website: fertigen Build aus GitHub (Branch deploy) holen
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Benutzer, dem das Webroot gehört (anpassen, z.B. www-data)
+User=n4o-deploy
+Group=n4o-deploy
+
+Environment=SITE_DIR=/var/www/nfdi4objects
+Environment=GIT_DIR=/var/lib/nfdi4objects/site.git
+Environment=REPO_URL=https://github.com/nfdi4objects/NFDI4Objects-Website.git
+Environment=BRANCH=deploy
+ExecStart=/opt/nfdi4objects/deploy/pull-site.sh
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+ReadWritePaths=/var/www/nfdi4objects /var/lib/nfdi4objects

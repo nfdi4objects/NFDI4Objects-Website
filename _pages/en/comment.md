@@ -34,6 +34,11 @@ permalink: /en/comment/
   <input id="readdataprotection" type="checkbox" required>
   <label for="readdataprotection">I have taken note of the <a href="https://www.dainst.org/datenschutz" target="_blank" rel="noopener noreferrer">privacy policy</a> and consent to the publication of my comment.</label><br><br>
 
+  <div class="hp-field" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+    <label for="website">Website</label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+  </div>
+
   <input type="submit" value="Submit">
   <input type="reset" value="Reset">
 </form>
@@ -42,18 +47,14 @@ permalink: /en/comment/
   (function() {
     var box = document.getElementById("anonymous");
     var fields = document.getElementById("personalfields");
-    box.addEventListener("change", function() {
-      if (box.checked) {
-        fields.style.display = "none";
-        document.getElementById("name").value = "John";
-        document.getElementById("gname").value = "Doe";
-        document.getElementById("email").value = "John.Doe@anonymous.com";
-      } else {
-        fields.style.display = "";
-        document.getElementById("name").value = "";
-        document.getElementById("gname").value = "";
-        document.getElementById("email").value = "";
-      }
+    var inputs = fields.querySelectorAll("input");
+    function update() {
+      fields.style.display = box.checked ? "none" : "";
+      inputs.forEach(function(el) { el.disabled = box.checked; });
+    }
+    box.addEventListener("change", update);
+    document.getElementById("commentform").addEventListener("reset", function() {
+      setTimeout(update, 0);
     });
   })();
 </script>

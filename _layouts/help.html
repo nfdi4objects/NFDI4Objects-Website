@@ -11,11 +11,9 @@ layout: n4o-base
   </div>
 </main>
 
-<!-- Load jQuery and ticket-form.js at the end of the body -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Formulare gehen an den Ticket-Proxy auf unserem Server (server/ticket-proxy/).
+     Kein API-Token im Browser! -->
 <script>
-  window.ENV = {
-    MY_SECRET_TOKEN: "{{ site.zammad_token }}"
-  };
+  window.TICKET_ENDPOINT = "{{ site.ticket_endpoint | default: '/api/ticket' | relative_url }}";
 </script>
 <script src="{{ '/assets/js/ticket-form.js' | relative_url }}"></script>

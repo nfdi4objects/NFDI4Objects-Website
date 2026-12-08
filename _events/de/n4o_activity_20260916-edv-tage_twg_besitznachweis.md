@@ -1,7 +1,7 @@
 ---
 layout: event
 lang: de
-translation_key: n4o_activity_202609
+translation_key: n4o_activity_20260916-edv-tage_twg_besitznachweis
 title: 'NFDI4Objects bei den EDV-Tagen 2026' 
 excerpt: ''
 date: 2026-09-15
@@ -16,7 +16,7 @@ twgs:
 - besitznachweis-im-verlustfall-use-case-für-den-minimaldatensatz
 event_type: 
 - Konferenz
-permalink: /events/n4o_activity_20260917-CC_digitale_provenienz/
+permalink: /events/n4o_activity_20260916-edv-tage_twg_besitznachweis/
 ---
 Unter dem Titel <strong>»Museen und Archive in Krisenzeiten. Kulturgut bewahren – Daten sichern«</strong> widmen sich die EDV-Tage in diesem Jahr der Frage, wie Museen und Archive auch unter unsicheren Bedingungen und in Zeiten von Cyberangriffen handlungsfähig bleiben und ihr (digitales) Kulturerbe nachhaltig sichern können.
   

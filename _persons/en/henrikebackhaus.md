@@ -3,7 +3,7 @@ layout: person
 title: Henrike Backhaus
 lang: en
 translation_key: henrikebackhaus
-image: /assets/images/N4O-Portraits-VanessaLiebler-Backhaus-Henrike-2.jpg
+image: /assets/images/persons/N4O-Portraits-VanessaLiebler-Backhaus-Henrike-2.jpg
 groups:
 - staff
 institution: hochschule-mainz-university-of-applied-sciences

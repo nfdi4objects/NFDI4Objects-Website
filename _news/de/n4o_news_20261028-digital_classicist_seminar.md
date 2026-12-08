@@ -9,7 +9,7 @@ areas:
 trails:
 ccs:
 twgs:
-permalink: en/news/n4o_news_20261028-digital_classicist_seminar/
+permalink: /news/n4o_news_20261028-digital_classicist_seminar/
 ---
 Auch in diesem Wintersemester findet das Digital Classicist Seminar vierzehntägig dienstags, ab 16 Uhr c. t. im Zentrum Grundlagenforschung Alte Welt der Berlin-Brandenburgischen Akademie der Wissenschaften, Unter den Linden 8, Raum 07W04, Berlin-Mitte, statt.
 

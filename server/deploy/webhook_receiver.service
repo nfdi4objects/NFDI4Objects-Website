@@ -1,0 +1,18 @@
+[Unit]
+Description=GitHub Webhook Receiver for NFDI4Objects (startet Abholen des Builds aus Branch deploy)
+After=network.target
+
+[Service]
+User=ffricke
+WorkingDirectory=/opt/nfdi4objects/deploy
+Environment="PATH=/home/ffricke/.local/bin:/usr/local/bin:/usr/bin:/bin"
+# WEBHOOK_SECRET=... steht in dieser Datei (chmod 600), NICHT hier in der Unit:
+# Unit-Dateien und "systemctl show" sind für alle Benutzer lesbar.
+EnvironmentFile=/etc/nfdi4objects/webhook.env
+# Nur lokal erreichbar – GitHub kommt über Caddy (https://www.nfdi4objects.net/webhook)
+ExecStart=gunicorn --bind 127.0.0.1:5000 --workers 2 --timeout 30 webhook_receiver:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,30 +1,52 @@
 // Ticket form submission logic (helpdesk + comment forms)
 // Shared by pages with `#helpdeskform` and/or `#commentform`.
+//
+// The form data is sent to the ticket proxy on our own server
+// (window.TICKET_ENDPOINT, default /api/ticket). The proxy holds the
+// Zammad API token and creates the ticket – no secret is shipped to the
+// browser. See server/ticket-proxy/README.md.
 
-const token = window.ENV.MY_SECRET_TOKEN;
+const ENDPOINT = window.TICKET_ENDPOINT || "/api/ticket";
 
 const texts = {
   de: {
     confirm: ["Support Ticket mit Nummer #", " wurde erfolgreich angelegt!"],
-    error: "Support Ticket konnte nicht angelegt werden!"
+    confirmNoNumber: "Ihre Nachricht wurde erfolgreich übermittelt!",
+    error: "Support Ticket konnte nicht angelegt werden!",
+    missing: "Bitte füllen Sie alle Pflichtfelder aus.",
+    tooMany: "Zu viele Anfragen. Bitte versuchen Sie es später noch einmal."
   },
   en: {
     confirm: ["Support Ticket with number #", " has been created successfully!"],
-    error: "Support Ticket could not be created!"
+    confirmNoNumber: "Your message has been sent successfully!",
+    error: "Support Ticket could not be created!",
+    missing: "Please fill in all required fields.",
+    tooMany: "Too many requests. Please try again later."
   }
 };
 
 // Get the current language from the HTML lang attribute
-const hlang = document.documentElement.lang || "de";
+const hlang = document.documentElement.lang === "en" ? "en" : "de";
 
-// Per-form configuration
+function fieldValue(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : "";
+}
+
+// Per-form configuration: which fields are sent to the proxy
 const FORMS = {
-  helpdeskform: {
-    getTags: () => document.getElementById("qcat").value
+  helpdeskform: function() {
+    return {
+      form: "helpdesk",
+      category: fieldValue("qcat")
+    };
   },
-  commentform: {
-    // No category field on this form — always tag as "comment"
-    getTags: () => "Comment"
+  commentform: function() {
+    const anon = document.getElementById("anonymous");
+    return {
+      form: "comment",
+      anonymous: !!(anon && anon.checked)
+    };
   }
 };
 
@@ -50,62 +72,53 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 });
 
-function sendFormContents(formId) {
-  const config = FORMS[formId];
+function showMessage(text) {
   const dialog = document.getElementById("sentdialog");
-  const dialogMessage = document.getElementById("dialogmessage");
+  document.getElementById("dialogmessage").textContent = text;
+  dialog.showModal();
+}
 
-  const email = document.getElementById("email").value;
-  const name = document.getElementById("name");
-  const gname = document.getElementById("gname");
-  const subject = document.getElementById("subject").value;
-  const message = document.getElementById("message").value;
+async function sendFormContents(formId) {
+  const form = document.getElementById(formId);
+  const submit = form.querySelector('[type="submit"]');
 
-  // name/gname exist on the helpdesk form; the comment form omits them
-  const firstName = gname ? gname.value.trim() : "";
-  const lastName = name ? name.value.trim() : "";
-  const fullName = [firstName, lastName].filter(Boolean).join(" ");
-  const from = fullName ? fullName + " <" + email + ">" : email;
+  const payload = FORMS[formId]();
+  // Anonymous comments: personal fields are not sent at all
+  payload.name = payload.anonymous ? "" : fieldValue("name");
+  payload.gname = payload.anonymous ? "" : fieldValue("gname");
+  payload.email = payload.anonymous ? "" : fieldValue("email");
+  payload.subject = fieldValue("subject");
+  payload.message = fieldValue("message");
+  payload.website = fieldValue("website"); // honeypot, must stay empty
 
-  // Simple client-side validation
-  if (!email || !subject || !message) {
-    dialogMessage.textContent = texts[hlang].error;
-    dialog.showModal();
+  // Simple client-side validation (the proxy validates again)
+  if (!payload.subject || !payload.message || (!payload.anonymous && !payload.email)) {
+    showMessage(texts[hlang].missing);
     return;
   }
 
-  $.ajax({
-    type: "POST",
-    dataType: "json",
-    url: "https://ticket.nfdi4objects.net/api/v1/tickets",
-    beforeSend: function(xhr) {
-      xhr.setRequestHeader("Authorization", "Token " + token);
-    },
-    contentType: "application/json; charset=utf-8",
-    processData: false,
-    data: JSON.stringify({
-      title: subject,
-      group: config.getTags(),
-      customer_id: "guess:" + email,
-      article: {
-        from: from,
-        subject: subject,
-        body: message,
-        sender: "Customer",
-        type: "web",
-        internal: false
-      }
-    }),
-    success: function(result) {
-      document.getElementById(formId).reset();
-      dialogMessage.innerHTML =
-        texts[hlang].confirm[0] + result.number + texts[hlang].confirm[1];
-      dialog.showModal();
-    },
-    error: function(xhr) {
-      dialogMessage.innerHTML =
-        texts[hlang].error + "<br>" + xhr.status + ": " + xhr.statusText;
-      dialog.showModal();
+  if (submit) submit.disabled = true;
+  try {
+    const response = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+
+    if (response.ok) {
+      const result = await response.json();
+      form.reset();
+      showMessage(result.number
+        ? texts[hlang].confirm[0] + result.number + texts[hlang].confirm[1]
+        : texts[hlang].confirmNoNumber);
+    } else if (response.status === 429) {
+      showMessage(texts[hlang].tooMany);
+    } else {
+      showMessage(texts[hlang].error + " (" + response.status + ")");
     }
-  });
+  } catch (err) {
+    showMessage(texts[hlang].error);
+  } finally {
+    if (submit) submit.disabled = false;
+  }
 }

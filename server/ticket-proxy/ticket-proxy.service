@@ -1,0 +1,31 @@
+[Unit]
+Description=NFDI4Objects Ticket-Proxy (Website-Formulare -> Zammad)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Enthält ZAMMAD_TOKEN=... (nur für root lesbar, chmod 600)
+EnvironmentFile=/etc/nfdi4objects/zammad.env
+ExecStart=/usr/bin/python3 /opt/nfdi4objects/ticket-proxy/ticket_proxy.py
+Restart=on-failure
+RestartSec=5
+
+# Härtung: eigener, unprivilegierter Benutzer, kein Schreibzugriff
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

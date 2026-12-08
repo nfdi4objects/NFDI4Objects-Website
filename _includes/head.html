@@ -12,18 +12,16 @@
   <meta name="author" content="{{ page.author }}">
   {% endif %}
   <link rel="canonical" href="{{ page.canonical_url | default: page.url | absolute_url }}">
-  {% if page.lang == "en" %}
-    <link rel="alternate" hreflang="de" href="{{ page.url | absolute_url | replace: '/en/', '/de/' }}">
+  {% include translation-lookup.html %}
+  {% if tr_lang == "en" %}
     <meta property="og:locale" content="en_GB">
   {% else %}
-    <link rel="alternate" hreflang="en" href="{{ page.url | absolute_url | replace: '/de/', '/en/' }}">
     <meta property="og:locale" content="de_DE">
   {% endif %}
-  {% if page.translation_key %}
-  {% assign translations = site.pages | where: "translation_key", page.translation_key %}
-  {% for trans in translations %}
-    <link rel="alternate" hreflang="{{ trans.lang }}" href="{{ trans.url | absolute_url }}">
-  {% endfor %}
+  {% if page.translation_key and tr_de and tr_en %}
+  <link rel="alternate" hreflang="de" href="{{ tr_de.url | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ tr_en.url | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ tr_de.url | absolute_url }}">
   {% endif %}
   <meta property="og:type" content="{{ page.og_type | default: 'website' }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">

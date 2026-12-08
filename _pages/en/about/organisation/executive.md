@@ -2,7 +2,7 @@
 layout: page
 title: Executive Office
 lang: en
-translation_key: steering_committee
+translation_key: executive_office
 permalink: /en/about/organisation/executive/
 ---
 
