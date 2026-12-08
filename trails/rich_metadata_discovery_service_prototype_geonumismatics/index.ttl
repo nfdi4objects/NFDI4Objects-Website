@@ -1,0 +1,33 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix schema: <http://schema.org/> .
+@prefix sdo: <https://schema.org/> .
+@prefix nfdicore: <https://nfdi.fiz-karlsruhe.de/ontology#> .
+@prefix n4o: <https://nfdi4objects.net/ontology#> .
+
+<https://nfdi4objects.net/trails/rich_metadata_discovery_service_prototype_geonumismatics>
+    rdf:type nfdicore:Project ;
+    skos:prefLabel "Rich Metadata Discovery Service. Prototyp: GeoNumismatics"@de ;
+    dcterms:date "2024-09-25 09:21:31 +0000"^^xsd:date ;
+    foaf:homepage </trails/rich_metadata_discovery_service_prototype_geonumismatics/> ;
+    n4o:relatedTaskArea <https://nfdi4objects.net/areas/ta5> ;
+    n4o:involvedInstitution "verbundzentrale-des-gbv" ;
+    n4o:involvedInstitution "landesamt-für-denkmalpflege-im-regierungspräsidium-stuttgart-baden-württemberg" ;
+    n4o:involvedInstitution "universität-bonn" ;
+    n4o:involvedInstitution "leiza" ;
+    n4o:involvedInstitution "stiftung-preußischer-kulturbesitz" ;
+    n4o:involvedInstitution "deutsches-archäologisches-institut-dai" ;
+    n4o:involvedInstitution "thueringisches-landesamt-fuer-denkmalpflege-und-archaeologie-lda-thuringia" ;
+    n4o:involvedInstitution "zentrum-für-altertumswissenschaften-universität-heidelberg" ;
+    n4o:involvedInstitution "frankfurt-big-data-lab-goethe-universität-frankfurt" ;
+    n4o:involvedInstitution "fiz-karlsruhe-leibniz-institut-fuer-informationsinfrastruktur" ;
+    n4o:involvedInstitution "numismatische-kommission-der-länder-der-bundesrepublik-deutschland" ;
+    dcterms:isPartOf <https://nfdi4objects.net> .

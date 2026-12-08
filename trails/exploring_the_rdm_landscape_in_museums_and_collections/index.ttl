@@ -1,0 +1,29 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix schema: <http://schema.org/> .
+@prefix sdo: <https://schema.org/> .
+@prefix nfdicore: <https://nfdi.fiz-karlsruhe.de/ontology#> .
+@prefix n4o: <https://nfdi4objects.net/ontology#> .
+
+<https://nfdi4objects.net/trails/exploring_the_rdm_landscape_in_museums_and_collections>
+    rdf:type nfdicore:Project ;
+    skos:prefLabel "Umfeldanalyse zur FDM-Landschaft in Museen und Sammlungen"@de ;
+    dcterms:date "2023-05-10 21:55:00 +0000"^^xsd:date ;
+    foaf:homepage </trails/exploring_the_rdm_landscape_in_museums_and_collections/> ;
+    n4o:relatedTaskArea <https://nfdi4objects.net/areas/ta2> ;
+    n4o:involvedInstitution "koordinierungsstelle-fuer-wissenschaftliche-Universitaetssammlungen-in-deutschland-am-hzk" ;
+    n4o:involvedInstitution "stiftung-preußischer-kulturbesitz" ;
+    n4o:involvedInstitution "leiza" ;
+    n4o:involvedInstitution "landesmuseum-württemberg" ;
+    n4o:involvedInstitution "verbundzentrale-des-gbv" ;
+    n4o:involvedInstitution "deutsches-archäologisches-institut-dai" ;
+    n4o:involvedInstitution "numismatischer-forschungs-und-digitalisierungsverbunds-numid" ;
+    dcterms:isPartOf <https://nfdi4objects.net> .

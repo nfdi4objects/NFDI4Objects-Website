@@ -1,0 +1,29 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix schema: <http://schema.org/> .
+@prefix sdo: <https://schema.org/> .
+@prefix nfdicore: <https://nfdi.fiz-karlsruhe.de/ontology#> .
+@prefix n4o: <https://nfdi4objects.net/ontology#> .
+
+<https://nfdi4objects.net/persons/berithildebrandt>
+    rdf:type nfdicore:Person ;
+    foaf:name "Berit Hildebrandt" ;
+    skos:prefLabel "Berit Hildebrandt"@en ;
+    skos:prefLabel "Berit Hildebrandt"@de ;
+    foaf:givenName "Berit" ;
+    foaf:familyName "Hildebrandt" ;
+    n4o:orcidId "0000-0002-8661-5676" ;
+    n4o:affiliation "verbundzentrale-des-gbv" ;
+    foaf:img "/assets/images/persons/n4o_website_person_grey.png" ;
+    n4o:memberOf "coordination" ;
+    n4o:memberOf "staff" ;
+    n4o:worksIn <https://nfdi4objects.net/areas/ta5> ;
+    dcterms:isPartOf <https://nfdi4objects.net> .

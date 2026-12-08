@@ -1,0 +1,14 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix nfdicore: <https://nfdi.fiz-karlsruhe.de/ontology#> .
+@prefix n4o: <https://nfdi4objects.net/ontology#> .
+
+<https://nfdi4objects.net/areas/ta6>
+    rdf:type n4o:TaskArea ;
+    skos:prefLabel "Task Area 6 – Qualification, Integration and Harmonisation"@de ;
+    dcterms:references <https://zenodo.org/records/10409228> ;foaf:member<https://nfdi4objects.net/persons/anjagerber>,<https://nfdi4objects.net/persons/dirkwintergruen>,<https://nfdi4objects.net/persons/donatagerhards>,<https://nfdi4objects.net/persons/henrikebackhaus>,<https://nfdi4objects.net/persons/juliatolksdorf>,<https://nfdi4objects.net/persons/kai-christian_bruhn>,<https://nfdi4objects.net/persons/robertzwick>,<https://nfdi4objects.net/persons/sandraschröer-spang>,<https://nfdi4objects.net/persons/sarahwagner>.

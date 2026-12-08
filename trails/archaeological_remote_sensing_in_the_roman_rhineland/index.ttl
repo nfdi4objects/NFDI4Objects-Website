@@ -1,0 +1,30 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix schema: <http://schema.org/> .
+@prefix sdo: <https://schema.org/> .
+@prefix nfdicore: <https://nfdi.fiz-karlsruhe.de/ontology#> .
+@prefix n4o: <https://nfdi4objects.net/ontology#> .
+
+<https://nfdi4objects.net/trails/archaeological_remote_sensing_in_the_roman_rhineland>
+    rdf:type nfdicore:Project ;
+    skos:prefLabel "Archäologische Fernerkundung im römischen Rheinland"@de ;
+    dcterms:date "2023-03-01 08:00:00 +0000"^^xsd:date ;
+    foaf:homepage </trails/archaeological_remote_sensing_in_the_roman_rhineland/> ;
+    n4o:relatedTaskArea <https://nfdi4objects.net/areas/ta1> ;
+    n4o:involvedInstitution "generaldirektion-kulturelles-erbe-rheinland-pfalz" ;
+    n4o:involvedInstitution "deutsches-archäologisches-institut-dai" ;
+    n4o:involvedInstitution "verbundzentrale-des-gbv" ;
+    n4o:involvedInstitution "lvr-amt-fuer-bodendenkmalpflege-im-rheinland" ;
+    n4o:involvedInstitution "helmholtz-zentrum-fuer-umweltforschung-department-monitoring-und-erkundungstechnologien" ;
+    n4o:involvedInstitution "institut-fuer-archaaeologie-denkmalkunde-und-kunstgeschichte-universitaet-bamberg" ;
+    n4o:involvedInstitution "digital-humanities-center-universität-thübingen" ;
+    n4o:involvedInstitution "institut-für-archäologische-wissenschaften-denkmalwissenschaften-und-kunstgeschichte-universität-bamberg" ;
+    dcterms:isPartOf <https://nfdi4objects.net> .

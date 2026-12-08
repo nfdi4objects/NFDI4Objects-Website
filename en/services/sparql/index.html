@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPARQL Endpoint | NFDI4Objects</title>
+  
+  <meta name="description" content="Interactive SPARQL endpoint for the NFDI4Objects Knowledge Graph. Query linked data about persons, projects, services, and more.">
+  
+  <meta name="keywords" content="SPARQL, Knowledge Graph, Linked Data, RDF, TTL, Semantic Web">
+  
+  <meta name="robots" content="index, follow">
+  
+  <link rel="canonical" href="https://www.nfdi4objects.net/en/services/sparql/">
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    <meta property="og:locale" content="en_GB">
+  
+  
+  <link rel="alternate" hreflang="de" href="https://www.nfdi4objects.net/services/sparql/">
+  <link rel="alternate" hreflang="en" href="https://www.nfdi4objects.net/en/services/sparql/">
+  <link rel="alternate" hreflang="x-default" href="https://www.nfdi4objects.net/services/sparql/">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.nfdi4objects.net/en/services/sparql/">
+  <meta property="og:title" content="SPARQL Endpoint">
+  <meta property="og:description" content="Interactive SPARQL endpoint for the NFDI4Objects Knowledge Graph. Query linked data about persons, projects, services, and more.">
+  <meta property="og:site_name" content="NFDI4Objects">
+  
+  <meta property="og:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
+  
+  
+  <meta property="article:published_time" content="2026-12-08T15:46:24+01:00">
+  
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  
+  <meta name="twitter:title" content="SPARQL Endpoint">
+  <meta name="twitter:description" content="Interactive SPARQL endpoint for the NFDI4Objects Knowledge Graph. Query linked data about persons, projects, services, and more.">
+  
+  <meta name="twitter:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://www.nfdi4objects.net/en/services/sparql/",
+  "name": "SPARQL Endpoint",
+  "headline": "SPARQL Endpoint",
+  "description": "Interactive SPARQL endpoint for the NFDI4Objects Knowledge Graph. Query linked data about persons, projects, services, and more.",
+  
+  "datePublished": "2026-12-08T15:46:24+01:00",
+  
+  
+  
+  "dateModified": "2026-12-08T15:46:24+01:00",
+  
+  
+  
+  "author": {
+    "@type": "Organization",
+    "name": "NFDI4Objects"
+  },
+  
+  "publisher": {
+    "@type": "Organization",
+    "name": "NFDI4Objects",
+    "url": "https://www.nfdi4objects.net"
+    
+    ,
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.nfdi4objects.net/assets/images/og-default.jpg"
+    }
+    
+  },
+  
+  "image": "https://www.nfdi4objects.net/assets/images/og-default.jpg",
+  
+  "inLanguage": "en",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.nfdi4objects.net/en/services/sparql/"
+  }
+}
+</script>
+
+
+
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+<link rel="manifest" href="/assets/images/site.webmanifest">
+  <link rel="stylesheet" href="/assets/css/n4o.css">
+  <style>
+    :root {
+      --bg-image-sand-light: url('/assets/images/basic/Bg-Sandton-Hell-Backgroundimage.png');
+    }
+  </style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="bg-sand-light-img">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  
+<header class="site-header">
+  <div class="container header-container">
+    <!-- Logo -->
+    <div class="logo-container">
+      <a href="/" aria-label="NFDI4Objects Startseite">
+        <img src="/assets/icons/logo/nfd14o-Verlauf.svg" alt="Zur Startseite" class="logo" width="300">
+      </a>
+    </div>
+
+    
+    
+
+    
+    
+
+    <!-- Navigation -->
+    <nav class="main-navigation" aria-label="Hauptnavigation">
+      <button class="mobile-menu-toggle" aria-expanded="false" aria-controls="primary-menu">
+        <span class="sr-only">Menü öffnen</span>
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <ul id="primary-menu" class="nav-menu">
+        
+          
+
+          
+          
+          
+
+          
+          
+
+          
+          
+
+          
+          
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+          
+
+          <li class="nav-item has-submenu ">
+            <a
+              
+                href="#"
+              
+              
+                aria-haspopup="true" aria-expanded="false"
+              
+              
+            >
+              NFDI4Objects
+            </a>
+            
+              <ul class="submenu">
+                
+                  
+                    
+                    
+                    
+                    
+                    
+                    
+                    <li><a href="/en/about/mission/" >What We Do</a></li>
+                  
+                    
+                    
+                    
+                    
+                    
+                    
+                    <li><a href="/en/about/people/" >Who We Are</a></li>
+                  
+                    
+                    
+                    
+                    
+                    
+                    
+                    <li><a href="/en/about/organisation/" >Organization & Committees</a></li>
+                  
+                    
+                    
+                    
+                    
+                    
+                    
+                    <li><a href="/en/areas/" >Structure & Task Areas</a></li>
+                  
+                
+              </ul>
+            
+          </li>
+        
+          
+
+          
+          
+          
+
+          
+          
+
+          
+          
+
+          
+          
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+          
+
+          <li class="nav-item has-submenu active">
+            <a
+              
+                href="#"
+              
+              
+                aria-haspopup="true" aria-expanded="false"
+              
+              class="active"
+            >
+              Services
+            </a>
+            
+              <ul class="submenu">
+                
+                  
+                    
+                    
+                    
+                    
+                    
+                    
+                    <li><a href="/en/commons/" >Community-Standards: Commons</a></li>
+                  
+                    
+                    
+                    
+                    
+                    
+                    
+                    <li><a href="/en/services/" class="active">Serive Portfolio</a></li>
+                  
+                    
+                    
+                    
+                    
+                    
+                    
+                    <li><a href="/en/oers/" >Teaching and Learning Materials</a></li>
+                  
+                    
+                    
+                    
+                    
+                    
+                    
+                    <li><a href="/en/services/sparql/" class="active">SPARQL Endpoint</a></li>
+                  
+                
+              </ul>
+            
+          </li>
+        
+          
+
+          
+          
+          
+
+          
+          
+
+          
+          
+
+          
+          
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+          
+
+          <li class="nav-item has-submenu ">
+            <a
+              
+                href="#"
+              
+              
+                aria-haspopup="true" aria-expanded="false"
+              
+              
+            >
+              Community
+            </a>
+            
+              <ul class="submenu">
+                
+                  
+                    
+                    
+                    
+                    
+                    
+                    
+                    <li><a href="/en/community/standards/" >Contribute to Standards</a></li>
+                  
+                    
+                    
+                    
+                    
+                    
+                    
+                    <li><a href="/en/community/groups-networks/" >Groups & Networks</a></li>
+                  
+                
+              </ul>
+            
+          </li>
+        
+          
+
+          
+          
+          
+
+          
+          
+
+          
+          
+
+          
+          
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+          
+
+          <li class="nav-item  ">
+            <a
+              
+                href="/en/news/"
+              
+              
+              
+            >
+              News
+            </a>
+            
+          </li>
+        
+          
+
+          
+          
+          
+
+          
+          
+
+          
+          
+
+          
+          
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+          
+
+          <li class="nav-item has-submenu ">
+            <a
+              
+                href="#"
+              
+              
+                aria-haspopup="true" aria-expanded="false"
+              
+              
+            >
+              Events
+            </a>
+            
+              <ul class="submenu">
+                
+                  
+                    
+                    
+                    
+                    
+                    
+                    
+                    <li><a href="/en/events/all/" >All Events</a></li>
+                  
+                    
+                    
+                    
+                    
+                    
+                    
+                    <li><a href="/en/events/workshops/" >Workshops</a></li>
+                  
+                
+              </ul>
+            
+          </li>
+        
+          
+
+          
+          
+          
+
+          
+          
+
+          
+          
+
+          
+          
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+
+            
+            
+          
+
+          <li class="nav-item has-submenu ">
+            <a
+              
+                href="#"
+              
+              
+                aria-haspopup="true" aria-expanded="false"
+              
+              
+            >
+              Help & Contact
+            </a>
+            
+              <ul class="submenu">
+                
+                  
+                    
+                    
+                    
+                    
+                    
+                    
+                    <li><a href="/en/help/" >Helpdesk</a></li>
+                  
+                    
+                    
+                    
+                    
+                    
+                    
+                    <li><a href="/en/comment/" >Commons Commentary</a></li>
+                  
+                
+              </ul>
+            
+          </li>
+        
+      </ul>
+    </nav>
+    <!-- Header Actions -->
+    <div class="header-actions">
+      <!-- Language Switcher -->
+<div class="language-switcher">
+  
+  
+  
+  
+
+  
+  
+    <a href="/services/sparql/" lang="de">DE</a>
+    <span class="separator">|</span>
+    <a href="/en/services/sparql/" class="active" lang="en" aria-current="true">EN</a>
+  
+</div>
+      <!-- Search Button -->
+      <button class="search-toggle" aria-expanded="false" aria-controls="search-overlay">
+        <i class="fas fa-search"></i>
+        <span class="sr-only">Open search</span>
+      </button>
+    </div>
+    </div>    
+    <!-- Vollflächiges Suchoverlay -->
+    <div id="search-overlay" class="search-overlay hidden" role="dialog" aria-modal="true">
+      <div class="search-overlay-content">
+        <form role="search" class="search-form">
+          <label for="overlay-search-input" class="sr-only">
+            Search
+          </label>
+          <input type="search" id="overlay-search-input" placeholder="Type to search…" aria-label="Search"
+            autofocus>
+        </form>
+        <ul id="overlay-search-results" class="search-results"></ul>    
+        <button class="search-close" aria-label="Close search">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>
+    </header>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const searchToggle = document.querySelector(".search-toggle");
+  const overlay = document.getElementById("search-overlay");
+  const closeBtn = overlay.querySelector(".search-close");
+  const input = overlay.querySelector("#overlay-search-input");
+  const resultsList = overlay.querySelector("#overlay-search-results");
+  const searchForm = overlay.querySelector(".search-form");
+  // Enter-Taste blockieren
+  if (searchForm) {
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const term = input.value.trim();
+      if (term.length > 1) {
+        const event = new Event("input");
+        input.dispatchEvent(event);
+      }
+    });
+  }
+  // Lunr-Index initialisieren, sobald verfügbar
+  const lang = document.documentElement.lang || "de";
+  const baseUrl = "";
+  const searchIndex = `${baseUrl}/${lang === "en" ? "en/" : ""}search.json`;
+  function initializeOverlaySearch() {
+    if (typeof initSearch !== "function") {
+      setTimeout(initializeOverlaySearch, 200);
+      return;
+    }
+    initSearch(searchIndex, lang, {
+      inputSelector: "#overlay-search-input",
+      resultsSelector: "#overlay-search-results"
+    });
+  }
+  initializeOverlaySearch();
+  // Overlay öffnen/schließen
+  searchToggle.addEventListener("click", (e) => {
+    e.preventDefault();
+    overlay.classList.remove("hidden");
+    input.focus();
+  });
+  closeBtn.addEventListener("click", () => {
+    overlay.classList.add("hidden");
+    resultsList.innerHTML = "";
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !overlay.classList.contains("hidden")) {
+      overlay.classList.add("hidden");
+      resultsList.innerHTML = "";
+      searchToggle.focus();
+    }
+  });
+  // Navigation stabilisieren (nach Resize oder Wechsel)
+  window.addEventListener("resize", () => {
+    const navMenu = document.getElementById("primary-menu");
+    if (window.innerWidth > 900 && navMenu) {
+      navMenu.classList.remove("active");
+    }
+  });
+});
+</script>
+   <main id="main-content" class="page">
+  <div class="container">
+   
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+  
+    
+        
+        
+        
+        
+        
+      
+    
+        
+        
+        
+        
+        
+      
+    
+        
+        
+        
+        
+        
+      
+    
+        
+        
+      
+    
+  
+
+  
+    
+    
+    
+    
+        
+        
+        
+        
+  
+
+  
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+  
+  
+  
+
+  
+    
+  
+    
+  
+    
+      
+      
+        
+          
+        
+          
+        
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              
+              
+              
+        
+      
+    
+  
+    
+      
+      
+    
+  
+
+
+<nav class="breadcrumb-nav" aria-label="Breadcrumb">
+  <ol class="breadcrumb">
+    
+      
+      
+      
+
+      <li class="breadcrumb-item">
+        
+          <a href="/en/">Home</a>
+        
+      </li>
+    
+      
+      
+      
+
+      <li class="breadcrumb-item">
+        
+          <span>Services</span>
+        
+      </li>
+    
+      
+      
+      
+
+      <li class="breadcrumb-item">
+        
+          <a href="/en/services/">All offers from A to Z</a>
+        
+      </li>
+    
+      
+      
+      
+
+      <li class="breadcrumb-item active">
+        
+          <span aria-current="page">SPARQL Endpoint</span>
+        
+      </li>
+    
+  </ol>
+</nav>
+
+   </div>
+  
+  <div class="container">
+    
+<header class="text-center">
+  
+  
+  <figure class="section-icon ">
+    <img src="/assets/icons/portal/Dienste.svg" alt="SPARQL Endpoint" />
+  </figure>
+  
+
+  
+  
+    
+  <h1>SPARQL Endpoint</h1>
+    
+  
+
+  
+  
+  <p class="lead text-center">What is the NFDI4Objects Knowledge Graph?</p>
+  
+</header>
+
+<div class="card-flex text-center">
+  
+</div>
+
+<p>The NFDI4Objects Knowledge Graph is a machine-readable representation of all data on this website.
+It connects information about persons, projects (trails), services, task areas, and other entities
+in a semantic network based on open standards (RDF, FOAF, Dublin Core).</p>
+
+<h2 id="use-cases">Use Cases</h2>
+
+<p><strong>Research:</strong> Analyze collaboration networks and project structures
+<strong>Integration:</strong> Integrate NFDI4Objects data into your applications
+<strong>Exploration:</strong> Discover relationships between different entities
+<strong>Automation:</strong> Use SPARQL queries for automated data extraction</p>
+
+<h3 id="technical-details">Technical Details</h3>
+
+<p>This interface uses <strong>YASGUI</strong> (Yet Another SPARQL GUI) for the query editor
+and client-side query execution via pattern matching. All queries are executed directly
+in your browser, without server infrastructure. The data is provided in Turtle format (TTL)
+and is automatically aggregated from all individual files during each website build (~12 KB, 23 files).</p>
+
+<p><strong>Note:</strong> This is a demo implementation supporting common query patterns
+(persons, projects, task areas). For more complex SPARQL queries, you can download the
+TTL file and use it with a full-featured SPARQL processor of your choice.</p>
+
+<div id="sparql-query"></div>
+
+<!-- NFDI4Objects SPARQL Interface -->
+<!-- Uses YASGUI (Yet Another SPARQL GUI) and Comunica for client-side querying -->
+
+<div id="sparql-interface">
+    <p class="text-center space">
+    <a href="/nfdi4objects.ttl" class="metadata-link btn btn-primary">
+      
+      <i class="fa fa-download" aria-hidden="true"></i> Download complete Knowledge Graph (TTL format)
+      
+    </a>
+  </p>
+  <div class="space-bxl">
+    <h3>SPARQL Query Interface</h3>
+    <p>
+      
+      This interface allows you to query the NFDI4Objects Knowledge Graph using SPARQL.
+      The queries run directly in your browser using the aggregated TTL file.
+      You can explore our linked data about persons, projects, services, and more.
+      
+    </p>
+     <strong>How to use:</strong>
+    <ul style="margin: 0.5rem 0 0 0; padding-left: 1.5rem;">
+      
+      <li>Click the <strong>▶ Execute</strong> button to run a query</li>
+      <li>Results appear in the <strong>Response</strong> tab below</li>
+      <li>Click an <strong>example query button</strong> below to load and execute it automatically</li>
+      <li>Edit the query in the editor and click Execute to see new results</li>
+      
+    </ul>
+  </div>
+
+
+
+  <div id="yasgui-container">
+    <div class="loading-message" id="sparql-loading-message">
+      
+       Loading SPARQL interface...
+      
+    </div>
+  </div>
+
+  <div class="sparql-examples">
+    <h3>Example Queries</h3>
+    <p>
+      
+      Click to view example SPARQL queries. You can copy them into the editor above.
+      
+    </p>
+
+    
+    <div class="example-query bg-sand">
+      <div class="example-query-header">
+        <h4 class="example-query-title">List all persons</h4>
+        <button type="button" class="example-query-toggle btn btn-primary chevron" aria-expanded="false" aria-controls="example-1" onclick="toggleExample(this)">
+          Show Code
+        </button>
+      </div>
+      <div id="example-1" class="example-query-content">
+        <p>Shows all persons in the Knowledge Graph with their names.</p>
+        <pre><code>PREFIX foaf: &lt;http://xmlns.com/foaf/0.1/&gt;
+PREFIX nfdicore: &lt;https://nfdi.fiz-karlsruhe.de/ontology#&gt;
+
+SELECT ?person ?name WHERE {
+  ?person a nfdicore:Person ;
+          foaf:name ?name .
+}
+ORDER BY ?name
+</code></pre>
+      </div>
+    </div>
+    
+    <div class="example-query bg-sand">
+      <div class="example-query-header">
+        <h4 class="example-query-title">Persons with ORCID ID</h4>
+        <button type="button" class="example-query-toggle btn btn-primary chevron" aria-expanded="false" aria-controls="example-2" onclick="toggleExample(this)">
+          Show Code
+        </button>
+      </div>
+      <div id="example-2" class="example-query-content">
+        <p>Finds all persons who have an ORCID ID.</p>
+        <pre><code>PREFIX foaf: &lt;http://xmlns.com/foaf/0.1/&gt;
+PREFIX nfdicore: &lt;https://nfdi.fiz-karlsruhe.de/ontology#&gt;
+PREFIX n4o: &lt;https://nfdi4objects.net/ontology#&gt;
+
+SELECT ?person ?name ?orcid WHERE {
+  ?person a nfdicore:Person ;
+          foaf:name ?name ;
+          n4o:orcidId ?orcid .
+}
+ORDER BY ?name
+</code></pre>
+      </div>
+    </div>
+    
+    <div class="example-query bg-sand">
+      <div class="example-query-header">
+        <h4 class="example-query-title">All projects (Trails)</h4>
+        <button type="button" class="example-query-toggle btn btn-primary chevron" aria-expanded="false" aria-controls="example-3" onclick="toggleExample(this)">
+          Show Code
+        </button>
+      </div>
+      <div id="example-3" class="example-query-content">
+        <p>Lists all trail projects with their titles.</p>
+        <pre><code>PREFIX skos: &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX nfdicore: &lt;https://nfdi.fiz-karlsruhe.de/ontology#&gt;
+
+SELECT ?project ?title WHERE {
+  ?project a nfdicore:Project ;
+           skos:prefLabel ?title .
+}
+ORDER BY ?title
+</code></pre>
+      </div>
+    </div>
+    
+    <div class="example-query bg-sand">
+      <div class="example-query-header">
+        <h4 class="example-query-title">Persons and their Task Areas</h4>
+        <button type="button" class="example-query-toggle btn btn-primary chevron" aria-expanded="false" aria-controls="example-4" onclick="toggleExample(this)">
+          Show Code
+        </button>
+      </div>
+      <div id="example-4" class="example-query-content">
+        <p>Shows which persons work in which task areas.</p>
+        <pre><code>PREFIX foaf: &lt;http://xmlns.com/foaf/0.1/&gt;
+PREFIX nfdicore: &lt;https://nfdi.fiz-karlsruhe.de/ontology#&gt;
+PREFIX n4o: &lt;https://nfdi4objects.net/ontology#&gt;
+
+SELECT ?person ?name ?taskArea WHERE {
+  ?person a nfdicore:Person ;
+          foaf:name ?name ;
+          n4o:worksIn ?taskArea .
+}
+ORDER BY ?name
+</code></pre>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<!-- Load YASGUI -->
+<link href="https://unpkg.com/@triply/yasgui/build/yasgui.min.css" rel="stylesheet" type="text/css" />
+
+<script src="https://unpkg.com/@triply/yasgui/build/yasgui.min.js"></script>
+
+<script>
+  (async function() {
+
+    // Get absolute URL for TTL file
+    const ttlUrl = new URL('/nfdi4objects.ttl', window.location.origin).href;
+
+    // Load and parse TTL data manually
+    let ttlData = null;
+    let triples = [];
+
+    try {
+      const response = await fetch(ttlUrl);
+      ttlData = await response.text();
+
+      // Simple triple extraction (works for our basic TTL format)
+      const lines = ttlData.split('\n');
+      let currentSubject = null;
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+
+        // Skip comments and empty lines
+        if (!trimmed || trimmed.startsWith('#') || trimmed.startsWith('@prefix')) continue;
+
+        // Extract subject (starts with <)
+        if (trimmed.startsWith('<')) {
+          const match = trimmed.match(/^<([^>]+)>/);
+          if (match) currentSubject = match[1];
+        }
+
+        // Extract predicate-object pairs
+        if (currentSubject && trimmed.includes(' ')) {
+          const parts = trimmed.split(/\s+/);
+          if (parts.length >= 2) {
+            triples.push({ subject: currentSubject, line: trimmed });
+          }
+        }
+      }
+
+    } catch (error) {
+      console.error('❌ Failed to load TTL data:', error);
+    }
+
+    // Initialize YASGUI with custom request config
+    const yasgui = new Yasgui(document.getElementById('yasgui-container'), {
+      requestConfig: {
+        endpoint: ttlUrl,
+        method: 'GET'
+      },
+      copyEndpointOnNewTab: false,
+      endpointCatalogueOptions: {
+        keys: []
+      },
+      yasrConfig: {
+        defaultPlugin: 'table',
+        plugins: ['table', 'error']
+      }
+    });
+
+    // Remove loading message
+    const loadingMsg = document.getElementById('sparql-loading-message');
+    if (loadingMsg) {
+      loadingMsg.remove();
+    }
+
+    // Get tab and configure
+    const tab = yasgui.getTab();
+    const yasqe = tab.yasqe;
+    const yasr = tab.yasr;
+
+    // Set initial query
+    yasqe.setValue(`PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX nfdicore: <https://nfdi.fiz-karlsruhe.de/ontology#>
+PREFIX n4o: <https://nfdi4objects.net/ontology#>
+
+SELECT ?person ?name WHERE {
+  ?person a nfdicore:Person ;
+          foaf:name ?name .
+} LIMIT 10`);
+
+    // Disable YASGUI's built-in request mechanism completely
+    yasqe.options.requestConfig = {
+      endpoint: ttlUrl,
+      method: 'GET'
+    };
+
+    // Override Yasqe's query function to prevent default behavior
+    yasqe.query = function() {
+      // Trigger our custom handler instead and return a resolved promise
+      return tab.handleYasqeQuery();
+    };
+
+    // Override the query execution at a lower level
+    tab.handleYasqeQuery = async function() {
+      if (!ttlData) {
+        yasr.setResponse({ error: 'TTL data not loaded' });
+        return;
+      }
+
+      try {
+        const query = yasqe.getValue();
+
+        // Show loading state
+        yasr.setResponse({
+          head: { vars: [] },
+          results: { bindings: [] }
+        });
+
+        // Small delay to show loading state
+        await new Promise(resolve => setTimeout(resolve, 50));
+
+        // Execute our custom query handler
+        const results = executeSimpleQuery(query, ttlData);
+
+        // Set results
+        yasr.setResponse(results);
+
+        // Force table view
+        setTimeout(() => {
+          // Select the table plugin to display results
+          if (yasr.selectPlugin) {
+            yasr.selectPlugin('table');
+          }
+        }, 100);
+
+        // Hide error messages that might appear from YASGUI's internal requests
+        setTimeout(() => {
+          const errorElements = document.querySelectorAll('.yasr .errorResult');
+          errorElements.forEach(el => el.style.display = 'none');
+        }, 100);
+
+      } catch (error) {
+        console.error('❌ Query error:', error);
+        yasr.setResponse({ error: error.message });
+      }
+    };
+
+    // Simple query executor for basic SELECT queries
+    function executeSimpleQuery(query, data) {
+      const bindings = [];
+
+      // Extract what we're selecting
+      const selectMatch = query.match(/SELECT\s+(.*?)\s+WHERE/is);
+      if (!selectMatch) {
+        throw new Error('Invalid SELECT query');
+      }
+
+      const selectClause = selectMatch[1];
+      const vars = selectClause.match(/\?(\w+)/g)?.map(v => v.substring(1)) || [];
+
+      // Check for unsupported features
+      if (query.match(/GROUP\s+BY|COUNT|FILTER|CONTAINS|OPTIONAL/i)) {
+        throw new Error('This demo implementation does not support GROUP BY, COUNT, FILTER, or OPTIONAL. Please download the TTL file and use a full SPARQL processor.');
+      }
+
+      // Check for Person queries
+      if (query.includes('nfdicore:Person') && query.includes('foaf:name')) {
+        const needsTaskArea = query.includes('n4o:worksIn');
+        const needsOrcid = query.includes('n4o:orcidId');
+
+        // Extract all person URIs and their names line by line
+        const lines = data.split('\n');
+        let currentPerson = null;
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+
+          // Check for person URI
+          const personUriMatch = line.match(/^<(https:\/\/nfdi4objects\.net\/persons\/[^>]+)>/);
+          if (personUriMatch) {
+            currentPerson = personUriMatch[1];
+          }
+
+          // Check if this is a person type declaration
+          if (currentPerson && line.includes('rdf:type nfdicore:Person')) {
+            // Skip invalid URIs (template with /persons//)
+            if (currentPerson.includes('/persons//')) {
+              currentPerson = null;
+              continue;
+            }
+
+            // Look ahead for properties in next few lines
+            let personName = null;
+            const taskAreas = [];
+            let orcidId = null;
+
+            for (let j = i; j < Math.min(i + 30, lines.length); j++) {
+              const dataLine = lines[j].trim();
+
+              // Extract name
+              const nameMatch = dataLine.match(/foaf:name\s+"([^"]+)"/);
+              if (nameMatch && !personName) {
+                personName = nameMatch[1];
+              }
+
+              // Extract task areas
+              const taskAreaMatch = dataLine.match(/n4o:worksIn\s+<([^>]+)>/);
+              if (taskAreaMatch) {
+                taskAreas.push(taskAreaMatch[1]);
+              }
+
+              // Extract ORCID
+              const orcidMatch = dataLine.match(/n4o:orcidId\s+"([^"]+)"/);
+              if (orcidMatch && !orcidId) {
+                orcidId = orcidMatch[1];
+              }
+
+              // Stop if we hit another entity
+              if (j > i && dataLine.startsWith('#')) {
+                break;
+              }
+            }
+
+            // Skip empty names
+            if (!personName || personName.trim() === '') {
+              currentPerson = null;
+              continue;
+            }
+
+            // Skip if ORCID is required but not found
+            if (needsOrcid && !orcidId) {
+              currentPerson = null;
+              continue;
+            }
+
+            // Add bindings based on query requirements
+            if (needsTaskArea) {
+              // Add one binding per task area
+              if (taskAreas.length > 0) {
+                taskAreas.forEach(taskArea => {
+                  const binding = {
+                    person: { type: 'uri', value: currentPerson },
+                    name: { type: 'literal', value: personName },
+                    taskArea: { type: 'uri', value: taskArea }
+                  };
+                  if (needsOrcid && orcidId) {
+                    binding.orcid = { type: 'literal', value: orcidId };
+                  }
+                  bindings.push(binding);
+                });
+              }
+            } else {
+              // Just add person and name (and optionally ORCID)
+              const binding = {
+                person: { type: 'uri', value: currentPerson },
+                name: { type: 'literal', value: personName }
+              };
+              if (needsOrcid && orcidId) {
+                binding.orcid = { type: 'literal', value: orcidId };
+              }
+              bindings.push(binding);
+            }
+
+            // Reset for next person
+            currentPerson = null;
+          }
+        }
+      }
+      // Check for all persons query
+      else if (query.includes('nfdicore:Person')) {
+        const personMatches = data.matchAll(/<([^>]+)>\s+rdf:type\s+nfdicore:Person/g);
+
+        for (const match of personMatches) {
+          bindings.push({
+            person: { type: 'uri', value: match[1] }
+          });
+        }
+      }
+      // Check for projects/trails
+      else if (query.includes('nfdicore:Project')) {
+        // Find all project entries with their complete blocks
+        const projectBlocks = data.split(/(?=# Source: )/);
+
+        for (const block of projectBlocks) {
+          if (!block.includes('rdf:type nfdicore:Project')) continue;
+
+          // Extract URI
+          const uriMatch = block.match(/<(https:\/\/nfdi4objects\.net\/[^>]+)>/);
+          if (!uriMatch) continue;
+
+          const projectUri = uriMatch[1];
+
+          // Extract title
+          const titleMatch = block.match(/skos:prefLabel\s+"([^"]+)"/);
+          if (!titleMatch) continue;
+
+          const projectTitle = titleMatch[1];
+
+          bindings.push({
+            project: { type: 'uri', value: projectUri },
+            title: { type: 'literal', value: projectTitle }
+          });
+        }
+      }
+
+      // Apply LIMIT
+      const limitMatch = query.match(/LIMIT\s+(\d+)/i);
+      if (limitMatch) {
+        bindings.splice(parseInt(limitMatch[1]));
+      }
+
+      // If no bindings were found, throw an error instead of returning empty results
+      if (bindings.length === 0) {
+        throw new Error('No results found. This query pattern may not be supported by this demo implementation. Please download the TTL file and use a full SPARQL processor for complex queries.');
+      }
+
+      return {
+        head: { vars: vars },
+        results: { bindings: bindings }
+      };
+    }
+
+  })();
+</script>
+
+<!-- Toggle function for example queries -->
+<script>
+  function toggleExample(button) {
+    const content = document.getElementById(button.getAttribute('aria-controls'));
+    const isActive = content.classList.contains('active');
+
+    // Toggle active state
+    content.classList.toggle('active');
+
+    // Update aria-expanded attribute
+    const isExpanded = content.classList.contains('active');
+    button.setAttribute('aria-expanded', isExpanded.toString());
+
+    // Update button text based on language
+    const lang = 'en';
+    if (lang === 'en') {
+      button.textContent = isExpanded ? 'Hide Code' : 'Show Code';
+    } else {
+      button.textContent = isExpanded ? 'Code ausblenden' : 'Code anzeigen';
+    }
+  }
+</script>
+
+<h3 id="further-information">Further Information</h3>
+
+<ul>
+  <li><a href="https://www.w3.org/TR/sparql11-query/" target="_blank" rel="noopener">SPARQL 1.1 Query Language Specification</a></li>
+  <li><a href="https://www.w3.org/TR/turtle/" target="_blank" rel="noopener">RDF 1.1 Turtle Format</a></li>
+  <li><a href="/en/services/nfdi4objects-graph/">NFDI4Objects Knowledge Graph Service</a></li>
+</ul>
+
+
+    </div>
+  
+</main>
+
+  
+
+
+<footer class="site-footer bg-sand-light-img">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <p class="footer-headline">NFDI4Objects</p>
+                    <p>National Research Data Infrastructure<br> for material objects of human history</p>
+                    <div class="social-links">
+                        
+                        <a href="https://mastodon.social/@nfdi4objects" aria-label="Mastodon (öffnet in neuem Fenster)" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-mastodon" aria-hidden="true"></i>
+                        </a>
+                        
+                        <a href="https://www.linkedin.com/company/nfdi4objects" aria-label="LinkedIn (öffnet in neuem Fenster)" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                        </a>
+                        
+                        <a href="https://www.instagram.com/nfdi4objects" aria-label="Instagram (öffnet in neuem Fenster)" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                        </a>
+                        
+                        <a href="https://bsky.app/profile/nfdi4objects.bsky.social" aria-label="Bluesky (öffnet in neuem Fenster)" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-bluesky" aria-hidden="true"></i>
+                        </a>
+                        
+                        <a href="/feed.xml" aria-label="RSS (öffnet in neuem Fenster)" target="_blank" rel="noopener">
+                            <i class="fa-solid fa-rss" aria-hidden="true"></i>
+                        </a>
+                        
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <p class="footer-headline">Navigation</p>
+                    <ul class="footer-links">
+                        
+                        <li><a href="/en/about/mission/">About NFDI4Objects</a></li>
+                        
+                        <li><a href="/en/community/groups-networks/">Get Involved</a></li>
+                        
+                        <li><a href="/en/services/">Services</a></li>
+                        
+                        <li><a href="/en/news/">News</a></li>
+                        
+                        <li><a href="/events/">Events</a></li>
+                        
+                        <li><a href="/en/help/">Help</a></li>
+                        
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <p class="footer-headline">Rechtliches</p>
+                    <ul class="footer-links">
+                        
+                        <li><a href="https://www.dainst.org/en/imprint">Imprint</a></li>
+                        
+                        <li><a href="/en/legal/dataprotection/">Data protection</a></li>
+                        
+                        <li><a href="/en/accessibility/">Accessibility</a></li>
+                        
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <p class="footer-headline">Contact</p>
+                    <address>
+                        <p>NFDI4Objects</p>
+                        <p>E-Mail: <a href="mailto:info@nfdi4objects.net">info@nfdi4objects.net</a></p>
+                    </address>
+                    <ul class="footer-links">
+                        <li><a href="https://www.listserv.dfn.de/sympa/subscribe/n4o-newsletter">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="funding-info">
+                    <p>Funded by the German Research Foundation (DFG)</p>
+                    <img src="/assets/images/logos/dfg-logo.png" alt="DFG Logo" class="dfg-logo" width="60" height="40">
+                </div>
+
+                <div class="copyright">
+                    <p>© 2025 NFDI4Objects. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+  <!-- _includes/scripts.html -->
+<!-- Core Bundle: Navigation + Accessibility (combined) -->
+<script src="/assets/js/core.js"></script>
+
+<!-- Search (only loaded on search pages, kept separate) -->
+<script src="https://unpkg.com/lunr/lunr.js"></script>
+<script src="/assets/js/search.js" defer></script>
+
+
+
+</body>

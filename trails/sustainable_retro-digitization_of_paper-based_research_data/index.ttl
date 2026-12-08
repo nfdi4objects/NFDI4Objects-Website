@@ -1,0 +1,27 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix schema: <http://schema.org/> .
+@prefix sdo: <https://schema.org/> .
+@prefix nfdicore: <https://nfdi.fiz-karlsruhe.de/ontology#> .
+@prefix n4o: <https://nfdi4objects.net/ontology#> .
+
+<https://nfdi4objects.net/trails/sustainable_retro-digitization_of_paper-based_research_data>
+    rdf:type nfdicore:Project ;
+    skos:prefLabel "Nachhaltige Retrodigitalisierung papiergebundener Forschungsdaten"@de ;
+    dcterms:date "2024-09-25 10:24:12 +0000"^^xsd:date ;
+    foaf:homepage </trails/sustainable_retro-digitization_of_paper-based_research_data/> ;
+    n4o:relatedTaskArea <https://nfdi4objects.net/areas/ta5> ;
+    n4o:involvedInstitution "niedersaechsische-staats-und-universitaetsbibliothek-goettingen" ;
+    n4o:involvedInstitution "archäologisches-museum-hamburg" ;
+    n4o:involvedInstitution "niedersaechsisches-landesamt-fuer-denkmalpflege-projekt-denkmal-atlas" ;
+    n4o:involvedInstitution "staatliche-archive-bayern" ;
+    n4o:involvedInstitution "verbundzentrale-des-gbv" ;
+    dcterms:isPartOf <https://nfdi4objects.net> .
