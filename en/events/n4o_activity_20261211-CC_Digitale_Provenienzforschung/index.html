@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clustermeeting of the CC Digital Provenance Research | NFDI4Objects</title>
-  
   <meta name="description" content="Invitation to the last meeting of the CC 2026">
   
   <meta name="robots" content="index, follow">
@@ -27,9 +26,9 @@
     <meta property="og:locale" content="en_GB">
   
   
-  <link rel="alternate" hreflang="de" href="https://www.nfdi4objects.net/events/n4o_activity_20261211-CC_Digitale_Provenienzforschung">
+  <link rel="alternate" hreflang="de" href="https://www.nfdi4objects.net/events/n4o_activity_20261211-CC_Digitale_Provenienzforschung/">
   <link rel="alternate" hreflang="en" href="https://www.nfdi4objects.net/en/events/n4o_activity_20261211-CC_Digitale_Provenienzforschung/">
-  <link rel="alternate" hreflang="x-default" href="https://www.nfdi4objects.net/events/n4o_activity_20261211-CC_Digitale_Provenienzforschung">
+  <link rel="alternate" hreflang="x-default" href="https://www.nfdi4objects.net/events/n4o_activity_20261211-CC_Digitale_Provenienzforschung/">
   
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.nfdi4objects.net/en/events/n4o_activity_20261211-CC_Digitale_Provenienzforschung/">
@@ -52,7 +51,8 @@
   
   <meta name="twitter:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
   
-  <script type="application/ld+json">
+  
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -60,35 +60,22 @@
   "name": "Clustermeeting of the CC Digital Provenance Research",
   "headline": "Clustermeeting of the CC Digital Provenance Research",
   "description": "Invitation to the last meeting of the CC 2026",
-  
   "datePublished": "2026-12-03T00:00:00+01:00",
-  
-  
-  
   "dateModified": "2026-12-03T00:00:00+01:00",
-  
-  
-  
   "author": {
     "@type": "Organization",
     "name": "NFDI4Objects"
   },
-  
-  "publisher": {
+"publisher": {
     "@type": "Organization",
     "name": "NFDI4Objects",
-    "url": "https://www.nfdi4objects.net"
-    
-    ,
+    "url": "https://www.nfdi4objects.net",
     "logo": {
       "@type": "ImageObject",
       "url": "https://www.nfdi4objects.net/assets/images/og-default.jpg"
     }
-    
   },
-  
   "image": "https://www.nfdi4objects.net/assets/images/og-default.jpg",
-  
   "inLanguage": "en",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -97,12 +84,11 @@
 }
 </script>
 
-
-
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
 <link rel="manifest" href="/assets/images/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="NFDI4Objects – News" href="/en/feed.xml">
   <link rel="stylesheet" href="/assets/css/n4o.css">
   <style>
     :root {
@@ -110,7 +96,8 @@
     }
   </style>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- Font Awesome 7.0.1, selbst gehostet (assets/vendor/README.md) -->
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
 </head>
 
 <body class="bg-sand-light-img">
@@ -617,7 +604,7 @@
 
   
   
-    <a href="/events/n4o_activity_20261211-CC_Digitale_Provenienzforschung" lang="de">DE</a>
+    <a href="/events/n4o_activity_20261211-CC_Digitale_Provenienzforschung/" lang="de">DE</a>
     <span class="separator">|</span>
     <a href="/en/events/n4o_activity_20261211-CC_Digitale_Provenienzforschung/" class="active" lang="en" aria-current="true">EN</a>
   
@@ -665,26 +652,30 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-  // Lunr-Index initialisieren, sobald verfügbar
+  // Suche erst beim ersten Öffnen des Overlays initialisieren – sonst würde
+  // jede Seite den kompletten Suchindex laden.
   const lang = document.documentElement.lang || "de";
   const baseUrl = "";
   const searchIndex = `${baseUrl}/${lang === "en" ? "en/" : ""}search.json`;
+  let searchInitialized = false;
   function initializeOverlaySearch() {
+    if (searchInitialized) return;
     if (typeof initSearch !== "function") {
       setTimeout(initializeOverlaySearch, 200);
       return;
     }
+    searchInitialized = true;
     initSearch(searchIndex, lang, {
       inputSelector: "#overlay-search-input",
       resultsSelector: "#overlay-search-results"
     });
   }
-  initializeOverlaySearch();
   // Overlay öffnen/schließen
   searchToggle.addEventListener("click", (e) => {
     e.preventDefault();
     overlay.classList.remove("hidden");
     input.focus();
+    initializeOverlaySearch();
   });
   closeBtn.addEventListener("click", () => {
     overlay.classList.add("hidden");
@@ -822,7 +813,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <li class="breadcrumb-item">
         
-          <a href="/en/events/">Events</a>
+          <span>Events</span>
+        
+      </li>
+    
+      
+      
+      
+
+      <li class="breadcrumb-item">
+        
+          <a href="/en/events/all/">Events</a>
         
       </li>
     
@@ -1247,7 +1248,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <i class="fa-brands fa-bluesky" aria-hidden="true"></i>
                         </a>
                         
-                        <a href="/feed.xml" aria-label="RSS (öffnet in neuem Fenster)" target="_blank" rel="noopener">
+                        <a href="/en/feed.xml" aria-label="RSS (öffnet in neuem Fenster)" target="_blank" rel="noopener">
                             <i class="fa-solid fa-rss" aria-hidden="true"></i>
                         </a>
                         
@@ -1266,7 +1267,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         
                         <li><a href="/en/news/">News</a></li>
                         
-                        <li><a href="/events/">Events</a></li>
+                        <li><a href="/en/events/all/">Events</a></li>
                         
                         <li><a href="/en/help/">Help</a></li>
                         
@@ -1279,9 +1280,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         
                         <li><a href="https://www.dainst.org/en/imprint">Imprint</a></li>
                         
-                        <li><a href="/en/legal/dataprotection/">Data protection</a></li>
-                        
-                        <li><a href="/en/accessibility/">Accessibility</a></li>
+                        <li><a href="/en/dataprotection/">Data protection</a></li>
                         
                     </ul>
                 </div>
@@ -1314,8 +1313,8 @@ document.addEventListener("DOMContentLoaded", () => {
 <!-- Core Bundle: Navigation + Accessibility (combined) -->
 <script src="/assets/js/core.js"></script>
 
-<!-- Search (only loaded on search pages, kept separate) -->
-<script src="https://unpkg.com/lunr/lunr.js"></script>
+<!-- Suche: search.js ist klein; lunr.js und der Suchindex werden erst beim
+     Öffnen der Suche nachgeladen (siehe loadLunr in search.js) -->
 <script src="/assets/js/search.js" defer></script>
 
 

@@ -4,9 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VocFlow – Workflows for Vocabulary Publication and Maintenance | NFDI4Objects</title>
-  
-  <meta name="description" content="Description
-">
+  <meta name="description" content="The TWG VocFlow is dedicated to the organisational and procedural aspects of publishing and sustainably maintaining domain-specific vocabularies within NFDI4Objects. While many initiatives within the consortium have primarily focused on...">
   
   <meta name="robots" content="index, follow">
   
@@ -35,14 +33,13 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.nfdi4objects.net/en/twgs/vocflow-%E2%80%93-workflows-f%C3%BCr-vokabularver%C3%B6ffentlichung-und-pflege/">
   <meta property="og:title" content="VocFlow – Workflows for Vocabulary Publication and Maintenance">
-  <meta property="og:description" content="Description
-">
+  <meta property="og:description" content="The TWG VocFlow is dedicated to the organisational and procedural aspects of publishing and sustainably maintaining domain-specific vocabularies within NFDI4Objects. While many initiatives within the consortium have primarily focused on...">
   <meta property="og:site_name" content="NFDI4Objects">
   
   <meta property="og:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
   
   
-  <meta property="article:published_time" content="2026-12-08T15:46:24+01:00">
+  <meta property="article:published_time" content="2026-12-08T17:42:59+01:00">
   
   
   <meta name="twitter:card" content="summary_large_image">
@@ -50,49 +47,33 @@
   <meta name="twitter:site" content="@">
   
   <meta name="twitter:title" content="VocFlow – Workflows for Vocabulary Publication and Maintenance">
-  <meta name="twitter:description" content="Description
-">
+  <meta name="twitter:description" content="The TWG VocFlow is dedicated to the organisational and procedural aspects of publishing and sustainably maintaining domain-specific vocabularies within NFDI4Objects. While many initiatives within the consortium have primarily focused on...">
   
   <meta name="twitter:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
   
-  <script type="application/ld+json">
+  
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "url": "https://www.nfdi4objects.net/en/twgs/vocflow-%E2%80%93-workflows-f%C3%BCr-vokabularver%C3%B6ffentlichung-und-pflege/",
   "name": "VocFlow – Workflows for Vocabulary Publication and Maintenance",
   "headline": "VocFlow – Workflows for Vocabulary Publication and Maintenance",
-  "description": "Description
-",
-  
-  "datePublished": "2026-12-08T15:46:24+01:00",
-  
-  
-  
-  "dateModified": "2026-12-08T15:46:24+01:00",
-  
-  
-  
+  "description": "The TWG VocFlow is dedicated to the organisational and procedural aspects of publishing and sustainably maintaining domain-specific vocabularies within NFDI4Objects. While many initiatives within the consortium have primarily focused on...",
   "author": {
     "@type": "Organization",
     "name": "NFDI4Objects"
   },
-  
-  "publisher": {
+"publisher": {
     "@type": "Organization",
     "name": "NFDI4Objects",
-    "url": "https://www.nfdi4objects.net"
-    
-    ,
+    "url": "https://www.nfdi4objects.net",
     "logo": {
       "@type": "ImageObject",
       "url": "https://www.nfdi4objects.net/assets/images/og-default.jpg"
     }
-    
   },
-  
   "image": "https://www.nfdi4objects.net/assets/images/og-default.jpg",
-  
   "inLanguage": "en",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -101,12 +82,11 @@
 }
 </script>
 
-
-
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
 <link rel="manifest" href="/assets/images/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="NFDI4Objects – News" href="/en/feed.xml">
   <link rel="stylesheet" href="/assets/css/n4o.css">
   <style>
     :root {
@@ -114,7 +94,8 @@
     }
   </style>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- Font Awesome 7.0.1, selbst gehostet (assets/vendor/README.md) -->
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
 </head>
 
 <body class="bg-sand-light-img">
@@ -669,26 +650,30 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-  // Lunr-Index initialisieren, sobald verfügbar
+  // Suche erst beim ersten Öffnen des Overlays initialisieren – sonst würde
+  // jede Seite den kompletten Suchindex laden.
   const lang = document.documentElement.lang || "de";
   const baseUrl = "";
   const searchIndex = `${baseUrl}/${lang === "en" ? "en/" : ""}search.json`;
+  let searchInitialized = false;
   function initializeOverlaySearch() {
+    if (searchInitialized) return;
     if (typeof initSearch !== "function") {
       setTimeout(initializeOverlaySearch, 200);
       return;
     }
+    searchInitialized = true;
     initSearch(searchIndex, lang, {
       inputSelector: "#overlay-search-input",
       resultsSelector: "#overlay-search-results"
     });
   }
-  initializeOverlaySearch();
   // Overlay öffnen/schließen
   searchToggle.addEventListener("click", (e) => {
     e.preventDefault();
     overlay.classList.remove("hidden");
     input.focus();
+    initializeOverlaySearch();
   });
   closeBtn.addEventListener("click", () => {
     overlay.classList.add("hidden");
@@ -925,7 +910,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <h2 id="contact">Contact:</h2>
 
-<p>If you have any questions or are interested in working with us, please contact the two chairs of the TWG, <a href=""></a><a href="/_persons/en/michaelmarkert.md">Dr. Michael Markert</a> (Verbundzentrale des GBV) and <a href="/_persons/en/anjagerber.md">Anja Gerber</a>  (Klassik Stiftung Weimar).</p>
+<p>If you have any questions or are interested in working with us, please contact the two chairs of the TWG, <a href=""></a><a href="/en/persons/michaelmarkert/">Dr. Michael Markert</a> (Verbundzentrale des GBV) and <a href="/en/persons/anjagerber/">Anja Gerber</a>  (Klassik Stiftung Weimar).</p>
 
 <p>Further Information can be found at:</p>
 <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:20px 0;">
@@ -981,7 +966,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </p>
   <section class="bg-sand full-width-content margin-t">
   <p class="text-center space">
-    <a href="/en/community/twgs/" class="btn btn-primary">View all TWGs</a>
+    <a href="/en/twgs/" class="btn btn-primary">View all TWGs</a>
   </p>
 </section>
     </article>
@@ -1015,7 +1000,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <i class="fa-brands fa-bluesky" aria-hidden="true"></i>
                         </a>
                         
-                        <a href="/feed.xml" aria-label="RSS (öffnet in neuem Fenster)" target="_blank" rel="noopener">
+                        <a href="/en/feed.xml" aria-label="RSS (öffnet in neuem Fenster)" target="_blank" rel="noopener">
                             <i class="fa-solid fa-rss" aria-hidden="true"></i>
                         </a>
                         
@@ -1034,7 +1019,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         
                         <li><a href="/en/news/">News</a></li>
                         
-                        <li><a href="/events/">Events</a></li>
+                        <li><a href="/en/events/all/">Events</a></li>
                         
                         <li><a href="/en/help/">Help</a></li>
                         
@@ -1047,9 +1032,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         
                         <li><a href="https://www.dainst.org/en/imprint">Imprint</a></li>
                         
-                        <li><a href="/en/legal/dataprotection/">Data protection</a></li>
-                        
-                        <li><a href="/en/accessibility/">Accessibility</a></li>
+                        <li><a href="/en/dataprotection/">Data protection</a></li>
                         
                     </ul>
                 </div>
@@ -1082,8 +1065,8 @@ document.addEventListener("DOMContentLoaded", () => {
 <!-- Core Bundle: Navigation + Accessibility (combined) -->
 <script src="/assets/js/core.js"></script>
 
-<!-- Search (only loaded on search pages, kept separate) -->
-<script src="https://unpkg.com/lunr/lunr.js"></script>
+<!-- Suche: search.js ist klein; lunr.js und der Suchindex werden erst beim
+     Öffnen der Suche nachgeladen (siehe loadLunr in search.js) -->
 <script src="/assets/js/search.js" defer></script>
 
 

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>NFDI4Objects – News</title>
+  <subtitle>Forschungsdateninfrastruktur für materielle Objekte. Wir unterstützen Forschende bei der Verwaltung, Analyse und Veröffentlichung von Forschungsdaten.</subtitle>
+  <link href="https://www.nfdi4objects.net/en/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://www.nfdi4objects.net/en/news/" rel="alternate" type="text/html"/>
+  <id>https://www.nfdi4objects.net/en/feed.xml</id>
+  <updated>2026-12-03T00:00:00+01:00</updated>
+  <author><name>NFDI4Objects</name></author>
+  <entry>
+    <title>FORGE27 - Call for Contributions</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261203-CfC_FORGE27/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261203-CfC_FORGE27/</id>
+    <published>2026-12-03T00:00:00+01:00</published>
+    <updated>2026-12-03T00:00:00+01:00</updated>
+    <summary>In 2027, the FORGE conference — Research Data in the Humanities — will take place from 27 to 29 September 2027 at the Academy of Sciences and Literature, Mainz. The theme of the sixth edition of FORGE is: ‘Forging the Future’. Workshops, presentations, posters and lightning talks with plenary discussions...</summary>
+  </entry>
+  <entry>
+    <title>Documenting Provenance: Guidelines, Models, and Vocabularies</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261130-commons_beitrag_provenienz/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261130-commons_beitrag_provenienz/</id>
+    <published>2026-11-30T00:00:00+01:00</published>
+    <updated>2026-11-30T00:00:00+01:00</updated>
+    <summary>New Contribution in our Commons</summary>
+  </entry>
+  <entry>
+    <title>Events from the LIDO-Servicestation</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261126_LIDO_Servicestelle_Termine/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261126_LIDO_Servicestelle_Termine/</id>
+    <published>2026-11-26T00:00:00+01:00</published>
+    <updated>2026-11-26T00:00:00+01:00</updated>
+    <summary>From out network</summary>
+  </entry>
+  <entry>
+    <title>Conference “Artificial Intelligence and the Future of Small Disciplines”</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261123-rueckblick_Kleine_Faecher_KI_Tagung/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261123-rueckblick_Kleine_Faecher_KI_Tagung/</id>
+    <published>2026-11-23T00:00:00+01:00</published>
+    <updated>2026-11-23T00:00:00+01:00</updated>
+    <summary>Trowback</summary>
+  </entry>
+  <entry>
+    <title>Save the Date | 2. Cross-NFDI-Event authority data on building structures relating to &quot;vocabularies&quot;</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261119-std_bauwerksnormdaten_cross_nfdi/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261119-std_bauwerksnormdaten_cross_nfdi/</id>
+    <published>2026-11-19T00:00:00+01:00</published>
+    <updated>2026-11-19T00:00:00+01:00</updated>
+    <summary>26–27 Januar 2027, Lunch to Lunch</summary>
+  </entry>
+  <entry>
+    <title>Information and teaching materials on thesauri, PID, GND and controlled vocabularies</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_202611/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_202611/</id>
+    <published>2026-11-19T00:00:00+01:00</published>
+    <updated>2026-11-19T00:00:00+01:00</updated>
+    <summary>We would like to pass on the following enquiry from our network to you</summary>
+  </entry>
+  <entry>
+    <title>Workshop Provenance data for archaeological objects: specific features, sources, methods, challenges</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261118-rueckblick_ws_spk/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261118-rueckblick_ws_spk/</id>
+    <published>2026-11-18T00:00:00+01:00</published>
+    <updated>2026-11-18T00:00:00+01:00</updated>
+    <summary>Trowback</summary>
+  </entry>
+  <entry>
+    <title>Annual meeting of the Arbeitskreis Provenienzforschung</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261112-jahrestagung_provenienzforschung/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261112-jahrestagung_provenienzforschung/</id>
+    <published>2026-11-12T00:00:00+01:00</published>
+    <updated>2026-11-12T00:00:00+01:00</updated>
+    <summary>Throwback</summary>
+  </entry>
+  <entry>
+    <title>Inauguration of the new spokesperson for NFDI4Objects, Alexander E. Sollee</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261112-alexander_sollee/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261112-alexander_sollee/</id>
+    <published>2026-11-12T00:00:00+01:00</published>
+    <updated>2026-11-12T00:00:00+01:00</updated>
+    <summary>On 1 October 2026, PD Dr Alexander E. Sollee succeeded Prof. Dr Philipp von Rummel as Secretary-General of the German Archaeological Institute. He has also taken on the role of spokesperson for the NFDI4Objects consortium (under the BLV). On 1 October 2026, PD Dr Alexander E. Sollee succeeded Prof. Dr...</summary>
+  </entry>
+  <entry>
+    <title>Job offer: Data Scientist in the FDM team of the HUMAN ORIGINS Cluster of Excellence at the University of Tübingen</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261111-Stellenausschreibung_Tuebingen/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261111-Stellenausschreibung_Tuebingen/</id>
+    <published>2026-11-11T00:00:00+01:00</published>
+    <updated>2026-11-11T00:00:00+01:00</updated>
+    <summary>From our network</summary>
+  </entry>
+  <entry>
+    <title>Service certification is launching</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261102-service_zertifizierung/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261102-service_zertifizierung/</id>
+    <published>2026-11-02T00:00:00+01:00</published>
+    <updated>2026-11-02T00:00:00+01:00</updated>
+    <summary>Apply now!</summary>
+  </entry>
+  <entry>
+    <title>Workshop on FAIR Object Documentation in Museums and Collections, on 8–9 October in Berlin</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261029-WS_Rueckblick_FAIRe_Objektdokumentation/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261029-WS_Rueckblick_FAIRe_Objektdokumentation/</id>
+    <published>2026-10-29T00:00:00+01:00</published>
+    <updated>2026-10-29T00:00:00+01:00</updated>
+    <summary>Look Back</summary>
+  </entry>
+  <entry>
+    <title>Survey: „Research using Derivatives“ </title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261029-Surv_research_derivates/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261029-Surv_research_derivates/</id>
+    <published>2026-10-29T00:00:00+01:00</published>
+    <updated>2026-10-29T00:00:00+01:00</updated>
+    <summary>Participation until 15 November 2026</summary>
+  </entry>
+  <entry>
+    <title>Research Assistant (m/f/d) sought in the field of computer vision and digital cultural heritage, with the opportunity to pursue a PhD.</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261029_HTWK-Stelle/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261029_HTWK-Stelle/</id>
+    <published>2026-10-29T00:00:00+01:00</published>
+    <updated>2026-10-29T00:00:00+01:00</updated>
+    <summary>From our network</summary>
+  </entry>
+  <entry>
+    <title>Research Assistant (m/f/d) specialising in Digital Humanities wanted</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261028-Stelle_Propyl%C3%A4en_KSW/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261028-Stelle_Propyl%C3%A4en_KSW/</id>
+    <published>2026-10-28T00:00:00+01:00</published>
+    <updated>2026-10-28T00:00:00+01:00</updated>
+    <summary>From our Network</summary>
+  </entry>
+  <entry>
+    <title>Analysis of the survey on standards for archaeological site and monument data in Germany</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261028-Umfrage_Commons_Umfeldanalyse/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261028-Umfrage_Commons_Umfeldanalyse/</id>
+    <published>2026-10-28T00:00:00+01:00</published>
+    <updated>2026-10-28T00:00:00+01:00</updated>
+    <summary>New Commons Contribution</summary>
+  </entry>
+  <entry>
+    <title>Digital Classicist Seminar 2026/2027</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261028-digital_classicist_seminar/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261028-digital_classicist_seminar/</id>
+    <published>2026-10-28T00:00:00+01:00</published>
+    <updated>2026-10-28T00:00:00+01:00</updated>
+    <summary>From our network</summary>
+  </entry>
+  <entry>
+    <title>New Version of the Minimum Record Recommendation for Museums and Collections</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261021-neue_Version_MDS/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261021-neue_Version_MDS/</id>
+    <published>2026-10-21T00:00:00+02:00</published>
+    <updated>2026-10-21T00:00:00+02:00</updated>
+    <summary>From out Network</summary>
+  </entry>
+  <entry>
+    <title>Provenance data for archaeological objects: specific features, sources, methods, challenges on 12 and 13 November</title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261021-N4O_Workshop_Provenienzdaten_archaeologischer_objekte/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261021-N4O_Workshop_Provenienzdaten_archaeologischer_objekte/</id>
+    <published>2026-10-21T00:00:00+02:00</published>
+    <updated>2026-10-21T00:00:00+02:00</updated>
+    <summary>NFDI4Objects-Workshop</summary>
+  </entry>
+  <entry>
+    <title>3rd BASE4NFDI User Conference on 24 and 25 November 2026 in Berlin </title>
+    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261017-BASE_Anmeldung_User_Conference/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261017-BASE_Anmeldung_User_Conference/</id>
+    <published>2026-10-15T00:00:00+02:00</published>
+    <updated>2026-10-15T00:00:00+02:00</updated>
+    <summary>From out network</summary>
+  </entry>
+</feed>
+

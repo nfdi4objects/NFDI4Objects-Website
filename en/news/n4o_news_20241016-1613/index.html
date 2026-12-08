@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Call for Papers for CAA International Conference 2025 opened | NFDI4Objects</title>
-  
   <meta name="description" content="Annual conference of CAA International from 5 to 9 May 2025 in Athens">
   
   <meta name="robots" content="index, follow">
@@ -52,7 +51,8 @@
   
   <meta name="twitter:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
   
-  <script type="application/ld+json">
+  
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -60,35 +60,22 @@
   "name": "Call for Papers for CAA International Conference 2025 opened",
   "headline": "Call for Papers for CAA International Conference 2025 opened",
   "description": "Annual conference of CAA International from 5 to 9 May 2025 in Athens",
-  
   "datePublished": "2024-10-16T18:03:28+02:00",
-  
-  
-  
   "dateModified": "2024-10-16T18:03:28+02:00",
-  
-  
-  
   "author": {
     "@type": "Organization",
     "name": "NFDI4Objects"
   },
-  
-  "publisher": {
+"publisher": {
     "@type": "Organization",
     "name": "NFDI4Objects",
-    "url": "https://www.nfdi4objects.net"
-    
-    ,
+    "url": "https://www.nfdi4objects.net",
     "logo": {
       "@type": "ImageObject",
       "url": "https://www.nfdi4objects.net/assets/images/og-default.jpg"
     }
-    
   },
-  
   "image": "https://www.nfdi4objects.net/assets/images/og-default.jpg",
-  
   "inLanguage": "en",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -96,7 +83,6 @@
   }
 }
 </script>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -104,27 +90,22 @@
   "headline": "Call for Papers for CAA International Conference 2025 opened",
   "description": "Annual conference of CAA International from 5 to 9 May 2025 in Athens",
   "url": "https://www.nfdi4objects.net/en/news/n4o_news_20241016-1613/",
+  "inLanguage": "en",
   "datePublished": "2024-10-16T18:03:28+02:00",
-  
   "dateModified": "2024-10-16T18:03:28+02:00",
-  
   "author": {
     "@type": "Organization",
     "name": "NFDI4Objects"
   },
-  "publisher": {
+"publisher": {
     "@type": "Organization",
     "name": "NFDI4Objects",
-    "url": "https://www.nfdi4objects.net"
-    
-    ,
+    "url": "https://www.nfdi4objects.net",
     "logo": {
       "@type": "ImageObject",
       "url": "https://www.nfdi4objects.net/assets/images/og-default.jpg"
     }
-    
   },
-  
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.nfdi4objects.net/en/news/n4o_news_20241016-1613/"
@@ -132,12 +113,11 @@
 }
 </script>
 
-
-
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
 <link rel="manifest" href="/assets/images/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="NFDI4Objects – News" href="/en/feed.xml">
   <link rel="stylesheet" href="/assets/css/n4o.css">
   <style>
     :root {
@@ -145,7 +125,8 @@
     }
   </style>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- Font Awesome 7.0.1, selbst gehostet (assets/vendor/README.md) -->
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
 </head>
 
 <body class="bg-sand-light-img">
@@ -700,26 +681,30 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-  // Lunr-Index initialisieren, sobald verfügbar
+  // Suche erst beim ersten Öffnen des Overlays initialisieren – sonst würde
+  // jede Seite den kompletten Suchindex laden.
   const lang = document.documentElement.lang || "de";
   const baseUrl = "";
   const searchIndex = `${baseUrl}/${lang === "en" ? "en/" : ""}search.json`;
+  let searchInitialized = false;
   function initializeOverlaySearch() {
+    if (searchInitialized) return;
     if (typeof initSearch !== "function") {
       setTimeout(initializeOverlaySearch, 200);
       return;
     }
+    searchInitialized = true;
     initSearch(searchIndex, lang, {
       inputSelector: "#overlay-search-input",
       resultsSelector: "#overlay-search-results"
     });
   }
-  initializeOverlaySearch();
   // Overlay öffnen/schließen
   searchToggle.addEventListener("click", (e) => {
     e.preventDefault();
     overlay.classList.remove("hidden");
     input.focus();
+    initializeOverlaySearch();
   });
   closeBtn.addEventListener("click", () => {
     overlay.classList.add("hidden");
@@ -884,17 +869,17 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="news-content">
     <p>Next year, the CAA International conference will take place in Athens from 5 to 9 May 2025.</p>
 
-<p><strong>NFDI4Objects</strong> is represented by <strong><em>Session 17 “Comparing the Incomparable: Managing and Analysing Data from Heterogeneous Sources in Archaeological Research”</em></strong>. The session will be chaired by <a href="https://www.nfdi4objects.net/portal/persons/fabianriebschl%C3%A4ger/">Fabian Riebschläger</a> (German Archaeological Institute), Lisa Steinmann (German Archaeological Institute) and <a href="https://www.nfdi4objects.net/portal/persons/julianhollaender/">Julian Hollaender</a> (State Office for Monument Preservation Baden-Württemberg).</p>
+<p><strong>NFDI4Objects</strong> is represented by <strong><em>Session 17 “Comparing the Incomparable: Managing and Analysing Data from Heterogeneous Sources in Archaeological Research”</em></strong>. The session will be chaired by <a href="/persons/fabianriebschl%C3%A4ger/">Fabian Riebschläger</a> (German Archaeological Institute), Lisa Steinmann (German Archaeological Institute) and <a href="/persons/julianhollaender/">Julian Hollaender</a> (State Office for Monument Preservation Baden-Württemberg).</p>
 
-<p>The session is related to the Temporary Working Group “<a href="https://www.nfdi4objects.net/en/portal/twgs/sach-und-geodaten-in-der-prim%C3%A4rdokumentation/">Object- and geodata in the primary documentation</a>” and the Community Cluster “<a href="https://www.nfdi4objects.net/en/portal/ccs/cc-23-grabungsdokumentation/">On-site Documentation</a>”.</p>
+<p>The session is related to the Temporary Working Group “<a href="/en/twgs/sach-und-geodaten-in-der-prim%C3%A4rdokumentation/">Object- and geodata in the primary documentation</a>” and the Community Cluster “<a href="/en/ccs/cc-grabungsdokumentation/">On-site Documentation</a>”.</p>
 
 <p>All information on the content of the session can be found <a href="https://2025.caaconference.org/call-for-papers/session-list/#S17">here</a>.</p>
 
 <p><strong>Abstracts for papers and posters for individual sessions</strong> can still be submitted until <strong>24 November 2024</strong>. <a href="https://2025.caaconference.org/call-for-papers/">Here you can find the Call for Papers</a>. We look forward to your numerous submissions.</p>
 
-<p><img src="/assets/img/news/cfp-caa2025-s17-v3.png" alt="Call for Papers for CAA 2025 (© CAA)." title="Call for Papers for CAA 2025 (© CAA)." /></p>
+<p><img src="/assets/images/news/cfp-caa2025-s17-v3.png" alt="Call for Papers for CAA 2025 (© CAA)." title="Call for Papers for CAA 2025 (© CAA)." /></p>
 
-<p>You can find more information about the CAA International Conference 2025 <a href="https://www.nfdi4objects.net/en/activities/n4o_activity_20241016-0928/">here</a>.<a href="https://www.nfdi4objects.net/activities/n4o_activity_20241016-0928/"></a></p>
+<p>You can find more information about the CAA International Conference 2025 <a href="/en/events/n4o_activity_20241016-0928/">here</a>.<a href="/events/n4o_activity_20241016-0928/"></a></p>
 
   </div>
   
@@ -1208,7 +1193,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <i class="fa-brands fa-bluesky" aria-hidden="true"></i>
                         </a>
                         
-                        <a href="/feed.xml" aria-label="RSS (öffnet in neuem Fenster)" target="_blank" rel="noopener">
+                        <a href="/en/feed.xml" aria-label="RSS (öffnet in neuem Fenster)" target="_blank" rel="noopener">
                             <i class="fa-solid fa-rss" aria-hidden="true"></i>
                         </a>
                         
@@ -1227,7 +1212,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         
                         <li><a href="/en/news/">News</a></li>
                         
-                        <li><a href="/events/">Events</a></li>
+                        <li><a href="/en/events/all/">Events</a></li>
                         
                         <li><a href="/en/help/">Help</a></li>
                         
@@ -1240,9 +1225,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         
                         <li><a href="https://www.dainst.org/en/imprint">Imprint</a></li>
                         
-                        <li><a href="/en/legal/dataprotection/">Data protection</a></li>
-                        
-                        <li><a href="/en/accessibility/">Accessibility</a></li>
+                        <li><a href="/en/dataprotection/">Data protection</a></li>
                         
                     </ul>
                 </div>
@@ -1275,8 +1258,8 @@ document.addEventListener("DOMContentLoaded", () => {
 <!-- Core Bundle: Navigation + Accessibility (combined) -->
 <script src="/assets/js/core.js"></script>
 
-<!-- Search (only loaded on search pages, kept separate) -->
-<script src="https://unpkg.com/lunr/lunr.js"></script>
+<!-- Suche: search.js ist klein; lunr.js und der Suchindex werden erst beim
+     Öffnen der Suche nachgeladen (siehe loadLunr in search.js) -->
 <script src="/assets/js/search.js" defer></script>
 
 

@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NFDI4Objects at the FDM Theme Days 2025 | NFDI4Objects</title>
-  
   <meta name="description" content="Shaping the future - creating structures">
   
   <meta name="robots" content="index, follow">
@@ -52,7 +51,8 @@
   
   <meta name="twitter:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
   
-  <script type="application/ld+json">
+  
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -60,35 +60,22 @@
   "name": "NFDI4Objects at the FDM Theme Days 2025",
   "headline": "NFDI4Objects at the FDM Theme Days 2025",
   "description": "Shaping the future - creating structures",
-  
   "datePublished": "2025-07-07T17:17:40+02:00",
-  
-  
-  
   "dateModified": "2025-07-07T17:17:40+02:00",
-  
-  
-  
   "author": {
     "@type": "Organization",
     "name": "NFDI4Objects"
   },
-  
-  "publisher": {
+"publisher": {
     "@type": "Organization",
     "name": "NFDI4Objects",
-    "url": "https://www.nfdi4objects.net"
-    
-    ,
+    "url": "https://www.nfdi4objects.net",
     "logo": {
       "@type": "ImageObject",
       "url": "https://www.nfdi4objects.net/assets/images/og-default.jpg"
     }
-    
   },
-  
   "image": "https://www.nfdi4objects.net/assets/images/og-default.jpg",
-  
   "inLanguage": "en",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -96,7 +83,6 @@
   }
 }
 </script>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -104,27 +90,22 @@
   "headline": "NFDI4Objects at the FDM Theme Days 2025",
   "description": "Shaping the future - creating structures",
   "url": "https://www.nfdi4objects.net/en/news/n4o_news_20250707-1538/",
+  "inLanguage": "en",
   "datePublished": "2025-07-07T17:17:40+02:00",
-  
   "dateModified": "2025-07-07T17:17:40+02:00",
-  
   "author": {
     "@type": "Organization",
     "name": "NFDI4Objects"
   },
-  "publisher": {
+"publisher": {
     "@type": "Organization",
     "name": "NFDI4Objects",
-    "url": "https://www.nfdi4objects.net"
-    
-    ,
+    "url": "https://www.nfdi4objects.net",
     "logo": {
       "@type": "ImageObject",
       "url": "https://www.nfdi4objects.net/assets/images/og-default.jpg"
     }
-    
   },
-  
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.nfdi4objects.net/en/news/n4o_news_20250707-1538/"
@@ -132,12 +113,11 @@
 }
 </script>
 
-
-
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
 <link rel="manifest" href="/assets/images/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="NFDI4Objects – News" href="/en/feed.xml">
   <link rel="stylesheet" href="/assets/css/n4o.css">
   <style>
     :root {
@@ -145,7 +125,8 @@
     }
   </style>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- Font Awesome 7.0.1, selbst gehostet (assets/vendor/README.md) -->
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
 </head>
 
 <body class="bg-sand-light-img">
@@ -700,26 +681,30 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-  // Lunr-Index initialisieren, sobald verfügbar
+  // Suche erst beim ersten Öffnen des Overlays initialisieren – sonst würde
+  // jede Seite den kompletten Suchindex laden.
   const lang = document.documentElement.lang || "de";
   const baseUrl = "";
   const searchIndex = `${baseUrl}/${lang === "en" ? "en/" : ""}search.json`;
+  let searchInitialized = false;
   function initializeOverlaySearch() {
+    if (searchInitialized) return;
     if (typeof initSearch !== "function") {
       setTimeout(initializeOverlaySearch, 200);
       return;
     }
+    searchInitialized = true;
     initSearch(searchIndex, lang, {
       inputSelector: "#overlay-search-input",
       resultsSelector: "#overlay-search-results"
     });
   }
-  initializeOverlaySearch();
   // Overlay öffnen/schließen
   searchToggle.addEventListener("click", (e) => {
     e.preventDefault();
     overlay.classList.remove("hidden");
     input.focus();
+    initializeOverlaySearch();
   });
   closeBtn.addEventListener("click", () => {
     overlay.classList.add("hidden");
@@ -884,7 +869,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="news-content">
     <p>The second Rhineland-Palatinate RDM Theme Days took place at the Academy of Sciences and Literature from 11-12 June 2025, this time under the motto <em><a href="https://www.hs-mainz.de/forschung/forschung-transfer/projekte/fdm-thementage-1/">Shaping the future - creating structures</a></em>.</p>
 
-<p><img src="/assets/img/news/1024-684.jpg" alt="Group photo of the participants at the RDM Theme Days Rhineland-Palatinate 2025." title="Group photo of the participants at the RDM Theme Days Rhineland-Palatinate 2025. Photo: Jennifer Wettig" /></p>
+<p><img src="/assets/images/news/1024-684.jpg" alt="Group photo of the participants at the RDM Theme Days Rhineland-Palatinate 2025." title="Group photo of the participants at the RDM Theme Days Rhineland-Palatinate 2025. Photo: Jennifer Wettig" /></p>
 
 <p><strong>Group photo of the participants at the RDM Theme Days Rhineland-Palatinate 2025.</strong>
 <em>Photo: Jennifer Wettig</em></p>
@@ -899,7 +884,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <p>NFDI4Objects is a co-operation partner of the RDM theme days and was actively involved in the event, both in the opening panel discussion and in the various working groups.</p>
 
-<p><img src="/assets/img/news/1024-768.jpg" alt="Panel discussion at the opening of the FDM Theme Days Rhineland-Palatinate 2025." title="Panel discussion at the opening of the FDM Theme Days Rhineland-Palatinate 2025. Photo: Sandra Schröer-Spang" /></p>
+<p><img src="/assets/images/news/1024-768.jpg" alt="Panel discussion at the opening of the FDM Theme Days Rhineland-Palatinate 2025." title="Panel discussion at the opening of the FDM Theme Days Rhineland-Palatinate 2025. Photo: Sandra Schröer-Spang" /></p>
 
 <p><strong>Panel discussion at the opening of the FDM Theme Days Rhineland-Palatinate 2025.</strong>
 f.l. Julia Schneider (moderator), John Carter Wood (NFDI4Memory, Leibniz Institute of European History Mainz), Sarah Pittroff (NFDI4Culture, Academy of Sciences and Literature Mainz), Kai-Christian Bruhn (NFDI4Objects, Mainz University of Applied Sciences), Marina Lemaire (eScience Service Centre, University of Trier), Johannes Liermann (NFDI4Chem, JGU Mainz).
@@ -1173,7 +1158,7 @@ f.l. Julia Schneider (moderator), John Carter Wood (NFDI4Memory, Leibniz Institu
                             <i class="fa-brands fa-bluesky" aria-hidden="true"></i>
                         </a>
                         
-                        <a href="/feed.xml" aria-label="RSS (öffnet in neuem Fenster)" target="_blank" rel="noopener">
+                        <a href="/en/feed.xml" aria-label="RSS (öffnet in neuem Fenster)" target="_blank" rel="noopener">
                             <i class="fa-solid fa-rss" aria-hidden="true"></i>
                         </a>
                         
@@ -1192,7 +1177,7 @@ f.l. Julia Schneider (moderator), John Carter Wood (NFDI4Memory, Leibniz Institu
                         
                         <li><a href="/en/news/">News</a></li>
                         
-                        <li><a href="/events/">Events</a></li>
+                        <li><a href="/en/events/all/">Events</a></li>
                         
                         <li><a href="/en/help/">Help</a></li>
                         
@@ -1205,9 +1190,7 @@ f.l. Julia Schneider (moderator), John Carter Wood (NFDI4Memory, Leibniz Institu
                         
                         <li><a href="https://www.dainst.org/en/imprint">Imprint</a></li>
                         
-                        <li><a href="/en/legal/dataprotection/">Data protection</a></li>
-                        
-                        <li><a href="/en/accessibility/">Accessibility</a></li>
+                        <li><a href="/en/dataprotection/">Data protection</a></li>
                         
                     </ul>
                 </div>
@@ -1240,8 +1223,8 @@ f.l. Julia Schneider (moderator), John Carter Wood (NFDI4Memory, Leibniz Institu
 <!-- Core Bundle: Navigation + Accessibility (combined) -->
 <script src="/assets/js/core.js"></script>
 
-<!-- Search (only loaded on search pages, kept separate) -->
-<script src="https://unpkg.com/lunr/lunr.js"></script>
+<!-- Suche: search.js ist klein; lunr.js und der Suchindex werden erst beim
+     Öffnen der Suche nachgeladen (siehe loadLunr in search.js) -->
 <script src="/assets/js/search.js" defer></script>
 
 

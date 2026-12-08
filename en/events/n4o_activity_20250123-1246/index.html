@@ -3,8 +3,7 @@
   <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Workshop "Uncertainties and Vagueness in Provenance Data and their Modeling" | NFDI4Objects</title>
-  
+  <title>Workshop &quot;Uncertainties and Vagueness in Provenance Data and their Modeling&quot; | NFDI4Objects</title>
   <meta name="description" content="on Thursday, January 23rd, from 1:00 pm on">
   
   <meta name="robots" content="index, follow">
@@ -33,7 +32,7 @@
   
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.nfdi4objects.net/en/events/n4o_activity_20250123-1246/">
-  <meta property="og:title" content="Workshop "Uncertainties and Vagueness in Provenance Data and their Modeling"">
+  <meta property="og:title" content="Workshop &quot;Uncertainties and Vagueness in Provenance Data and their Modeling&quot;">
   <meta property="og:description" content="on Thursday, January 23rd, from 1:00 pm on">
   <meta property="og:site_name" content="NFDI4Objects">
   
@@ -47,48 +46,36 @@
   
   <meta name="twitter:site" content="@">
   
-  <meta name="twitter:title" content="Workshop "Uncertainties and Vagueness in Provenance Data and their Modeling"">
+  <meta name="twitter:title" content="Workshop &quot;Uncertainties and Vagueness in Provenance Data and their Modeling&quot;">
   <meta name="twitter:description" content="on Thursday, January 23rd, from 1:00 pm on">
   
   <meta name="twitter:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
   
-  <script type="application/ld+json">
+  
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "url": "https://www.nfdi4objects.net/en/events/n4o_activity_20250123-1246/",
-  "name": "Workshop "Uncertainties and Vagueness in Provenance Data and their Modeling"",
-  "headline": "Workshop "Uncertainties and Vagueness in Provenance Data and their Modeling"",
+  "name": "Workshop \"Uncertainties and Vagueness in Provenance Data and their Modeling\"",
+  "headline": "Workshop \"Uncertainties and Vagueness in Provenance Data and their Modeling\"",
   "description": "on Thursday, January 23rd, from 1:00 pm on",
-  
   "datePublished": "2025-01-16T00:00:00+01:00",
-  
-  
-  
   "dateModified": "2025-01-16T00:00:00+01:00",
-  
-  
-  
   "author": {
     "@type": "Organization",
     "name": "NFDI4Objects"
   },
-  
-  "publisher": {
+"publisher": {
     "@type": "Organization",
     "name": "NFDI4Objects",
-    "url": "https://www.nfdi4objects.net"
-    
-    ,
+    "url": "https://www.nfdi4objects.net",
     "logo": {
       "@type": "ImageObject",
       "url": "https://www.nfdi4objects.net/assets/images/og-default.jpg"
     }
-    
   },
-  
   "image": "https://www.nfdi4objects.net/assets/images/og-default.jpg",
-  
   "inLanguage": "en",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -97,12 +84,11 @@
 }
 </script>
 
-
-
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
 <link rel="manifest" href="/assets/images/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="NFDI4Objects – News" href="/en/feed.xml">
   <link rel="stylesheet" href="/assets/css/n4o.css">
   <style>
     :root {
@@ -110,7 +96,8 @@
     }
   </style>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- Font Awesome 7.0.1, selbst gehostet (assets/vendor/README.md) -->
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
 </head>
 
 <body class="bg-sand-light-img">
@@ -665,26 +652,30 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-  // Lunr-Index initialisieren, sobald verfügbar
+  // Suche erst beim ersten Öffnen des Overlays initialisieren – sonst würde
+  // jede Seite den kompletten Suchindex laden.
   const lang = document.documentElement.lang || "de";
   const baseUrl = "";
   const searchIndex = `${baseUrl}/${lang === "en" ? "en/" : ""}search.json`;
+  let searchInitialized = false;
   function initializeOverlaySearch() {
+    if (searchInitialized) return;
     if (typeof initSearch !== "function") {
       setTimeout(initializeOverlaySearch, 200);
       return;
     }
+    searchInitialized = true;
     initSearch(searchIndex, lang, {
       inputSelector: "#overlay-search-input",
       resultsSelector: "#overlay-search-results"
     });
   }
-  initializeOverlaySearch();
   // Overlay öffnen/schließen
   searchToggle.addEventListener("click", (e) => {
     e.preventDefault();
     overlay.classList.remove("hidden");
     input.focus();
+    initializeOverlaySearch();
   });
   closeBtn.addEventListener("click", () => {
     overlay.classList.add("hidden");
@@ -822,7 +813,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <li class="breadcrumb-item">
         
-          <a href="/en/events/">Events</a>
+          <span>Events</span>
+        
+      </li>
+    
+      
+      
+      
+
+      <li class="breadcrumb-item">
+        
+          <a href="/en/events/all/">Events</a>
         
       </li>
     
@@ -871,7 +872,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="event-content">
     <h1 id="report-from-the-workshop">Report from the workshop</h1>
 
-<p>On the afternoon of 23 January, the online workshop Uncertainties and Vagueness in Provenance Data and their Modelling, organised by the Community Cluster <a href="https://www.nfdi4objects.net/en/portal/ccs/cc5_provenance_research/">Digital Provenance Research</a>, took place. As part of the <a href="https://www.nfdi4objects.net/en/portal/trails/digital_provenance_research_methodologies_concepts_and_name_authority_files/">Trail 2.4</a> work programme, various aspects of the topic were to be examined in keynote speeches and a broad discussion.</p>
+<p>On the afternoon of 23 January, the online workshop Uncertainties and Vagueness in Provenance Data and their Modelling, organised by the Community Cluster <a href="/en/ccs/cc_provenance_research/">Digital Provenance Research</a>, took place. As part of the <a href="/en/trails/digital_provenance_research_methodologies_concepts_and_name_authority_files/">Trail 2.4</a> work programme, various aspects of the topic were to be examined in keynote speeches and a broad discussion.</p>
 
 <p>The workshop focussed on the spectrum of gaps, vagueness and uncertainties in provenance data. In addition, the needs in dealing with these and possibly derivable recommendations for mapping were discussed. Modelling options and practical examples were also discussed.</p>
 
@@ -883,7 +884,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <p><strong>Moritz Strickert</strong> from the Specialised Information Service for Social and Cultural Anthropology at the HU Berlin University Library and <strong>Werner Schweibenz</strong> from the MuseumsInformationsSystem of the Baden-Württemberg Library Service Centre reported on ethnological thesaurus work with the GND ethnicities and xTree.</p>
 
-<p>At the end of the workshop,<a href="https://zenodo.org/records/14707873"> <strong>Florian Thiery</strong></a> and <strong>Karsten Tolle</strong> reported on the work of the NFDI4Objects TWG <a href="https://www.nfdi4objects.net/en/portal/twgs/community-standards-for-modelling-fuzziness-wobbliness-in-research-data-using-semantic-web-technologies-and-formalisms-fuzzywobblysw/">Community Standards for modelling fuzziness &amp; wobbliness in research data using Semantic Web technologies and formalisms</a> within the Community Cluster <a href="https://www.nfdi4objects.net/en/portal/ccs/cc-15-semantic-modelling-linked-open-data/">Semantic Modelling and Linked Open Data</a> and presented a survey on the needs assessment of the mapping of uncertainties and vagueness in object databases.</p>
+<p>At the end of the workshop,<a href="https://zenodo.org/records/14707873"> <strong>Florian Thiery</strong></a> and <strong>Karsten Tolle</strong> reported on the work of the NFDI4Objects TWG <a href="/en/twgs/community-standards-for-modelling-fuzziness-wobbliness-in-research-data-using-semantic-web-technologies-and-formalisms-fuzzywobblysw/">Community Standards for modelling fuzziness &amp; wobbliness in research data using Semantic Web technologies and formalisms</a> within the Community Cluster <a href="/en/ccs/cc-semantic-modelling-linked-open-data/">Semantic Modelling and Linked Open Data</a> and presented a survey on the needs assessment of the mapping of uncertainties and vagueness in object databases.</p>
 
 <p>The discussions and results of the workshop will be incorporated into a Trail 2.4 white paper.A thematically in-depth follow-up workshop is planned for next year.</p>
 
@@ -1132,7 +1133,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <i class="fa-brands fa-bluesky" aria-hidden="true"></i>
                         </a>
                         
-                        <a href="/feed.xml" aria-label="RSS (öffnet in neuem Fenster)" target="_blank" rel="noopener">
+                        <a href="/en/feed.xml" aria-label="RSS (öffnet in neuem Fenster)" target="_blank" rel="noopener">
                             <i class="fa-solid fa-rss" aria-hidden="true"></i>
                         </a>
                         
@@ -1151,7 +1152,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         
                         <li><a href="/en/news/">News</a></li>
                         
-                        <li><a href="/events/">Events</a></li>
+                        <li><a href="/en/events/all/">Events</a></li>
                         
                         <li><a href="/en/help/">Help</a></li>
                         
@@ -1164,9 +1165,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         
                         <li><a href="https://www.dainst.org/en/imprint">Imprint</a></li>
                         
-                        <li><a href="/en/legal/dataprotection/">Data protection</a></li>
-                        
-                        <li><a href="/en/accessibility/">Accessibility</a></li>
+                        <li><a href="/en/dataprotection/">Data protection</a></li>
                         
                     </ul>
                 </div>
@@ -1199,8 +1198,8 @@ document.addEventListener("DOMContentLoaded", () => {
 <!-- Core Bundle: Navigation + Accessibility (combined) -->
 <script src="/assets/js/core.js"></script>
 
-<!-- Search (only loaded on search pages, kept separate) -->
-<script src="https://unpkg.com/lunr/lunr.js"></script>
+<!-- Suche: search.js ist klein; lunr.js und der Suchindex werden erst beim
+     Öffnen der Suche nachgeladen (siehe loadLunr in search.js) -->
 <script src="/assets/js/search.js" defer></script>
 
 

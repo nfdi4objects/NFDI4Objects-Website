@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Objects as inscription carriers: The materiality of inscribed cultural assets in digital space | NFDI4Objects</title>
-  
   <meta name="description" content="Online workshop on 22 October 2024">
   
   <meta name="robots" content="index, follow">
@@ -52,7 +51,8 @@
   
   <meta name="twitter:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
   
-  <script type="application/ld+json">
+  
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -60,35 +60,22 @@
   "name": "Objects as inscription carriers: The materiality of inscribed cultural assets in digital space",
   "headline": "Objects as inscription carriers: The materiality of inscribed cultural assets in digital space",
   "description": "Online workshop on 22 October 2024",
-  
   "datePublished": "2024-10-16T00:00:00+02:00",
-  
-  
-  
   "dateModified": "2024-10-16T00:00:00+02:00",
-  
-  
-  
   "author": {
     "@type": "Organization",
     "name": "NFDI4Objects"
   },
-  
-  "publisher": {
+"publisher": {
     "@type": "Organization",
     "name": "NFDI4Objects",
-    "url": "https://www.nfdi4objects.net"
-    
-    ,
+    "url": "https://www.nfdi4objects.net",
     "logo": {
       "@type": "ImageObject",
       "url": "https://www.nfdi4objects.net/assets/images/og-default.jpg"
     }
-    
   },
-  
   "image": "https://www.nfdi4objects.net/assets/images/og-default.jpg",
-  
   "inLanguage": "en",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -97,12 +84,11 @@
 }
 </script>
 
-
-
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
 <link rel="manifest" href="/assets/images/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="NFDI4Objects – News" href="/en/feed.xml">
   <link rel="stylesheet" href="/assets/css/n4o.css">
   <style>
     :root {
@@ -110,7 +96,8 @@
     }
   </style>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- Font Awesome 7.0.1, selbst gehostet (assets/vendor/README.md) -->
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
 </head>
 
 <body class="bg-sand-light-img">
@@ -665,26 +652,30 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-  // Lunr-Index initialisieren, sobald verfügbar
+  // Suche erst beim ersten Öffnen des Overlays initialisieren – sonst würde
+  // jede Seite den kompletten Suchindex laden.
   const lang = document.documentElement.lang || "de";
   const baseUrl = "";
   const searchIndex = `${baseUrl}/${lang === "en" ? "en/" : ""}search.json`;
+  let searchInitialized = false;
   function initializeOverlaySearch() {
+    if (searchInitialized) return;
     if (typeof initSearch !== "function") {
       setTimeout(initializeOverlaySearch, 200);
       return;
     }
+    searchInitialized = true;
     initSearch(searchIndex, lang, {
       inputSelector: "#overlay-search-input",
       resultsSelector: "#overlay-search-results"
     });
   }
-  initializeOverlaySearch();
   // Overlay öffnen/schließen
   searchToggle.addEventListener("click", (e) => {
     e.preventDefault();
     overlay.classList.remove("hidden");
     input.focus();
+    initializeOverlaySearch();
   });
   closeBtn.addEventListener("click", () => {
     overlay.classList.add("hidden");
@@ -822,7 +813,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <li class="breadcrumb-item">
         
-          <a href="/en/events/">Events</a>
+          <span>Events</span>
+        
+      </li>
+    
+      
+      
+      
+
+      <li class="breadcrumb-item">
+        
+          <a href="/en/events/all/">Events</a>
         
       </li>
     
@@ -869,7 +870,7 @@ document.addEventListener("DOMContentLoaded", () => {
   
 
   <div class="event-content">
-    <p>The NFDI4Objects <strong><a href="https://www.nfdi4objects.net/en/portal/ccs/cc8_objects_as_information_carriers/">Community Cluster ‘Objects as Inscription Carriers’</a></strong> is organising an initial workshop. The aim is to evaluate the status quo of the recording and researchability of inscribed cultural artefacts from different specialist perspectives. The starting point is the research data of labelled objects, which are (so far) accessible in databases and digital editions in varying quality and structure.</p>
+    <p>The NFDI4Objects <strong><a href="/en/ccs/cc_objects_as_information_carriers/">Community Cluster ‘Objects as Inscription Carriers’</a></strong> is organising an initial workshop. The aim is to evaluate the status quo of the recording and researchability of inscribed cultural artefacts from different specialist perspectives. The starting point is the research data of labelled objects, which are (so far) accessible in databases and digital editions in varying quality and structure.</p>
 
 <p>Inscribed artefacts have so far been used in research with a focus on their texts and not their material properties. Specialisations and disciplinary approaches have promoted this imbalance. In contrast, the workshop will focus on the materiality of the written media and their modelling in the research data: How and what data is captured, indexed and made searchable in a digital environment? The workshop will compare the status quo, the possibilities and feasibilities offered by the Semantic Web and Linked Open Data, as well as their handling in various disciplines. The workshop is designed to be interdisciplinary and will bring together representatives from different disciplines, firstly to meet the needs of different disciplines and their typical object types, and secondly to ensure an exchange of ideas and inspiration across disciplinary boundaries.</p>
 
@@ -912,7 +913,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <p>3:00 pm to 3:30 pm: Summary &amp; final discussion</p>
 
-<p>Further information on the CC ‘Objects as inscription carriers’ can be found in our <a href="https://www.nfdi4objects.net/en/portal/ccs/cc8_objects_as_information_carriers/">portal</a>.</p>
+<p>Further information on the CC ‘Objects as inscription carriers’ can be found in our <a href="/en/ccs/cc_objects_as_information_carriers/">portal</a>.</p>
 
   </div>
 
@@ -1103,7 +1104,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <i class="fa-brands fa-bluesky" aria-hidden="true"></i>
                         </a>
                         
-                        <a href="/feed.xml" aria-label="RSS (öffnet in neuem Fenster)" target="_blank" rel="noopener">
+                        <a href="/en/feed.xml" aria-label="RSS (öffnet in neuem Fenster)" target="_blank" rel="noopener">
                             <i class="fa-solid fa-rss" aria-hidden="true"></i>
                         </a>
                         
@@ -1122,7 +1123,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         
                         <li><a href="/en/news/">News</a></li>
                         
-                        <li><a href="/events/">Events</a></li>
+                        <li><a href="/en/events/all/">Events</a></li>
                         
                         <li><a href="/en/help/">Help</a></li>
                         
@@ -1135,9 +1136,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         
                         <li><a href="https://www.dainst.org/en/imprint">Imprint</a></li>
                         
-                        <li><a href="/en/legal/dataprotection/">Data protection</a></li>
-                        
-                        <li><a href="/en/accessibility/">Accessibility</a></li>
+                        <li><a href="/en/dataprotection/">Data protection</a></li>
                         
                     </ul>
                 </div>
@@ -1170,8 +1169,8 @@ document.addEventListener("DOMContentLoaded", () => {
 <!-- Core Bundle: Navigation + Accessibility (combined) -->
 <script src="/assets/js/core.js"></script>
 
-<!-- Search (only loaded on search pages, kept separate) -->
-<script src="https://unpkg.com/lunr/lunr.js"></script>
+<!-- Suche: search.js ist klein; lunr.js und der Suchindex werden erst beim
+     Öffnen der Suche nachgeladen (siehe loadLunr in search.js) -->
 <script src="/assets/js/search.js" defer></script>
 
 

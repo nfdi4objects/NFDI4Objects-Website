@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Internationale Vernetzung beim DARIAH Annual Event 2025 | NFDI4Objects</title>
-  
   <meta name="description" content="17. bis 20. Juni 2025">
   
   <meta name="robots" content="index, follow">
@@ -52,7 +51,8 @@
   
   <meta name="twitter:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
   
-  <script type="application/ld+json">
+  
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -60,35 +60,22 @@
   "name": "Internationale Vernetzung beim DARIAH Annual Event 2025",
   "headline": "Internationale Vernetzung beim DARIAH Annual Event 2025",
   "description": "17. bis 20. Juni 2025",
-  
   "datePublished": "2025-07-16T12:22:59+02:00",
-  
-  
-  
   "dateModified": "2025-07-16T12:22:59+02:00",
-  
-  
-  
   "author": {
     "@type": "Organization",
     "name": "NFDI4Objects"
   },
-  
-  "publisher": {
+"publisher": {
     "@type": "Organization",
     "name": "NFDI4Objects",
-    "url": "https://www.nfdi4objects.net"
-    
-    ,
+    "url": "https://www.nfdi4objects.net",
     "logo": {
       "@type": "ImageObject",
       "url": "https://www.nfdi4objects.net/assets/images/og-default.jpg"
     }
-    
   },
-  
   "image": "https://www.nfdi4objects.net/assets/images/og-default.jpg",
-  
   "inLanguage": "de",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -96,7 +83,6 @@
   }
 }
 </script>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -104,27 +90,22 @@
   "headline": "Internationale Vernetzung beim DARIAH Annual Event 2025",
   "description": "17. bis 20. Juni 2025",
   "url": "https://www.nfdi4objects.net/news/n4o_news_20250716-1028/",
+  "inLanguage": "de",
   "datePublished": "2025-07-16T12:22:59+02:00",
-  
   "dateModified": "2025-07-16T12:22:59+02:00",
-  
   "author": {
     "@type": "Organization",
     "name": "NFDI4Objects"
   },
-  "publisher": {
+"publisher": {
     "@type": "Organization",
     "name": "NFDI4Objects",
-    "url": "https://www.nfdi4objects.net"
-    
-    ,
+    "url": "https://www.nfdi4objects.net",
     "logo": {
       "@type": "ImageObject",
       "url": "https://www.nfdi4objects.net/assets/images/og-default.jpg"
     }
-    
   },
-  
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.nfdi4objects.net/news/n4o_news_20250716-1028/"
@@ -132,12 +113,11 @@
 }
 </script>
 
-
-
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
 <link rel="manifest" href="/assets/images/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="NFDI4Objects – News" href="/feed.xml">
   <link rel="stylesheet" href="/assets/css/n4o.css">
   <style>
     :root {
@@ -145,7 +125,8 @@
     }
   </style>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- Font Awesome 7.0.1, selbst gehostet (assets/vendor/README.md) -->
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
 </head>
 
 <body class="bg-sand-light-img">
@@ -700,26 +681,30 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-  // Lunr-Index initialisieren, sobald verfügbar
+  // Suche erst beim ersten Öffnen des Overlays initialisieren – sonst würde
+  // jede Seite den kompletten Suchindex laden.
   const lang = document.documentElement.lang || "de";
   const baseUrl = "";
   const searchIndex = `${baseUrl}/${lang === "en" ? "en/" : ""}search.json`;
+  let searchInitialized = false;
   function initializeOverlaySearch() {
+    if (searchInitialized) return;
     if (typeof initSearch !== "function") {
       setTimeout(initializeOverlaySearch, 200);
       return;
     }
+    searchInitialized = true;
     initSearch(searchIndex, lang, {
       inputSelector: "#overlay-search-input",
       resultsSelector: "#overlay-search-results"
     });
   }
-  initializeOverlaySearch();
   // Overlay öffnen/schließen
   searchToggle.addEventListener("click", (e) => {
     e.preventDefault();
     overlay.classList.remove("hidden");
     input.focus();
+    initializeOverlaySearch();
   });
   closeBtn.addEventListener("click", () => {
     overlay.classList.add("hidden");
@@ -888,13 +873,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <p>Im Rahmen der Postersession präsentierte Kristina Fischer (Task Area 4) ihre aktuelle Arbeit zur Entwicklung eines menschen- und maschinenlesbaren Fachthesaurus für die Konservierung/Restaurierung archäologischer Kulturgüter. Die Präsentation zeigte, wie die Auswertung bestehender, unstrukturierter Textdaten dazu beitragen kann, restauratorisches Wissen aus der Vergangenheit zu erschließen und durch die Überführung in standardisierte Vokabularformate nachhaltig zugänglich zu machen. Das Poster wurde in der Zenodo-Community der Tagung veröffentlicht und ist <a href="https://doi.org/10.5281/zenodo.15718772">hier</a> abrufbar.</p>
 
-<p>Stefanie Baars (Task Area 2) nahm an der <a href="https://www.dariah.eu/activities/working-groups/wg-digital-numismatics/">Digital Numismatics Working Group</a> von DARIAH teil. Diese Arbeitsgruppe fördert die Anwendung von Linked Open Data (LOD) und Semantic-Web-Technologien in der Numismatik, um den Austausch und die Interoperabilität innerhalb der Geisteswissenschaften zu verbessern. Dabei entwickelt sie Werkzeuge, Tutorials und Dienstleistungen, unterstützt Forschungsprojekte und arbeitet mit internationalen Netzwerken wie <a href="Nomisma.org">Nomisma.org</a> zusammen.</p>
+<p>Stefanie Baars (Task Area 2) nahm an der <a href="https://www.dariah.eu/activities/working-groups/wg-digital-numismatics/">Digital Numismatics Working Group</a> von DARIAH teil. Diese Arbeitsgruppe fördert die Anwendung von Linked Open Data (LOD) und Semantic-Web-Technologien in der Numismatik, um den Austausch und die Interoperabilität innerhalb der Geisteswissenschaften zu verbessern. Dabei entwickelt sie Werkzeuge, Tutorials und Dienstleistungen, unterstützt Forschungsprojekte und arbeitet mit internationalen Netzwerken wie <a href="https://nomisma.org">Nomisma.org</a> zusammen.</p>
 
 <p>Die internationale Veranstaltung zeichnete sich durch ihre beeindruckende Vielfalt aus. Teilnehmende aus Australien, Brasilien, Griechenland, England und vielen weiteren Ländern stellten ihre aktuellen Projekte vor und tauschten sich über unterschiedliche Blickwinkel sowie innovative Ansätze aus. Besonders bereichernd war die Mischung aus verschiedenen Karrierestufen und fachkulturellen Hintergründen, die zu lebendigen Diskussionen und neuen Perspektiven führte.</p>
 
 <p>Das DARIAH Annual Event 2025 bestätigte einmal mehr die Bedeutung internationaler Vernetzung für die Weiterentwicklung digitaler Forschungsinfrastrukturen.</p>
 
-<p><img src="/assets/img/news/768-1024.jpg" alt="Auch das kulturelle Programm kam nicht zu kurz: Stadtführung durch Göttingen. Foto: Anja Gerber." title="Auch das kulturelle Programm kam nicht zu kurz: Stadtführung durch Göttingen. Foto: Anja Gerber." /></p>
+<p><img src="/assets/images/news/768-1024.jpg" alt="Auch das kulturelle Programm kam nicht zu kurz: Stadtführung durch Göttingen. Foto: Anja Gerber." title="Auch das kulturelle Programm kam nicht zu kurz: Stadtführung durch Göttingen. Foto: Anja Gerber." /></p>
 
 <p><em>Auch das kulturelle Programm kam nicht zu kurz: Stadtführung durch Göttingen. Foto: Anja Gerber.</em></p>
 
@@ -1295,7 +1280,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         
                         <li><a href="/news/">News</a></li>
                         
-                        <li><a href="/events/">Events</a></li>
+                        <li><a href="/events/all/">Events</a></li>
                         
                         <li><a href="/help/">Hilfe</a></li>
                         
@@ -1309,8 +1294,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         <li><a href="https://www.dainst.org/impressum">Impressum</a></li>
                         
                         <li><a href="/dataprotection/">Datenschutz</a></li>
-                        
-                        <li><a href="/accessibility/">Barrierefreiheit</a></li>
                         
                     </ul>
                 </div>
@@ -1343,8 +1326,8 @@ document.addEventListener("DOMContentLoaded", () => {
 <!-- Core Bundle: Navigation + Accessibility (combined) -->
 <script src="/assets/js/core.js"></script>
 
-<!-- Search (only loaded on search pages, kept separate) -->
-<script src="https://unpkg.com/lunr/lunr.js"></script>
+<!-- Suche: search.js ist klein; lunr.js und der Suchindex werden erst beim
+     Öffnen der Suche nachgeladen (siehe loadLunr in search.js) -->
 <script src="/assets/js/search.js" defer></script>
 
 

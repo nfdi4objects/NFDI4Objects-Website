@@ -4,9 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Conservation Data Framework | NFDI4Objects</title>
-  
-  <meta name="description" content="Beschreibung
-">
+  <meta name="description" content="Das Conservation Data Framework (kurz: CDF) ist ein offenes Referenzrahmenwerk für die standardisierte Datenerfassung und -kuratierung konservatorisch-restauratorischer Daten. Es verbindet ein Metadatenschema mit einem kontrollierten Metadatenvokabular und einer formalen Anwendungs-Ontologie....">
   
   <meta name="robots" content="index, follow">
   
@@ -35,14 +33,13 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.nfdi4objects.net/services/conservation-data-framework/">
   <meta property="og:title" content="Conservation Data Framework">
-  <meta property="og:description" content="Beschreibung
-">
+  <meta property="og:description" content="Das Conservation Data Framework (kurz: CDF) ist ein offenes Referenzrahmenwerk für die standardisierte Datenerfassung und -kuratierung konservatorisch-restauratorischer Daten. Es verbindet ein Metadatenschema mit einem kontrollierten Metadatenvokabular und einer formalen Anwendungs-Ontologie....">
   <meta property="og:site_name" content="NFDI4Objects">
   
   <meta property="og:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
   
   
-  <meta property="article:published_time" content="2026-12-08T15:46:24+01:00">
+  <meta property="article:published_time" content="2026-12-08T17:42:59+01:00">
   
   
   <meta name="twitter:card" content="summary_large_image">
@@ -50,49 +47,33 @@
   <meta name="twitter:site" content="@">
   
   <meta name="twitter:title" content="Conservation Data Framework">
-  <meta name="twitter:description" content="Beschreibung
-">
+  <meta name="twitter:description" content="Das Conservation Data Framework (kurz: CDF) ist ein offenes Referenzrahmenwerk für die standardisierte Datenerfassung und -kuratierung konservatorisch-restauratorischer Daten. Es verbindet ein Metadatenschema mit einem kontrollierten Metadatenvokabular und einer formalen Anwendungs-Ontologie....">
   
   <meta name="twitter:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
   
-  <script type="application/ld+json">
+  
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "url": "https://www.nfdi4objects.net/services/conservation-data-framework/",
   "name": "Conservation Data Framework",
   "headline": "Conservation Data Framework",
-  "description": "Beschreibung
-",
-  
-  "datePublished": "2026-12-08T15:46:24+01:00",
-  
-  
-  
-  "dateModified": "2026-12-08T15:46:24+01:00",
-  
-  
-  
+  "description": "Das Conservation Data Framework (kurz: CDF) ist ein offenes Referenzrahmenwerk für die standardisierte Datenerfassung und -kuratierung konservatorisch-restauratorischer Daten. Es verbindet ein Metadatenschema mit einem kontrollierten Metadatenvokabular und einer formalen Anwendungs-Ontologie....",
   "author": {
     "@type": "Organization",
     "name": "NFDI4Objects"
   },
-  
-  "publisher": {
+"publisher": {
     "@type": "Organization",
     "name": "NFDI4Objects",
-    "url": "https://www.nfdi4objects.net"
-    
-    ,
+    "url": "https://www.nfdi4objects.net",
     "logo": {
       "@type": "ImageObject",
       "url": "https://www.nfdi4objects.net/assets/images/og-default.jpg"
     }
-    
   },
-  
   "image": "https://www.nfdi4objects.net/assets/images/og-default.jpg",
-  
   "inLanguage": "de",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -101,12 +82,11 @@
 }
 </script>
 
-
-
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
 <link rel="manifest" href="/assets/images/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="NFDI4Objects – News" href="/feed.xml">
   <link rel="stylesheet" href="/assets/css/n4o.css">
   <style>
     :root {
@@ -114,7 +94,8 @@
     }
   </style>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- Font Awesome 7.0.1, selbst gehostet (assets/vendor/README.md) -->
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
 </head>
 
 <body class="bg-sand-light-img">
@@ -699,26 +680,30 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-  // Lunr-Index initialisieren, sobald verfügbar
+  // Suche erst beim ersten Öffnen des Overlays initialisieren – sonst würde
+  // jede Seite den kompletten Suchindex laden.
   const lang = document.documentElement.lang || "de";
   const baseUrl = "";
   const searchIndex = `${baseUrl}/${lang === "en" ? "en/" : ""}search.json`;
+  let searchInitialized = false;
   function initializeOverlaySearch() {
+    if (searchInitialized) return;
     if (typeof initSearch !== "function") {
       setTimeout(initializeOverlaySearch, 200);
       return;
     }
+    searchInitialized = true;
     initSearch(searchIndex, lang, {
       inputSelector: "#overlay-search-input",
       resultsSelector: "#overlay-search-results"
     });
   }
-  initializeOverlaySearch();
   // Overlay öffnen/schließen
   searchToggle.addEventListener("click", (e) => {
     e.preventDefault();
     overlay.classList.remove("hidden");
     input.focus();
+    initializeOverlaySearch();
   });
   closeBtn.addEventListener("click", () => {
     overlay.classList.add("hidden");
@@ -1127,7 +1112,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <p>Der Referenzrahmen unterstützt die Modellierung unterschiedlicher konservatorischer Informationsarten unabhängig vom Fachbereich (Archäologie, Gemälde, Textil, Baudenkmalpflegen/Architektur, Leder, etc.), darunter Zustandsbeschreibungen, analytische Untersuchungen, Maßnahmenprotokolle, Material- und Werkzeugangaben sowie Entscheidungsprozesse. Diese Informationen liegen in der Praxis häufig fragmentiert in Freitextberichten, Tabellen oder proprietären Dateien vor. Das Conservation Data Framework bietet ein gemeinsames Bezugssystem, mit welchem solche Daten systematisch strukturiert, eindeutig referenziert und miteinander verknüpfbar werden können. Technisch basiert das Framework auf offenen Standards und etablierten Repräsentationsformaten des Semantic Web.</p>
 
-<p>Nutzende des Frameworks beginnen typischerweise mit der strukturierten Erfassung restauratorischer Dokumentation in einem Formular- oder Anwendungskontext, wie sie beispielhaft in der <a href="(https://conservationdata.github.io/docu/#/)">Conservation Documentation Mockup-Page</a> simuliert ist. Hier werden während der Eingabe Fachbegriffe aus verknüpften Normvokabularen vorgeschlagen, sodass Datenwerte zu Materialien, Maßnahmen, Werkzeuge und Zuständen eindeutig identifiziert und semantisch verlinkt werden können. Die so entstehenden Datensätze können anschließend exportiert, in andere institutionelle Systeme integriert oder öffentlich publiziert werden. Dadurch werden standortübergreifende Auswertungen, Vergleichsstudien und die Aggregation konservatorischer Informationen über Sammlungen, Projekte und Zeiträume hinweg möglich. Der besondere Mehrwert des Conservation Data Framework liegt in der engen Verzahnung von fachlicher Modellierung und formaler Wissensrepräsentation innerhalb eines offenen und gemeinschaftlich gepflegten Rahmens. Es ermöglicht nicht nur strukturierte Dokumentation, sondern schafft die Voraussetzungen für nachhaltige Datenintegration und Anschlussfähigkeit der Konservierung-Restaurierung an übergeordnete Infrastrukturen.</p>
+<p>Nutzende des Frameworks beginnen typischerweise mit der strukturierten Erfassung restauratorischer Dokumentation in einem Formular- oder Anwendungskontext, wie sie beispielhaft in der <a href="https://conservationdata.github.io/docu/#/">Conservation Documentation Mockup-Page</a> simuliert ist. Hier werden während der Eingabe Fachbegriffe aus verknüpften Normvokabularen vorgeschlagen, sodass Datenwerte zu Materialien, Maßnahmen, Werkzeuge und Zuständen eindeutig identifiziert und semantisch verlinkt werden können. Die so entstehenden Datensätze können anschließend exportiert, in andere institutionelle Systeme integriert oder öffentlich publiziert werden. Dadurch werden standortübergreifende Auswertungen, Vergleichsstudien und die Aggregation konservatorischer Informationen über Sammlungen, Projekte und Zeiträume hinweg möglich. Der besondere Mehrwert des Conservation Data Framework liegt in der engen Verzahnung von fachlicher Modellierung und formaler Wissensrepräsentation innerhalb eines offenen und gemeinschaftlich gepflegten Rahmens. Es ermöglicht nicht nur strukturierte Dokumentation, sondern schafft die Voraussetzungen für nachhaltige Datenintegration und Anschlussfähigkeit der Konservierung-Restaurierung an übergeordnete Infrastrukturen.</p>
 
       </div>
 
@@ -1241,7 +1226,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         
                         <li><a href="/news/">News</a></li>
                         
-                        <li><a href="/events/">Events</a></li>
+                        <li><a href="/events/all/">Events</a></li>
                         
                         <li><a href="/help/">Hilfe</a></li>
                         
@@ -1255,8 +1240,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         <li><a href="https://www.dainst.org/impressum">Impressum</a></li>
                         
                         <li><a href="/dataprotection/">Datenschutz</a></li>
-                        
-                        <li><a href="/accessibility/">Barrierefreiheit</a></li>
                         
                     </ul>
                 </div>
@@ -1289,8 +1272,8 @@ document.addEventListener("DOMContentLoaded", () => {
 <!-- Core Bundle: Navigation + Accessibility (combined) -->
 <script src="/assets/js/core.js"></script>
 
-<!-- Search (only loaded on search pages, kept separate) -->
-<script src="https://unpkg.com/lunr/lunr.js"></script>
+<!-- Suche: search.js ist klein; lunr.js und der Suchindex werden erst beim
+     Öffnen der Suche nachgeladen (siehe loadLunr in search.js) -->
 <script src="/assets/js/search.js" defer></script>
 
 

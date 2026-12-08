@@ -4,8 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cluster meeting CC Provenance Research | NFDI4Objects</title>
-  
-  <meta name="description" content="Invitation to the constituent meeting on 29 February 2024 ">
+  <meta name="description" content="Invitation to the constituent meeting on 29 February 2024">
   
   <meta name="robots" content="index, follow">
   
@@ -34,7 +33,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.nfdi4objects.net/en/news/n4o_news_20250229-1107/">
   <meta property="og:title" content="Cluster meeting CC Provenance Research">
-  <meta property="og:description" content="Invitation to the constituent meeting on 29 February 2024 ">
+  <meta property="og:description" content="Invitation to the constituent meeting on 29 February 2024">
   <meta property="og:site_name" content="NFDI4Objects">
   
   <meta property="og:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
@@ -48,47 +47,35 @@
   <meta name="twitter:site" content="@">
   
   <meta name="twitter:title" content="Cluster meeting CC Provenance Research">
-  <meta name="twitter:description" content="Invitation to the constituent meeting on 29 February 2024 ">
+  <meta name="twitter:description" content="Invitation to the constituent meeting on 29 February 2024">
   
   <meta name="twitter:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
   
-  <script type="application/ld+json">
+  
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "url": "https://www.nfdi4objects.net/en/news/n4o_news_20250229-1107/",
   "name": "Cluster meeting CC Provenance Research",
   "headline": "Cluster meeting CC Provenance Research",
-  "description": "Invitation to the constituent meeting on 29 February 2024 ",
-  
+  "description": "Invitation to the constituent meeting on 29 February 2024",
   "datePublished": "2024-02-29T08:03:00+01:00",
-  
-  
-  
   "dateModified": "2024-02-29T08:03:00+01:00",
-  
-  
-  
   "author": {
     "@type": "Organization",
     "name": "NFDI4Objects"
   },
-  
-  "publisher": {
+"publisher": {
     "@type": "Organization",
     "name": "NFDI4Objects",
-    "url": "https://www.nfdi4objects.net"
-    
-    ,
+    "url": "https://www.nfdi4objects.net",
     "logo": {
       "@type": "ImageObject",
       "url": "https://www.nfdi4objects.net/assets/images/og-default.jpg"
     }
-    
   },
-  
   "image": "https://www.nfdi4objects.net/assets/images/og-default.jpg",
-  
   "inLanguage": "en",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -96,35 +83,29 @@
   }
 }
 </script>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "NewsArticle",
   "headline": "Cluster meeting CC Provenance Research",
-  "description": "Invitation to the constituent meeting on 29 February 2024 ",
+  "description": "Invitation to the constituent meeting on 29 February 2024",
   "url": "https://www.nfdi4objects.net/en/news/n4o_news_20250229-1107/",
+  "inLanguage": "en",
   "datePublished": "2024-02-29T08:03:00+01:00",
-  
   "dateModified": "2024-02-29T08:03:00+01:00",
-  
   "author": {
     "@type": "Organization",
     "name": "NFDI4Objects"
   },
-  "publisher": {
+"publisher": {
     "@type": "Organization",
     "name": "NFDI4Objects",
-    "url": "https://www.nfdi4objects.net"
-    
-    ,
+    "url": "https://www.nfdi4objects.net",
     "logo": {
       "@type": "ImageObject",
       "url": "https://www.nfdi4objects.net/assets/images/og-default.jpg"
     }
-    
   },
-  
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.nfdi4objects.net/en/news/n4o_news_20250229-1107/"
@@ -132,12 +113,11 @@
 }
 </script>
 
-
-
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
 <link rel="manifest" href="/assets/images/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="NFDI4Objects – News" href="/en/feed.xml">
   <link rel="stylesheet" href="/assets/css/n4o.css">
   <style>
     :root {
@@ -145,7 +125,8 @@
     }
   </style>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- Font Awesome 7.0.1, selbst gehostet (assets/vendor/README.md) -->
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
 </head>
 
 <body class="bg-sand-light-img">
@@ -700,26 +681,30 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-  // Lunr-Index initialisieren, sobald verfügbar
+  // Suche erst beim ersten Öffnen des Overlays initialisieren – sonst würde
+  // jede Seite den kompletten Suchindex laden.
   const lang = document.documentElement.lang || "de";
   const baseUrl = "";
   const searchIndex = `${baseUrl}/${lang === "en" ? "en/" : ""}search.json`;
+  let searchInitialized = false;
   function initializeOverlaySearch() {
+    if (searchInitialized) return;
     if (typeof initSearch !== "function") {
       setTimeout(initializeOverlaySearch, 200);
       return;
     }
+    searchInitialized = true;
     initSearch(searchIndex, lang, {
       inputSelector: "#overlay-search-input",
       resultsSelector: "#overlay-search-results"
     });
   }
-  initializeOverlaySearch();
   // Overlay öffnen/schließen
   searchToggle.addEventListener("click", (e) => {
     e.preventDefault();
     overlay.classList.remove("hidden");
     input.focus();
+    initializeOverlaySearch();
   });
   closeBtn.addEventListener("click", () => {
     overlay.classList.add("hidden");
@@ -884,7 +869,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="news-content">
     <p>The newly adopted Community Cluster ‘<strong>Digital Provenance Research</strong>’ invites all interested parties to the constituent meeting on <strong>Thursday, 29 February 2024</strong> online via Zoom. Registration is not necessary.</p>
 
-<p>Further information on the cluster can be found on the <a href="https://www.nfdi4objects.net/en/portal/ccs/cc5_provenance_research/">portal</a>.</p>
+<p>Further information on the cluster can be found on the <a href="/en/ccs/cc_provenance_research/">portal</a>.</p>
 
 <p>We look forward to your participation!</p>
 
@@ -1056,7 +1041,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <i class="fa-brands fa-bluesky" aria-hidden="true"></i>
                         </a>
                         
-                        <a href="/feed.xml" aria-label="RSS (öffnet in neuem Fenster)" target="_blank" rel="noopener">
+                        <a href="/en/feed.xml" aria-label="RSS (öffnet in neuem Fenster)" target="_blank" rel="noopener">
                             <i class="fa-solid fa-rss" aria-hidden="true"></i>
                         </a>
                         
@@ -1075,7 +1060,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         
                         <li><a href="/en/news/">News</a></li>
                         
-                        <li><a href="/events/">Events</a></li>
+                        <li><a href="/en/events/all/">Events</a></li>
                         
                         <li><a href="/en/help/">Help</a></li>
                         
@@ -1088,9 +1073,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         
                         <li><a href="https://www.dainst.org/en/imprint">Imprint</a></li>
                         
-                        <li><a href="/en/legal/dataprotection/">Data protection</a></li>
-                        
-                        <li><a href="/en/accessibility/">Accessibility</a></li>
+                        <li><a href="/en/dataprotection/">Data protection</a></li>
                         
                     </ul>
                 </div>
@@ -1123,8 +1106,8 @@ document.addEventListener("DOMContentLoaded", () => {
 <!-- Core Bundle: Navigation + Accessibility (combined) -->
 <script src="/assets/js/core.js"></script>
 
-<!-- Search (only loaded on search pages, kept separate) -->
-<script src="https://unpkg.com/lunr/lunr.js"></script>
+<!-- Suche: search.js ist klein; lunr.js und der Suchindex werden erst beim
+     Öffnen der Suche nachgeladen (siehe loadLunr in search.js) -->
 <script src="/assets/js/search.js" defer></script>
 
 

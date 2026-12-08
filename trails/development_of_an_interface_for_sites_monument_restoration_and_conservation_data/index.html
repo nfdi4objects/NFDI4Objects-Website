@@ -4,9 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Entwicklung einer Schnittstelle für Fundstellen, Denkmal- sowie Restaurierungs- und Konservierungsdaten | NFDI4Objects</title>
-  
-  <meta name="description" content="Beschreibung
-">
+  <meta name="description" content="Ziel ist es, den enormen Bestand an heterogenen in länder- bzw. institutionsspezifischen Systemen gehaltenen Bestände an denkmalbezogenen Daten in Zukunft besser erschließbar und suchbar zu machen. Dafür wird ein Standard...">
   
   <meta name="robots" content="index, follow">
   
@@ -35,14 +33,13 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.nfdi4objects.net/trails/development_of_an_interface_for_sites_monument_restoration_and_conservation_data/">
   <meta property="og:title" content="Entwicklung einer Schnittstelle für Fundstellen, Denkmal- sowie Restaurierungs- und Konservierungsdaten">
-  <meta property="og:description" content="Beschreibung
-">
+  <meta property="og:description" content="Ziel ist es, den enormen Bestand an heterogenen in länder- bzw. institutionsspezifischen Systemen gehaltenen Bestände an denkmalbezogenen Daten in Zukunft besser erschließbar und suchbar zu machen. Dafür wird ein Standard...">
   <meta property="og:site_name" content="NFDI4Objects">
   
   <meta property="og:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
   
   
-  <meta property="article:published_time" content="2026-12-08T15:46:24+01:00">
+  <meta property="article:published_time" content="2026-12-08T17:42:59+01:00">
   
   
   <meta name="twitter:card" content="summary_large_image">
@@ -50,49 +47,33 @@
   <meta name="twitter:site" content="@">
   
   <meta name="twitter:title" content="Entwicklung einer Schnittstelle für Fundstellen, Denkmal- sowie Restaurierungs- und Konservierungsdaten">
-  <meta name="twitter:description" content="Beschreibung
-">
+  <meta name="twitter:description" content="Ziel ist es, den enormen Bestand an heterogenen in länder- bzw. institutionsspezifischen Systemen gehaltenen Bestände an denkmalbezogenen Daten in Zukunft besser erschließbar und suchbar zu machen. Dafür wird ein Standard...">
   
   <meta name="twitter:image" content="https://www.nfdi4objects.net/assets/images/og-default.jpg">
   
-  <script type="application/ld+json">
+  
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "url": "https://www.nfdi4objects.net/trails/development_of_an_interface_for_sites_monument_restoration_and_conservation_data/",
   "name": "Entwicklung einer Schnittstelle für Fundstellen, Denkmal- sowie Restaurierungs- und Konservierungsdaten",
   "headline": "Entwicklung einer Schnittstelle für Fundstellen, Denkmal- sowie Restaurierungs- und Konservierungsdaten",
-  "description": "Beschreibung
-",
-  
-  "datePublished": "2026-12-08T15:46:24+01:00",
-  
-  
-  
-  "dateModified": "2026-12-08T15:46:24+01:00",
-  
-  
-  
+  "description": "Ziel ist es, den enormen Bestand an heterogenen in länder- bzw. institutionsspezifischen Systemen gehaltenen Bestände an denkmalbezogenen Daten in Zukunft besser erschließbar und suchbar zu machen. Dafür wird ein Standard...",
   "author": {
     "@type": "Organization",
     "name": "NFDI4Objects"
   },
-  
-  "publisher": {
+"publisher": {
     "@type": "Organization",
     "name": "NFDI4Objects",
-    "url": "https://www.nfdi4objects.net"
-    
-    ,
+    "url": "https://www.nfdi4objects.net",
     "logo": {
       "@type": "ImageObject",
       "url": "https://www.nfdi4objects.net/assets/images/og-default.jpg"
     }
-    
   },
-  
   "image": "https://www.nfdi4objects.net/assets/images/og-default.jpg",
-  
   "inLanguage": "de",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -101,12 +82,11 @@
 }
 </script>
 
-
-
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
 <link rel="manifest" href="/assets/images/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="NFDI4Objects – News" href="/feed.xml">
   <link rel="stylesheet" href="/assets/css/n4o.css">
   <style>
     :root {
@@ -114,7 +94,8 @@
     }
   </style>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- Font Awesome 7.0.1, selbst gehostet (assets/vendor/README.md) -->
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
 </head>
 
 <body class="bg-sand-light-img">
@@ -669,26 +650,30 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-  // Lunr-Index initialisieren, sobald verfügbar
+  // Suche erst beim ersten Öffnen des Overlays initialisieren – sonst würde
+  // jede Seite den kompletten Suchindex laden.
   const lang = document.documentElement.lang || "de";
   const baseUrl = "";
   const searchIndex = `${baseUrl}/${lang === "en" ? "en/" : ""}search.json`;
+  let searchInitialized = false;
   function initializeOverlaySearch() {
+    if (searchInitialized) return;
     if (typeof initSearch !== "function") {
       setTimeout(initializeOverlaySearch, 200);
       return;
     }
+    searchInitialized = true;
     initSearch(searchIndex, lang, {
       inputSelector: "#overlay-search-input",
       resultsSelector: "#overlay-search-results"
     });
   }
-  initializeOverlaySearch();
   // Overlay öffnen/schließen
   searchToggle.addEventListener("click", (e) => {
     e.preventDefault();
     overlay.classList.remove("hidden");
     input.focus();
+    initializeOverlaySearch();
   });
   closeBtn.addEventListener("click", () => {
     overlay.classList.add("hidden");
@@ -885,7 +870,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <p>Ziel ist es, den enormen Bestand an heterogenen in länder- bzw. institutionsspezifischen Systemen gehaltenen Bestände an denkmalbezogenen Daten in Zukunft besser erschließbar und suchbar zu machen. Dafür wird ein Standard / eine Schnittstelle zur Ansprache von Denkmälern und Fundstellen sowie Restaurierungs- und Konservierungsdaten entwickelt. Dabei wird ein White- bzw. Bluepaper zur Definition eines solchen Standards für eine nachfolgende Fortschreibung durch die Fachcommunity im Rahmen der Konsortialarbeit entstehen.</p>
 
-<p>Dieser TRAIL wurde im Laufe des Projekts angepasst und in die TRAILs <a href="https://www.nfdi4objects.net/trails/development_of_an_interface_for_sites_monument_restoration_and_conservation_data/4.1">„Entwicklung von Schnittstellen für Kulturerbeobjekte, Maßnahmen, Schutzflächen und Citizen-Science-Daten“</a> sowie <a href="https://www.nfdi4objects.net/trails/4.7_second_TRAILs/">“Datenstandards für den interdisziplinären Austausch in der Konservierung-Restaurierung”</a> der zweiten Runde überführt.</p>
+<p>Dieser TRAIL wurde im Laufe des Projekts angepasst und in die TRAILs <a href="/trails/4.1_second_TRAILs/">„Entwicklung von Schnittstellen für Kulturerbeobjekte, Maßnahmen, Schutzflächen und Citizen-Science-Daten“</a> sowie <a href="https://www.nfdi4objects.net/trails/4.7_second_TRAILs/">“Datenstandards für den interdisziplinären Austausch in der Konservierung-Restaurierung”</a> der zweiten Runde überführt.</p>
 
       </div>
 
@@ -967,7 +952,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         
                         <li><a href="/news/">News</a></li>
                         
-                        <li><a href="/events/">Events</a></li>
+                        <li><a href="/events/all/">Events</a></li>
                         
                         <li><a href="/help/">Hilfe</a></li>
                         
@@ -981,8 +966,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         <li><a href="https://www.dainst.org/impressum">Impressum</a></li>
                         
                         <li><a href="/dataprotection/">Datenschutz</a></li>
-                        
-                        <li><a href="/accessibility/">Barrierefreiheit</a></li>
                         
                     </ul>
                 </div>
@@ -1015,8 +998,8 @@ document.addEventListener("DOMContentLoaded", () => {
 <!-- Core Bundle: Navigation + Accessibility (combined) -->
 <script src="/assets/js/core.js"></script>
 
-<!-- Search (only loaded on search pages, kept separate) -->
-<script src="https://unpkg.com/lunr/lunr.js"></script>
+<!-- Suche: search.js ist klein; lunr.js und der Suchindex werden erst beim
+     Öffnen der Suche nachgeladen (siehe loadLunr in search.js) -->
 <script src="/assets/js/search.js" defer></script>
 
 
