@@ -123,8 +123,13 @@
    }
 }
 
-// Commons-Übersicht
-.commons-card {
+// Übersichten (Commons, OER): Einleitungssatz unter der Überschrift
+.entry-overview h2 + p {
+   margin-bottom: var(--spacing-xl);
+}
+
+// Karten der Übersichten (Commons, OER): _includes/entry-card.html
+.entry-card {
    h2 {
       font-size: var(--font-size-lg);
       margin: var(--spacing-sm) 0;
@@ -132,7 +137,7 @@
    .card-date {
       font-weight: 400;
    }
-   .commons-card-authors {
+   .entry-card-authors {
       font-size: var(--font-size-sm);
       font-style: italic;
       margin-bottom: var(--spacing-sm);
@@ -140,7 +145,7 @@
 }
 
 // Herkunft: konkrete Task Areas, CCs, TWGs, TRAILs unten auf der Karte
-.commons-origins {
+.entry-origins {
    margin: 0;
    padding: var(--spacing-sm) 0 0;
    border-top: 1px solid var(--color-sand-dark);
