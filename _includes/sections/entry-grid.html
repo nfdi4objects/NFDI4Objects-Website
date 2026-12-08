@@ -1,0 +1,118 @@
+{%- comment -%}
+  ========================================
+  KARTENÜBERSICHT für Commons und OER
+  ========================================
+  Überschrift mit Anzahl, Filter nach Herkunft (Task Areas, Community
+  Cluster, TWGs, TRAILs; nur wenn mehr als eine vorkommt), optional Filter
+  nach Art (type_filter=true; nur wenn mehr als eine Art vorkommt) und Karten
+  (_includes/entry-card.html), neueste zuerst. Beide Filter wirken zusammen
+  (assets/js/card-filter.js, ohne JS alle sichtbar).
+
+  Parameter:
+    items              Dokumente (bereits nach Sprache gefiltert)
+    lang               "de"/"en"
+    id                 Präfix für die IDs, z.B. "commons"
+    title              Überschrift (Anzahl wird angehängt)
+    intro              optional: Absatz unter der Überschrift (Markdown)
+    empty_text         Text, wenn es keine Einträge gibt
+    filter_empty_text  Text, wenn der Filter nichts findet
+    type_filter        optional: true = Filter nach Art (entry_types, bisher
+                       nur bei OER aus categories) einblenden
+    limit, all_url, all_text  optional: nur die ersten n und Link zu allen
+{%- endcomment -%}
+{%- assign eg_lang = include.lang | default: page.lang | default: "de" -%}
+{%- assign eg_items = include.items | sort: "date" | reverse -%}
+{%- assign eg_origins = "areas,ccs,twgs,trails" | split: "," -%}
+{%- if eg_lang == "en" -%}
+  {%- assign eg_origin_names = "Task Areas|Community Clusters|Temporary Working Groups|TRAILs" | split: "|" -%}
+{%- else -%}
+  {%- assign eg_origin_names = "Task Areas|Community Cluster|Temporary Working Groups|TRAILs" | split: "|" -%}
+{%- endif -%}
+
+{% if eg_items.size == 0 %}
+  <p class="no-entries">{{ include.empty_text }}</p>
+{% else %}
+  <section class="space-top-0 entry-overview">
+    <div class="container">
+      <h2 class="arrow arrow-left">
+        {{ include.title }}
+        <span class="events-count">({{ eg_items.size }})</span>
+      </h2>
+      {%- if include.intro %}
+      {{ include.intro | markdownify }}
+      {%- endif %}
+
+      {%- comment -%} Filter nur für Herkünfte, die vorkommen {%- endcomment -%}
+      {%- assign eg_used = 0 -%}
+      {%- for o in eg_origins -%}
+        {%- assign eg_n = eg_items | where_exp: "c", "c.entry_origins contains o" | size -%}
+        {%- if eg_n > 0 -%}{%- assign eg_used = eg_used | plus: 1 -%}{%- endif -%}
+      {%- endfor -%}
+      {%- comment -%} Arten, die vorkommen (nur mit type_filter=true) {%- endcomment -%}
+      {%- assign eg_types = "" | split: "" -%}
+      {%- if include.type_filter -%}
+        {%- assign eg_type_ids = "" -%}
+        {%- for item in eg_items -%}
+          {%- for t in item.entry_types -%}
+            {%- assign eg_key = "|" | append: t.id | append: "|" -%}
+            {%- unless eg_type_ids contains eg_key -%}
+              {%- assign eg_type_ids = eg_type_ids | append: eg_key -%}
+              {%- assign eg_types = eg_types | push: t -%}
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endfor -%}
+        {%- assign eg_types = eg_types | sort: "name" -%}
+      {%- endif -%}
+      {%- if eg_used > 1 and eg_types.size > 1 -%}{%- assign eg_labels = true -%}{%- else -%}{%- assign eg_labels = false -%}{%- endif -%}
+
+      {%- if eg_used > 1 %}
+      <div class="category-tags card-filter" data-card-filter="{{ include.id }}-grid" data-filter-empty="{{ include.id }}-filter-empty" role="group" aria-label="{% if eg_lang == 'en' %}Filter by origin{% else %}Nach Herkunft filtern{% endif %}" hidden>
+        {%- if eg_labels %}
+        <span class="card-filter-label">{% if eg_lang == "en" %}Origin{% else %}Herkunft{% endif %}</span>
+        {%- endif %}
+        <button type="button" class="category-tag btn btn-primary-outline active" data-filter="all" aria-pressed="true">
+          {% if eg_lang == "en" %}All{% else %}Alle{% endif %}
+        </button>
+        {%- for o in eg_origins %}
+          {%- assign eg_n = eg_items | where_exp: "c", "c.entry_origins contains o" | size -%}
+          {%- if eg_n > 0 %}
+        <button type="button" class="category-tag btn btn-primary-outline" data-filter="{{ o }}" aria-pressed="false">
+          {{ eg_origin_names[forloop.index0] }}
+        </button>
+          {%- endif %}
+        {%- endfor %}
+      </div>
+      {%- endif %}
+
+      {%- if eg_types.size > 1 %}
+      <div class="category-tags card-filter" data-card-filter="{{ include.id }}-grid" data-filter-empty="{{ include.id }}-filter-empty" role="group" aria-label="{% if eg_lang == 'en' %}Filter by type{% else %}Nach Art filtern{% endif %}" hidden>
+        {%- if eg_labels %}
+        <span class="card-filter-label">{% if eg_lang == "en" %}Type{% else %}Art{% endif %}</span>
+        {%- endif %}
+        <button type="button" class="category-tag btn btn-primary-outline active" data-filter="all" aria-pressed="true">
+          {% if eg_lang == "en" %}All{% else %}Alle{% endif %}
+        </button>
+        {%- for t in eg_types %}
+        <button type="button" class="category-tag btn btn-primary-outline" data-filter="type-{{ t.id }}" aria-pressed="false">
+          {{ t.name }}
+        </button>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+
+      <div class="col3-grid" id="{{ include.id }}-grid">
+        {%- for item in eg_items limit: include.limit %}
+        {% include entry-card.html item=item lang=eg_lang %}
+        {%- endfor %}
+      </div>
+      <p class="no-entries" id="{{ include.id }}-filter-empty" hidden>{{ include.filter_empty_text }}</p>
+
+      {%- if include.all_url %}
+      <div class="text-center">
+        <a href="{{ include.all_url | relative_url }}" class="btn btn-primary">{{ include.all_text }}</a>
+      </div>
+      {%- endif %}
+    </div>
+  </section>
+  <script src="{{ '/assets/js/card-filter.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+{% endif %}

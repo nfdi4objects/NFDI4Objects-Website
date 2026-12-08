@@ -4,8 +4,7 @@ date: 2025-09-21
 title: "Manipulating Metadata in Spreadsheet Software"
 excerpt: In this exercise, you will learn how to convert an .ods file into a ZIP archive and extract its individual components. You will then be able to add metadata for your spreadsheet data in the XML file.
 link_url: https://nfdi4objects.github.io/oer-uebung-metadaten_tabellen_manipulieren/
-license: 
- - CC BY
+license: cc-by
 keywords: 
  - Metadaten
  - Tabellendateien

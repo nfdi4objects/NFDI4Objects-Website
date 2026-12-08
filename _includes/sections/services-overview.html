@@ -1,0 +1,60 @@
+{%- comment -%}
+  ========================================
+  ANGEBOTE VON A–Z (/services/, /en/services/)
+  ========================================
+  Alle Dienste der Sprache als Karten (_includes/entry-card.html, wie bei
+  Commons und OER), alphabetisch nach Titel, filterbar
+  nach Kategorie und nach Forschungsphase (Lebenszyklus); beide Filter wirken
+  zusammen (assets/js/card-filter.js, ohne JS alle sichtbar). Es erscheinen
+  nur Kategorien und Phasen, die bei mindestens einem Dienst vorkommen.
+  Kategorien, Phasen und Organisationen kommen aus _plugins/service_meta.rb.
+
+  Parameter: lang ("de"/"en", Standard: page.lang)
+{%- endcomment -%}
+{%- assign so_lang = include.lang | default: page.lang | default: "de" -%}
+{%- assign so_items = site.services | where: "lang", so_lang | where_exp: "s", "s.translation_key != 'services_all'" | sort_natural: "title" -%}
+{%- assign so_vocab = site.data.service_categories -%}
+
+{%- comment -%} Alle vorkommenden Filterwerte als "|cat-x|phase-y|" sammeln {%- endcomment -%}
+{%- assign so_all = "|" -%}
+{%- for s in so_items -%}
+  {%- for c in s.service_categories -%}{%- assign so_all = so_all | append: "cat-" | append: c.id | append: "|" -%}{%- endfor -%}
+  {%- for p in s.service_phases -%}{%- assign so_all = so_all | append: "phase-" | append: p.id | append: "|" -%}{%- endfor -%}
+{%- endfor -%}
+
+<section class="services-overview">
+  <h2 class="h3 arrow arrow-left">{% if so_lang == "en" %}Filter services{% else %}Angebote filtern{% endif %}</h2>
+
+  <div class="category-tags card-filter" data-card-filter="services-container" data-filter-empty="no-results" role="group" aria-label="{% if so_lang == 'en' %}Filter by category{% else %}Nach Kategorie filtern{% endif %}" hidden>
+    <span class="card-filter-label">{% if so_lang == "en" %}Category{% else %}Kategorie{% endif %}</span>
+    <button type="button" class="category-tag btn btn-primary-outline active" data-filter="all" aria-pressed="true">{% if so_lang == "en" %}All{% else %}Alle{% endif %}</button>
+    {%- for cat in so_vocab.nfdi_categories %}
+      {%- assign so_key = "|cat-" | append: cat.id | append: "|" -%}
+      {%- if so_all contains so_key %}
+    <button type="button" class="category-tag btn btn-primary-outline" data-filter="cat-{{ cat.id }}" aria-pressed="false">{% if so_lang == "en" %}{{ cat.name_en }}{% else %}{{ cat.name_de }}{% endif %}</button>
+      {%- endif %}
+    {%- endfor %}
+  </div>
+
+  <div class="category-tags card-filter" data-card-filter="services-container" data-filter-empty="no-results" role="group" aria-label="{% if so_lang == 'en' %}Filter by research lifecycle phase{% else %}Nach Forschungsphase filtern{% endif %}" hidden>
+    <span class="card-filter-label">{% if so_lang == "en" %}Research lifecycle{% else %}Forschungsphase{% endif %}</span>
+    <button type="button" class="category-tag btn btn-primary-outline active" data-filter="all" aria-pressed="true">{% if so_lang == "en" %}All{% else %}Alle{% endif %}</button>
+    {%- for phase in so_vocab.lifecycle_phases %}
+      {%- assign so_key = "|phase-" | append: phase.id | append: "|" -%}
+      {%- if so_all contains so_key %}
+    <button type="button" class="category-tag btn btn-primary-outline" data-filter="phase-{{ phase.id }}" aria-pressed="false">{% if so_lang == "en" %}{{ phase.name_en }}{% else %}{{ phase.name_de }}{% endif %}</button>
+      {%- endif %}
+    {%- endfor %}
+  </div>
+
+  <div class="col3-grid" id="services-container">
+    {%- for service in so_items %}
+    {% include entry-card.html item=service lang=so_lang %}
+    {%- endfor %}
+  </div>
+
+  <p class="no-results" id="no-results" hidden>
+    <em>{% if so_lang == "en" %}No services found. Please adjust your filters.{% else %}Keine Angebote gefunden. Bitte passen Sie Ihre Filter an.{% endif %}</em>
+  </p>
+</section>
+<script src="{{ '/assets/js/card-filter.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>

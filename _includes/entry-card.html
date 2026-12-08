@@ -1,0 +1,103 @@
+{%- comment -%}
+  Gemeinsame Karte für die Übersichten von Commons, OER
+  (_includes/sections/entry-grid.html) und Angeboten
+  (_includes/sections/services-overview.html), von oben nach unten:
+  Bild oben bündig wie bei den Veranstaltungen (teaser_image, sonst logo auf
+  weißem Band – Angebote), Datum, Titel, Autor:innen bzw. Organisationen,
+  Anreißer und die zugeordneten Task Areas, CCs, TWGs, TRAILs als Links.
+  Was ein Eintrag nicht hat, entfällt.
+  Parameter: item (Dokument), lang ("de"/"en")
+  entry_* kommen aus _plugins/entry_cards.rb (entry_types aus oer_meta.rb,
+  service_* aus service_meta.rb); data-filter-tags für assets/js/card-filter.js:
+  Herkünfte ("areas", "ccs", …), Arten ("type-script", …), Kategorien
+  ("cat-databases", …) und Forschungsphasen ("phase-erhebung", …).
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- assign ec_lang = include.lang | default: "de" -%}
+{%- assign has_image = item.teaser_image -%}
+{%- if has_image or item.logo -%}{%- assign has_media = true -%}{%- else -%}{%- assign has_media = false -%}{%- endif -%}
+{%- assign ec_tags = item.entry_origins | join: " " -%}
+{%- for t in item.entry_types -%}
+  {%- assign ec_tags = ec_tags | append: " type-" | append: t.id -%}
+{%- endfor -%}
+{%- for t in item.service_categories -%}
+  {%- assign ec_tags = ec_tags | append: " cat-" | append: t.id -%}
+{%- endfor -%}
+{%- for t in item.service_phases -%}
+  {%- assign ec_tags = ec_tags | append: " phase-" | append: t.id -%}
+{%- endfor -%}
+{%- if item.teaser_image_srcset -%}
+  {%- comment -%} srcset: relative_url für jeden Pfad {%- endcomment -%}
+  {%- assign srcset_parts = item.teaser_image_srcset | split: ", " -%}
+  {%- assign processed_srcset = "" -%}
+  {%- for part in srcset_parts -%}
+    {%- assign path_and_descriptor = part | split: " " -%}
+    {%- if path_and_descriptor.size == 2 -%}
+      {%- assign path = path_and_descriptor[0] | relative_url -%}
+      {%- if processed_srcset != "" -%}{%- assign processed_srcset = processed_srcset | append: ", " -%}{%- endif -%}
+      {%- assign processed_srcset = processed_srcset | append: path | append: " " | append: path_and_descriptor[1] -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif %}
+<article class="card entry-card{% if has_media %} teaser-img{% endif %}" data-filter-tags="{{ ec_tags | strip }}">
+  {%- if has_image %}
+  <img src="{{ item.teaser_image | relative_url }}"
+       {% if item.teaser_image_srcset %}srcset="{{ processed_srcset }}"
+       sizes="{{ item.teaser_image_sizes | default: '(min-width: 768px) 600px, 100vw' }}"{% endif %}
+       alt="{{ item.teaser_image_alt | default: item.title | escape }}" loading="lazy">
+  {%- elsif item.logo %}
+  <div class="entry-card-logo">
+    <img src="{{ item.logo | relative_url }}" alt="" loading="lazy">
+  </div>
+  {%- endif %}
+  {%- if has_media %}
+  <div class="card-content">
+  {%- endif %}
+    {%- if item.entry_date %}
+    <div class="card-date">
+      <i class="fa fa-calendar-days" aria-hidden="true"></i>
+      <time datetime="{{ item.entry_date | date: '%Y-%m-%d' }}">{% if ec_lang == "en" %}{{ item.entry_date | date: "%-m/%-d/%Y" }}{% else %}{{ item.entry_date | date: "%-d. %-m. %Y" }}{% endif %}</time>
+    </div>
+    {%- endif %}
+    <h2><a href="{{ item.url | relative_url }}" class="read-more">{{ item.title }}</a></h2>
+    {%- comment -%} Autor:innen, bei Angeboten die Organisationen {%- endcomment -%}
+    {%- assign ea = item.entry_authors -%}
+    {%- if ea.size == 0 and item.service_organizations.size > 0 -%}
+      {%- assign ea = "" | split: "" -%}
+      {%- for org in item.service_organizations -%}
+        {%- assign ec_org = org.short | default: org.name -%}
+        {%- assign ea = ea | push: ec_org -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if ea.size > 0 %}
+    <p class="entry-card-authors">
+      {%- if ea.size > 3 -%}
+        {{ ea | slice: 0, 3 | join: ", " }} {% if ec_lang == "en" %}et al.{% else %}u. a.{% endif %}
+      {%- else -%}
+        {{ ea | join: ", " }}
+      {%- endif -%}
+    </p>
+    {%- endif %}
+    {%- assign teaser = item.entry_teaser | strip_html | normalize_whitespace | strip -%}
+    {%- if teaser != "" %}
+    <p>{{ teaser | truncatewords: 30 }}</p>
+    {%- endif %}
+    {%- if item.entry_groups.size > 0 %}
+    <ul class="entry-origins" aria-label="{% if ec_lang == 'en' %}Origin{% else %}Herkunft{% endif %}">
+      {%- for g in item.entry_groups -%}
+        {%- if g.type == "areas" -%}
+          {%- assign g_name = g.title | remove_first: "Task Area " | split: " – " | last -%}
+          {%- assign g_num = g.title | remove_first: "Task Area " | split: " – " | first -%}
+          {%- assign g_type = "TA " | append: g_num -%}
+        {%- elsif g.type == "ccs" -%}{%- assign g_type = "CC" -%}{%- assign g_name = g.title -%}
+        {%- elsif g.type == "twgs" -%}{%- assign g_type = "TWG" -%}{%- assign g_name = g.title -%}
+        {%- else -%}{%- assign g_type = "TRAIL" -%}{%- assign g_name = g.title -%}
+        {%- endif %}
+      <li><a href="{{ g.url | relative_url }}" title="{{ g.title | escape }}"><span class="origin-type">{{ g_type }}</span><span>{{ g_name | truncatewords: 9, " …" }}</span></a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  {%- if has_media %}
+  </div>
+  {%- endif %}
+</article>

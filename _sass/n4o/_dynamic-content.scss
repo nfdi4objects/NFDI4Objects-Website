@@ -66,3 +66,179 @@
    flex-wrap: wrap;
    gap: var(--spacing-md);
 }
+
+// Namenslisten (Autor:innen) als fließender Text
+.name-list {
+   display: flex;
+   flex-wrap: wrap;
+   margin: 0;
+   padding: 0;
+   list-style: none;
+   line-height: 1.6;
+
+   li:not(:last-child)::after {
+      content: ",";
+      margin-right: 0.4em;
+   }
+}
+
+// Metadaten als Label/Wert-Paare (z.B. Veröffentlichung bei Commons)
+.meta-list {
+   display: grid;
+   grid-template-columns: max-content 1fr;
+   gap: var(--spacing-xs) var(--spacing-lg);
+   margin: 0;
+
+   dt {
+      font-weight: 700;
+   }
+   dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+   }
+}
+
+// Zitiervorschlag mit Kopier-Button
+.citation-box {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: flex-start;
+   gap: var(--spacing-md) var(--spacing-lg);
+   padding: var(--spacing-md) var(--spacing-lg);
+   border-left: 4px solid var(--color-blue);
+   border-radius: var(--border-radius-sm);
+   background: var(--color-white);
+
+   p {
+      flex: 1 1 28rem;
+      margin: 0;
+      font-size: var(--font-size-base);
+      overflow-wrap: anywhere;
+   }
+   .citation-copy {
+      flex: 0 0 auto;
+   }
+   .citation-copy[hidden] {
+      display: none;
+   }
+}
+
+// Übersichten (Commons, OER): Einleitungssatz unter der Überschrift
+.entry-overview h2 + p {
+   margin-bottom: var(--spacing-xl);
+}
+
+// Karten der Übersichten (Commons, OER, Angebote): _includes/entry-card.html
+.entry-card {
+   // Logo als Bild oben auf der Karte (wie das Teaser-Bild der
+   // Veranstaltungen): Band im hellen Sandton der Veranstaltungskarten über
+   // die volle Breite, Seitenverhältnis wie Teaser-Grafiken. "multiply" lässt
+   // weiße Logo-Hintergründe im Sandton aufgehen (transparente Logos bleiben
+   // unverändert), bis die Logos überarbeitet sind
+   .entry-card-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 2 / 1;
+      padding: var(--spacing-md) var(--spacing-lg);
+      background-color: var(--color-sand-light);
+      border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+
+      img {
+         width: 100%;
+         height: 100%;
+         object-fit: contain;
+         border-radius: 0;
+         mix-blend-mode: multiply;
+      }
+   }
+   h2 {
+      font-size: var(--font-size-lg);
+      margin: var(--spacing-sm) 0;
+   }
+   .card-date {
+      font-weight: 400;
+   }
+   .entry-card-authors {
+      font-size: var(--font-size-sm);
+      font-style: italic;
+      margin-bottom: var(--spacing-sm);
+   }
+}
+
+// Herkunft: konkrete Task Areas, CCs, TWGs, TRAILs unten auf der Karte
+.entry-origins {
+   margin: 0;
+   padding: var(--spacing-sm) 0 0;
+   border-top: 1px solid var(--color-sand-dark);
+   list-style: none;
+
+   li {
+      padding: var(--spacing-xs) 0;
+      font-size: var(--font-size-sm);
+      line-height: 1.35;
+   }
+   a {
+      display: flex;
+      align-items: baseline;
+      gap: var(--spacing-sm);
+   }
+   .origin-type {
+      flex: 0 0 auto;
+      min-width: 2.6rem;
+      padding: 0 var(--spacing-xs);
+      border-radius: var(--border-radius-sm);
+      background: var(--color-blue-dark);
+      color: var(--color-white);
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      text-align: center;
+   }
+}
+
+// Schritte (z.B. "So entsteht ein Commons-Beitrag"): nummerierte Liste
+// im Markdown, als Kachelreihe dargestellt
+.process-steps {
+   margin: var(--spacing-xl) 0 var(--spacing-2xl);
+
+   ol {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      gap: var(--spacing-lg);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: process-step;
+   }
+   li {
+      position: relative;
+      margin: 0;
+      padding: var(--spacing-2xl) var(--spacing-lg) var(--spacing-lg);
+      border-radius: var(--border-radius-md);
+      background: var(--color-white);
+      counter-increment: process-step;
+
+      &::before {
+         content: counter(process-step);
+         position: absolute;
+         top: var(--spacing-md);
+         left: var(--spacing-lg);
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         width: 2rem;
+         height: 2rem;
+         border-radius: 50%;
+         background: var(--color-blue);
+         color: var(--color-white);
+         font-weight: 700;
+      }
+      p {
+         margin: 0 0 var(--spacing-sm);
+      }
+      strong:first-child {
+         color: var(--color-blue-dark);
+         font-size: var(--font-size-md);
+      }
+   }
+}
