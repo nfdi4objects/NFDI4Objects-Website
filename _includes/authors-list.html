@@ -24,24 +24,23 @@ Parameters:
 {%- if auths and auths.size > 0 -%}
 <section class="authors-list space-md">
   <h3 class="arrow arrow-left">{% if current_lang == "en" %}{{ title_en }}{% else %}{{ title_de }}{% endif %}</h3>
-  <div class="authors-list">
+  <ul class="name-list">
     {%- for author in auths -%}
-    <div class="coordinator-card">
-      {%- if author.person_ref -%}
-        {%- assign person = site.persons | where: "translation_key", author.person_ref | where: "lang", current_lang | first -%}
-        {%- if person -%}
-          <strong><a href="{{ person.url | relative_url }}">{{ author.name }}</a></strong>
-        {%- else -%}
-          <strong>{{ author.name }}</strong>
-        {%- endif -%}
+    {%- assign person = nil -%}
+    {%- if author.person_ref -%}
+      {%- assign person = site.persons | where: "translation_key", author.person_ref | where: "lang", current_lang | first -%}
+    {%- endif %}
+    <li>
+      {%- if person -%}
+        <a href="{{ person.url | relative_url }}">{{ author.name | strip }}</a>
       {%- else -%}
-        <strong>{{ author.name }}</strong>
+        {{ author.name | strip }}
       {%- endif -%}
       {%- if author.role -%}
       <span class="author-role"> ({{ author.role }})</span>
       {%- endif -%}
-    </div>
-    {%- endfor -%}
-  </div>
+    </li>
+    {%- endfor %}
+  </ul>
 </section>
 {%- endif -%}

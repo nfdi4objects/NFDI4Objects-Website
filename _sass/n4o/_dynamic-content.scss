@@ -66,3 +66,75 @@
    flex-wrap: wrap;
    gap: var(--spacing-md);
 }
+
+// Namenslisten (Autor:innen) als fließender Text
+.name-list {
+   display: flex;
+   flex-wrap: wrap;
+   margin: 0;
+   padding: 0;
+   list-style: none;
+   line-height: 1.6;
+
+   li:not(:last-child)::after {
+      content: ",";
+      margin-right: 0.4em;
+   }
+}
+
+// Metadaten als Label/Wert-Paare (z.B. Veröffentlichung bei Commons)
+.meta-list {
+   display: grid;
+   grid-template-columns: max-content 1fr;
+   gap: var(--spacing-xs) var(--spacing-lg);
+   margin: 0;
+
+   dt {
+      font-weight: 700;
+   }
+   dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+   }
+}
+
+// Zitiervorschlag mit Kopier-Button
+.citation-box {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: flex-start;
+   gap: var(--spacing-md) var(--spacing-lg);
+   padding: var(--spacing-md) var(--spacing-lg);
+   border-left: 4px solid var(--color-blue);
+   border-radius: var(--border-radius-sm);
+   background: var(--color-white);
+
+   p {
+      flex: 1 1 28rem;
+      margin: 0;
+      font-size: var(--font-size-base);
+      overflow-wrap: anywhere;
+   }
+   .citation-copy {
+      flex: 0 0 auto;
+   }
+   .citation-copy[hidden] {
+      display: none;
+   }
+}
+
+// Commons-Übersicht
+.commons-card {
+   h2 {
+      font-size: var(--font-size-lg);
+      margin: var(--spacing-sm) 0;
+   }
+   .card-date {
+      font-weight: 400;
+   }
+   .commons-card-authors {
+      font-size: var(--font-size-sm);
+      font-style: italic;
+      margin-bottom: var(--spacing-sm);
+   }
+}

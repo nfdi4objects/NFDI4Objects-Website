@@ -576,12 +576,53 @@ Unterstützte Collections:
     
   {%- endif -%}
 
-  {%- comment -%}
-    Hinweis: Commons Keywords werden
-    jetzt im commons-infobox.html unten auf der Seite angezeigt.
-  {%- endcomment -%}
-
   {% include authors-list.html authors=page.authors %}
+
+  {%- comment -%}
+    Veröffentlichung und Zitiervorschlag; commons_* kommen aus
+    _plugins/commons_meta.rb
+  {%- endcomment -%}
+  {%- if page.date or page.commons_doi or page.commons_license -%}
+  <section class="commons-publication space-md">
+    <h3 class="arrow arrow-left">{% if current_lang == "en" %}Publication{% else %}Veröffentlichung{% endif %}</h3>
+    <dl class="meta-list">
+      {%- if page.date %}
+      <dt>{% if current_lang == "en" %}Date{% else %}Datum{% endif %}</dt>
+      <dd><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if current_lang == "en" %}{{ page.date | date: "%-m/%-d/%Y" }}{% else %}{{ page.date | date: "%-d. %-m. %Y" }}{% endif %}</time></dd>
+      {%- endif %}
+      {%- if page.commons_doi %}
+      <dt>DOI</dt>
+      <dd><a href="https://doi.org/{{ page.commons_doi }}" target="_blank" rel="noopener">{{ page.commons_doi }}</a></dd>
+      {%- endif %}
+      {%- if page.commons_license %}
+      <dt>{% if current_lang == "en" %}License{% else %}Lizenz{% endif %}</dt>
+      <dd>
+        {%- if page.commons_license == "CC BY 4.0" -%}
+        <a href="https://creativecommons.org/licenses/by/4.0/{% if current_lang != 'en' %}deed.de{% endif %}" target="_blank" rel="noopener license">CC BY 4.0</a>
+        {%- else -%}
+        {{ page.commons_license }}
+        {%- endif -%}
+      </dd>
+      {%- endif %}
+    </dl>
+  </section>
+  {%- endif -%}
+
+  {%- if page.commons_citation -%}
+  {%- assign citation_url = "https://doi.org/" | append: page.commons_doi -%}
+  {%- capture citation_link -%}<a href="{{ citation_url }}" target="_blank" rel="noopener">{{ citation_url }}</a>{%- endcapture -%}
+  <section class="commons-citation space-md">
+    <h3 class="arrow arrow-left">{% if current_lang == "en" %}How to cite{% else %}Zitiervorschlag{% endif %}</h3>
+    <div class="citation-box">
+      <p id="commons-citation">{{ page.commons_citation | escape | replace: citation_url, citation_link }}</p>
+      <button type="button" class="btn btn-primary-outline citation-copy" data-copy-target="commons-citation" data-copied-label="{% if current_lang == 'en' %}Copied{% else %}Kopiert{% endif %}" hidden>
+        <i class="fa fa-copy" aria-hidden="true"></i>
+        <span>{% if current_lang == "en" %}Copy{% else %}Kopieren{% endif %}</span>
+      </button>
+    </div>
+  </section>
+  <script src="{{ '/assets/js/copy-text.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+  {%- endif -%}
 
   {%- comment -%} Task Areas (task_areas oder areas) {%- endcomment -%}
   {%- if page.task_areas -%}

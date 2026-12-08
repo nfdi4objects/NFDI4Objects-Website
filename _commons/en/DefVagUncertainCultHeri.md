@@ -15,11 +15,11 @@ authors:
 - name: Chiara G. M. Girotto
 - name: Jan Koester
 - name: Allard Mees
-  person_ref: allardmeed
+  person_ref: allard_mees
 - name: Florian Thiery
-  person_ref: florian_theiry
+  person_ref: florian_thiery
 - name: Mattis thor Straaten
-  person_ref: mattisthor-straaten
+  person_ref: mattisthor-straten
 - name: Karsten Tolle
   person_ref: karstentolle
 areas: 

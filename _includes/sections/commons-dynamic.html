@@ -32,7 +32,7 @@
               {% endif %}
             {% endfor %}
           {% endif %}
-          <article class="card {% if has_image %}teaser-img{% endif %}">
+          <article class="card commons-card {% if has_image %}teaser-img{% endif %}">
             {% if has_image %}
               <img src="{{ item.teaser_image | relative_url }}"
                    {% if item.teaser_image_srcset %}srcset="{{ processed_srcset }}"{% endif %}
@@ -40,7 +40,28 @@
                    alt="{{ item.teaser_image_alt | default: item.title }}">
               <div class="card-content">
             {% endif %}
+                {%- if item.date %}
+                <div class="card-date">
+                  <i class="fa fa-calendar-days" aria-hidden="true"></i>
+                  <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{% if page.lang == "en" %}{{ item.date | date: "%-m/%-d/%Y" }}{% else %}{{ item.date | date: "%-d. %-m. %Y" }}{% endif %}</time>
+                </div>
+                {%- endif %}
                 <h2><a href="{{ item.url | relative_url }}" class="read-more">{{ item.title }}</a></h2>
+                {%- assign ca = item.commons_authors -%}
+                {%- if ca.size > 0 %}
+                <p class="commons-card-authors">
+                  {%- if ca.size > 3 -%}
+                    {{ ca | slice: 0, 3 | join: ", " }} {% if page.lang == "en" %}et al.{% else %}u. a.{% endif %}
+                  {%- else -%}
+                    {{ ca | join: ", " }}
+                  {%- endif -%}
+                </p>
+                {%- endif %}
+                {%- comment -%} Anreißer aus _plugins/commons_meta.rb {%- endcomment -%}
+                {%- assign teaser = item.commons_teaser | strip_html | normalize_whitespace | strip -%}
+                {%- if teaser != "" %}
+                <p>{{ teaser | truncatewords: 30 }}</p>
+                {%- endif %}
             {% if has_image %}
               </div>
             {% endif %}
