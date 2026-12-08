@@ -30,8 +30,8 @@ layout: n4o-base
       {% endif %}     
     </div>    
         <h1 class="event-title">
-           {% if page.event_type %}
-          <span class="event-type-badge">{{ page.event_type }}:</span>
+          {% if page.event_types.size > 0 %}
+          <span class="event-type-badge">{% include event-type-names.html types=page.event_types lang=page.lang %}:</span>
           {% endif %}  {{ page.title }}</h1>
       {% if page.excerpt %}
         <p class="event-excerpt">{{ page.excerpt }}</p>

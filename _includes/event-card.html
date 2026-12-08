@@ -1,0 +1,42 @@
+{%- comment -%}
+  Karte einer Veranstaltung (für bevorstehende Veranstaltungen).
+  Parameter: event (Dokument aus site.events), lang ("de"/"en")
+  data-event-types: Typ-IDs, durch Leerzeichen getrennt (Filter in
+  assets/js/events-filter.js).
+{%- endcomment -%}
+{%- assign ec = include.event -%}
+{%- assign ec_lang = include.lang | default: "de" -%}
+{%- assign ec_has_image = ec.teaser_image -%}
+<article class="card event-card{% if ec_has_image %} teaser-img{% endif %} event-{{ ec.event_status }}" data-event-types="{{ ec.event_types_known | join: ' ' }}">
+  {%- if ec_has_image %}
+  <img src="{{ ec.teaser_image | relative_url }}" alt="{{ ec.teaser_image_alt | default: ec.title | escape }}" loading="lazy">
+  <div class="card-content">
+  {%- endif %}
+    <div class="event-card-meta">
+      {%- if ec.event_status == "ongoing" %}
+      <span class="event-status">{% if ec_lang == "en" %}Happening now{% else %}Läuft gerade{% endif %}</span>
+      {%- elsif ec.event_status == "today" %}
+      <span class="event-status">{% if ec_lang == "en" %}Today{% else %}Heute{% endif %}</span>
+      {%- endif %}
+      {%- if ec.event_types.size > 0 %}
+      <span class="event-type">{% include event-type-names.html types=ec.event_types lang=ec_lang %}</span>
+      {%- endif %}
+    </div>
+    <div class="card-date">
+      <i class="fa fa-calendar-days" aria-hidden="true"></i>
+      {% include event-date.html event=ec lang=ec_lang %}
+    </div>
+    {%- if ec.location %}
+    <div class="card-location">
+      <i class="fa fa-location-pin" aria-hidden="true"></i>
+      {{ ec.location }}
+    </div>
+    {%- endif %}
+    <h3><a href="{{ ec.url | relative_url }}" class="read-more">{{ ec.title }}</a></h3>
+    {%- assign ec_teaser = ec.excerpt | strip_html | normalize_whitespace | strip -%}
+    {%- if ec_teaser == "" -%}{%- assign ec_teaser = ec.content | strip_html | normalize_whitespace | truncatewords: 30 -%}{%- endif %}
+    <p>{{ ec_teaser }}</p>
+  {%- if ec_has_image %}
+  </div>
+  {%- endif %}
+</article>

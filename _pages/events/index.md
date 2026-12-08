@@ -1,8 +1,7 @@
 ---
 layout: n4o-base
 title: "Alle Veranstaltungen"
-featured_title: "Hervorgehobene Veranstaltungen"
-forthcoming_titel: "Bevorstehende Veranstaltungen"
+description: "Kommende und vergangene Veranstaltungen von NFDI4Objects: Workshops, Konferenzen, Netzwerktreffen, Treffen der Community Cluster und TWGs, Sprechstunden und Aktionstage."
 lang: de
 permalink: /events/all/
 translation_key: events-overview
@@ -12,5 +11,5 @@ translation_key: events-overview
   <div class="container">
     {% include breadcrumb.html %}
   </div>
-  {% include sections/events-dynamic.html %}
+  {% include sections/events-overview.html lang="de" %}
 </main>

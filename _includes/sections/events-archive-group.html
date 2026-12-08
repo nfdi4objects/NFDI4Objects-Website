@@ -1,0 +1,22 @@
+{%- comment -%}
+  Eine Gruppe im Archiv vergangener Veranstaltungen (eine Veranstaltungsart),
+  nach Jahr gegliedert, neueste zuerst.
+  Parameter: id (Typ-ID, wird zum Anker), title, events (bereits sortiert), lang
+{%- endcomment -%}
+{%- assign eag_years = include.events | group_by_exp: "e", "e.event_start | date: '%Y'" -%}
+<section class="events-archive-group" id="{{ include.id | slugify }}" aria-labelledby="{{ include.id | slugify }}-title">
+  <h3 id="{{ include.id | slugify }}-title">{{ include.title }} <span class="events-count">({{ include.events.size }})</span></h3>
+  {%- for eag_year in eag_years %}
+  <h4 class="events-archive-year">{{ eag_year.name }}</h4>
+  <ul class="events-archive-list">
+    {%- for e in eag_year.items %}
+    <li>
+      <span class="events-archive-date">{% include event-date.html event=e lang=include.lang %}</span>
+      <a href="{{ e.url | relative_url }}">{{ e.title }}</a>
+      {%- if e.location %}<span class="events-archive-location">{{ e.location }}</span>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+  <p class="events-archive-top"><a href="#events-archive-title">{% if include.lang == "en" %}Back to overview{% else %}Zurück zur Übersicht{% endif %}</a></p>
+</section>
