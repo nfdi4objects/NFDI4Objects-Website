@@ -1,5 +1,8 @@
 
 # NFDI Service Categories (technisch, aus alter Website)
+# In _services/* darf statt der ID auch der Name oder ein Eintrag aus aliases
+# stehen; _plugins/service_meta.rb ordnet beim Build zu (z.B. web_applications
+# und web_apps -> web-apps, support_consulting -> support).
 nfdi_categories:
   - id: data-curation
     name_de: "Datenkuration"
@@ -14,6 +17,7 @@ nfdi_categories:
   - id: libraries
     name_de: "Bibliotheken"
     name_en: "Libraries"
+    aliases: [libraries_api]
     icon: "fa-book"
 
   - id: storage

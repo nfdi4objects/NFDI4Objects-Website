@@ -143,36 +143,55 @@ Unterstützte Collections:
 {%- comment -%} === SERVICES === {%- endcomment -%}
 {%- if page.collection == "services" -%}
 
-  {%- comment -%}
-    Hinweis: Institution, Service-Kategorien und Lifecycle-Phasen werden
-    jetzt im service-infobox.html oben auf der Seite angezeigt.
-    Coordinators werden im Kontakt-Bereich des service.html Layouts angezeigt.
-  {%- endcomment -%}
-
   {% include contacts-list.html contacts=page.contacts %}
 
-  {%- comment -%} Organization/Institution {%- endcomment -%}
-  {%- assign org_ids = page.organization | default: page.institution -%}
-  {%- if org_ids and org_ids.size > 0 -%}
-  <section class="taxonomy-section space-md">
-    <h3 class="arrow arrow-left">
-      {% if current_lang == "en" %}Responsible Organization{% else %}Verantwortliche Organisation{% endif %}
-    </h3>
-    <div class="org-badges">
-      {%- assign institutions = site.data[current_lang].institutions -%}
-      {%- for org_id in org_ids -%}
-        {%- assign org_data = institutions | where: "id", org_id | first -%}
-        <div class="institution-only">
-          {%- if org_data -%}
-            <a href="{{ org_data.url }}" target="_blank" rel="noopener noreferrer" class="institution-link">
-              {{ org_data.name }}
-            </a>
-          {%- else -%}
-            <span class="institution-name">{{ org_id }}</span>
-          {%- endif -%}
-        </div>
-      {%- endfor -%}
-    </div>
+  {%- comment -%}
+    Über diesen Dienst: Website, Organisation, Kategorien, Service-Typen,
+    Lebenszyklus-Phasen; service_* kommen aus _plugins/service_meta.rb.
+    Kontaktpersonen stehen darüber, Ansprechpartner/E-Mail im Layout service.html.
+  {%- endcomment -%}
+  {%- assign sv_orgs = page.service_organizations -%}
+  {%- assign sv_cats = page.service_categories -%}
+  {%- assign sv_types = page.service_types -%}
+  {%- assign sv_phases = page.service_phases -%}
+  {%- if page.service_homepage or sv_orgs.size > 0 or sv_cats.size > 0 or sv_types.size > 0 or sv_phases.size > 0 -%}
+  <section class="service-about space-md">
+    <h3 class="arrow arrow-left">{% if current_lang == "en" %}About this service{% else %}Über diesen Dienst{% endif %}</h3>
+    <dl class="meta-list">
+      {%- if page.service_homepage %}
+      {%- assign sv_host = page.service_homepage | remove_first: "https://" | remove_first: "http://" | remove_first: "www." -%}
+      {%- assign sv_last = sv_host | slice: -1, 1 -%}
+      {%- if sv_last == "/" -%}{%- assign sv_len = sv_host.size | minus: 1 -%}{%- assign sv_host = sv_host | slice: 0, sv_len -%}{%- endif %}
+      <dt>Website</dt>
+      <dd><a href="{{ page.service_homepage }}" target="_blank" rel="noopener">{{ sv_host | truncate: 60 }}</a></dd>
+      {%- endif %}
+      {%- if sv_orgs.size > 0 %}
+      <dt>{% if current_lang == "en" %}{% if sv_orgs.size > 1 %}Organizations{% else %}Organization{% endif %}{% else %}{% if sv_orgs.size > 1 %}Organisationen{% else %}Organisation{% endif %}{% endif %}</dt>
+      <dd>
+        {%- for org in sv_orgs -%}
+          {%- if org.url -%}<a href="{{ org.url }}" target="_blank" rel="noopener">{{ org.name }}</a>{%- else -%}{{ org.name }}{%- endif -%}
+          {%- unless forloop.last %}, {% endunless -%}
+        {%- endfor -%}
+      </dd>
+      {%- endif %}
+      {%- if sv_cats.size > 0 %}
+      <dt>{% if current_lang == "en" %}{% if sv_cats.size > 1 %}Categories{% else %}Category{% endif %}{% else %}{% if sv_cats.size > 1 %}Kategorien{% else %}Kategorie{% endif %}{% endif %}</dt>
+      <dd>{% for c in sv_cats %}{{ c.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
+      {%- endif %}
+      {%- if sv_types.size > 0 %}
+      <dt>{% if current_lang == "en" %}{% if sv_types.size > 1 %}Service types{% else %}Service type{% endif %}{% else %}{% if sv_types.size > 1 %}Service-Typen{% else %}Service-Typ{% endif %}{% endif %}</dt>
+      <dd>{% for t in sv_types %}{{ t.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
+      {%- endif %}
+      {%- if sv_phases.size > 0 %}
+      <dt>{% if current_lang == "en" %}Research lifecycle{% else %}Forschungsphasen{% endif %}</dt>
+      <dd>
+        {%- for p in sv_phases -%}
+          {%- if p.url -%}<a href="{{ p.url | relative_url }}">{{ p.name }}</a>{%- else -%}{{ p.name }}{%- endif -%}
+          {%- unless forloop.last %}, {% endunless -%}
+        {%- endfor -%}
+      </dd>
+      {%- endif %}
+    </dl>
   </section>
   {%- endif -%}
 
@@ -238,100 +257,6 @@ Unterstützte Collections:
       {%- endfor -%}
     </div>
   </section>
-  {%- endif -%}
-
-  {%- comment -%} NFDI Service-Kategorie(n) {%- endcomment -%}
-  {%- assign cat_ids = page.nfdi_categories | default: page.nfdi_category -%}
-  {%- if cat_ids -%}
-    {%- assign cat_count = 0 -%}
-    {%- for c in cat_ids -%}{%- assign cat_count = cat_count | plus: 1 -%}{%- endfor -%}
-    {%- if cat_count > 0 -%}
-    <section class="taxonomy-section space-md">
-      <h3 class="arrow arrow-left">
-        {% if current_lang == "en" %}
-          {% if cat_count > 1 %}NFDI Service Categories{% else %}NFDI Service Category{% endif %}
-        {% else %}
-          {% if cat_count > 1 %}NFDI Service-Kategorien{% else %}NFDI Service-Kategorie{% endif %}
-        {% endif %}
-      </h3>
-      <div class="category-badges">
-        {%- for cat_id in cat_ids -%}
-          {%- assign nfdi_cat = site.data.service_categories.nfdi_categories | where: "id", cat_id | first -%}
-          {%- if nfdi_cat -%}
-            <span class="info-badge info-badge--category">
-              <i class="fas {{ nfdi_cat.icon }}"></i>
-              {% if current_lang == "en" %}{{ nfdi_cat.name_en }}{% else %}{{ nfdi_cat.name_de }}{% endif %}
-            </span>
-          {%- else -%}
-            <span class="info-badge info-badge--category">{{ cat_id }}</span>
-          {%- endif -%}
-          {% unless forloop.last %}, {% endunless %}
-        {%- endfor -%}
-      </div>
-    </section>
-    {%- endif -%}
-  {%- endif -%}
-
-  {%- comment -%} NFDI Service-Typen {%- endcomment -%}
-  {%- assign nfdi_type_ids = page.nfdi_service_types | default: page.nfdi_service_type -%}
-  {%- if nfdi_type_ids -%}
-    {%- assign nfdi_type_count = 0 -%}
-    {%- for t in nfdi_type_ids -%}{%- assign nfdi_type_count = nfdi_type_count | plus: 1 -%}{%- endfor -%}
-    {%- if nfdi_type_count > 0 -%}
-    <section class="taxonomy-section space-md">
-      <h3 class="arrow arrow-left">
-        {% if current_lang == "en" %}
-          {% if nfdi_type_count > 1 %}NFDI4Objects Service Types{% else %}NFDI4Objects Service Type{% endif %}
-        {% else %}
-          {% if nfdi_type_count > 1 %}NFDI4Objects Service-Typen{% else %}NFDI4Objects Service-Typ{% endif %}
-        {% endif %}
-      </h3>
-      <div class="nfdi-type-badges">
-        {%- for type_id in nfdi_type_ids -%}
-          {%- assign nfdi_type = site.data.service_categories.nfdi_service_types | where: "id", type_id | first -%}
-          {%- if nfdi_type -%}
-            <span class="info-badge info-badge--nfdi-type">
-              {% if current_lang == "en" %}{{ nfdi_type.name_en }}{% else %}{{ nfdi_type.name_de }}{% endif %}
-            </span>
-          {%- else -%}
-            <span class="info-badge info-badge--nfdi-type">{{ type_id }}</span>
-          {%- endif -%}
-          {% unless forloop.last %}, {% endunless %}
-        {%- endfor -%}
-      </div>
-    </section>
-    {%- endif -%}
-  {%- endif -%}
-
-  {%- comment -%} Service-Typ (Fallback, nur wenn keine NFDI-Typen gesetzt) {%- endcomment -%}
-  {%- assign st_ids = page.service_types | default: page.service_type -%}
-  {%- if st_ids and page.nfdi_service_types == nil and page.nfdi_service_type == nil -%}
-    {%- assign type_count = 0 -%}
-    {%- for t in st_ids -%}{%- assign type_count = type_count | plus: 1 -%}{%- endfor -%}
-    {%- if type_count > 0 -%}
-    <section class="taxonomy-section space-md">
-      <h3 class="arrow arrow-left">
-        {% if current_lang == "en" %}
-          {% if type_count > 1 %}Service Types{% else %}Service Type{% endif %}
-        {% else %}
-          {% if type_count > 1 %}Service-Typen{% else %}Service-Typ{% endif %}
-        {% endif %}
-      </h3>
-      <div class="type-badges">
-        {%- for st_id in st_ids -%}
-          {%- assign service_type_data = site.data.service_categories.service_types | where: "id", st_id | first -%}
-          {%- if service_type_data -%}
-            <span class="info-badge info-badge--type">
-              {% if current_lang == "en" %}{{ service_type_data.name_en }}{% else %}{{ service_type_data.name_de }}{% endif %}
-            </span>
-          {%- else -%}
-            <span class="info-badge info-badge--type">{{ st_id }}</span>
-          {%- endif -%}
-          {% unless forloop.last %}, {% endunless %}
-        {%- endfor -%}
-      </div>
-    </section>
-    {%- endif -%}
   {%- endif -%}
 
   {% include ttl-download-button.html %}

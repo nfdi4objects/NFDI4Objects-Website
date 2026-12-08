@@ -116,28 +116,20 @@ Unterstützt:
       {% assign collection_subcategory_url = "/community/groups-networks/" %}
     {% endif %}
   {% elsif page.collection == "services" %}
+    {%- comment -%}
+      Angebote > Alle Angebote von A-Z > Dienst. Die Forschungsphasen stehen
+      verlinkt im Abschnitt "Über diesen Dienst" (dynamic-content.html).
+    {%- endcomment -%}
     {% if lang == "en" %}
       {% assign collection_category = "Services" %}
       {% assign collection_category_url = "#" %}
+      {% assign collection_label = "All offers from A to Z" %}
+      {% assign collection_index = "/en/services/" %}
     {% else %}
       {% assign collection_category = "Angebote" %}
       {% assign collection_category_url = "#" %}
-    {% endif %}
-    {%- comment -%} Lifecycle-Phase aus Front Matter für Breadcrumb {%- endcomment -%}
-    {% if page.lifecycle_phases and page.lifecycle_phases.size > 0 %}
-      {% assign first_phase = page.lifecycle_phases | first %}
-      {% for phase in site.data.service_categories.lifecycle_phases %}
-        {% if phase.id == first_phase %}
-          {% if lang == "en" %}
-            {% assign collection_subcategory = phase.name_en %}
-            {% assign collection_subcategory_url = phase.url_en %}
-          {% else %}
-            {% assign collection_subcategory = phase.name_de %}
-            {% assign collection_subcategory_url = phase.url_de %}
-          {% endif %}
-          {% break %}
-        {% endif %}
-      {% endfor %}
+      {% assign collection_label = "Alle Angebote von A - Z" %}
+      {% assign collection_index = "/services/" %}
     {% endif %}
   {% elsif page.collection == "commons" %}
     {% if lang == "en" %}
@@ -251,7 +243,7 @@ Unterstützt:
 
 {%- comment -%} 4. URL-basierte Zwischenebenen (für tiefe Hierarchien wie /services/development/infrastruktur/) {%- endcomment -%}
 {%- comment -%} Nur für normale Seiten, nicht für spezielle Collections wie areas, news, persons, trails, twgs, ccs, events, commons {%- endcomment -%}
-{% assign special_collections = "areas,news,persons,trails,twgs,ccs,events,commons" | split: "," %}
+{% assign special_collections = "areas,news,persons,trails,twgs,ccs,events,commons,services" | split: "," %}
 {% assign is_special_collection = false %}
 {% for col in special_collections %}
   {% if page.collection == col %}

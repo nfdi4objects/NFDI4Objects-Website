@@ -14,10 +14,10 @@
 #                      Liste von {"id", "name"} aus categories; die ID kommt aus
 #                      dem Vokabular, bei unbekannten Werten aus dem Wert selbst
 #
-# Nachgeschlagen wird in _data/oer_categories.yml. Ein Wert im Front Matter
-# darf die ID oder der deutsche/englische Name sein (Groß-/Kleinschreibung und
-# Leerzeichen egal, bei Lizenzen auch ohne Version: "CC BY" = "CC BY 4.0").
-# Unbekannte Werte bleiben, wie sie sind.
+# Nachgeschlagen wird in _data/oer_categories.yml (Regeln: _plugins/n4o_vocab.rb).
+# Ein Wert im Front Matter darf die ID oder der deutsche/englische Name sein,
+# bei Lizenzen auch ohne Version ("CC BY" = "CC BY 4.0"). Unbekannte Werte
+# bleiben, wie sie sind.
 
 module Jekyll
   module N4O
@@ -35,51 +35,26 @@ module Jekyll
           data = doc.data
           lang = data["lang"].to_s == "en" ? "en" : "de"
 
-          data["oer_categories"] = names(list(data["categories"], data["category"]), vocab["categories"], lang)
-          data["oer_target_groups"] = names(list(data["target_group"], data["target_groups"]), vocab["target_groups"], lang)
-          data["oer_keywords"] = names(list(data["keywords"], data["keyword"]), vocab["keywords"], lang)
-          data["oer_license"] = license(list(data["license"]).first, vocab["licenses"], lang)
-          data["entry_types"] = types(list(data["categories"], data["category"]), vocab["categories"], lang)
+          data["oer_categories"] = names(Vocab.list(data["categories"], data["category"]), vocab["categories"], lang)
+          data["oer_target_groups"] = names(Vocab.list(data["target_group"], data["target_groups"]), vocab["target_groups"], lang)
+          data["oer_keywords"] = names(Vocab.list(data["keywords"], data["keyword"]), vocab["keywords"], lang)
+          data["oer_license"] = license(Vocab.list(data["license"]).first, vocab["licenses"], lang)
+          data["entry_types"] = types(Vocab.list(data["categories"], data["category"]), vocab["categories"], lang)
         end
       end
 
       private
 
-      # Erstes nicht-leeres Feld als Liste nicht-leerer Texte
-      def list(*values)
-        values.each do |v|
-          items = Array(v).map { |x| x.to_s.strip }.reject(&:empty?)
-          return items unless items.empty?
-        end
-        []
-      end
-
-      def key(text)
-        text.to_s.downcase.gsub(/[\s_-]+/, "")
-      end
-
-      def lookup(value, entries)
-        wanted = key(value)
-        Array(entries).find do |e|
-          next false unless e.is_a?(Hash) && e["id"]
-
-          [e["id"], e["name_de"], e["name_en"]].any? do |candidate|
-            k = key(candidate)
-            !k.empty? && (k == wanted || k.sub(/\d+(\.\d+)*\z/, "") == wanted)
-          end
-        end
-      end
-
       def names(values, entries, lang)
         values.map do |v|
-          entry = lookup(v, entries)
+          entry = Vocab.lookup(v, entries)
           entry ? entry["name_#{lang}"].to_s : v
         end.uniq
       end
 
       def types(values, entries, lang)
         values.map do |v|
-          entry = lookup(v, entries)
+          entry = Vocab.lookup(v, entries)
           if entry
             { "id" => entry["id"].to_s, "name" => entry["name_#{lang}"].to_s }
           else
@@ -91,7 +66,7 @@ module Jekyll
       def license(value, entries, lang)
         return nil if value.nil?
 
-        entry = lookup(value, entries)
+        entry = Vocab.lookup(value, entries, ignore_version: true)
         return { "name" => value, "url" => nil } unless entry
 
         { "name" => entry["name_#{lang}"].to_s, "url" => entry["url_#{lang}"] }
