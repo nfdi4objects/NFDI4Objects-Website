@@ -1,0 +1,105 @@
+{%- comment -%}
+  ========================================
+  VERANSTALTUNGSÜBERSICHT (/events/all/, /en/events/all/)
+  ========================================
+  1. Demnächst: alle laufenden und kommenden Veranstaltungen als Karten,
+     nach Typ filterbar (assets/js/events-filter.js; ohne JS alle sichtbar)
+  2. Vergangene Veranstaltungen: nach Typ gruppiert (Anker #<typ-id>, z.B.
+     #workshop), darin nach Jahr. Veranstaltungen mit mehreren Typen stehen in
+     jedem ihrer Typen; ohne bekannten Typ unter #weitere bzw. #other.
+
+  Status, Datum und Typen kommen aus _plugins/event_dates.rb.
+  Parameter: lang ("de"/"en", Standard: page.lang)
+{%- endcomment -%}
+{%- assign eo_lang = include.lang | default: page.lang | default: "de" -%}
+{%- assign eo_types = site.data.event_categories.event_types -%}
+{%- assign eo_events = site.events | where: "lang", eo_lang -%}
+{%- assign eo_upcoming = eo_events | where_exp: "e", "e.event_status != 'past'" | sort: "event_start" -%}
+{%- assign eo_past = eo_events | where: "event_status", "past" | sort: "event_start" | reverse -%}
+{%- assign eo_past_untyped = eo_past | where: "event_untyped", true -%}
+{%- if eo_lang == "en" -%}{%- assign eo_other_id = "other" -%}{%- else -%}{%- assign eo_other_id = "weitere" -%}{%- endif -%}
+
+<section class="space-top-0 events-overview">
+  <div class="container">
+    <header>
+      <h1>{{ page.title }}</h1>
+    </header>
+
+    {%- comment -%} ===== 1. Demnächst ===== {%- endcomment %}
+    <section class="events-upcoming" aria-labelledby="events-upcoming-title">
+      <h2 id="events-upcoming-title" class="arrow arrow-left">
+        {% if eo_lang == "en" %}Upcoming events{% else %}Demnächst{% endif %}
+        <span class="events-count">({{ eo_upcoming.size }})</span>
+      </h2>
+
+      {%- if eo_upcoming.size == 0 %}
+      <p class="no-events">
+        {% if eo_lang == "en" %}No upcoming events at the moment. Past events are listed below.{% else %}Derzeit sind keine Veranstaltungen angekündigt. Vergangene Veranstaltungen finden Sie unten.{% endif %}
+      </p>
+      {%- else %}
+        {%- comment -%} Filter nur für Typen, die unter "Demnächst" vorkommen {%- endcomment -%}
+        {%- assign eo_filter_types = "" | split: "" -%}
+        {%- for t in eo_types -%}
+          {%- assign eo_n = eo_upcoming | where_exp: "e", "e.event_types_known contains t.id" | size -%}
+          {%- if eo_n > 0 -%}{%- assign eo_filter_types = eo_filter_types | push: t -%}{%- endif -%}
+        {%- endfor -%}
+        {%- if eo_filter_types.size > 1 %}
+      <div class="category-tags events-filter" role="group" aria-label="{% if eo_lang == 'en' %}Filter by event type{% else %}Nach Veranstaltungsart filtern{% endif %}" hidden>
+        <button type="button" class="category-tag btn btn-primary-outline active" data-filter="all" aria-pressed="true">
+          {% if eo_lang == "en" %}All{% else %}Alle{% endif %}
+        </button>
+        {%- for t in eo_filter_types %}
+        <button type="button" class="category-tag btn btn-primary-outline" data-filter="{{ t.id }}" aria-pressed="false">
+          {% if eo_lang == "en" %}{{ t.name_en }}{% else %}{{ t.name_de }}{% endif %}
+        </button>
+        {%- endfor %}
+      </div>
+        {%- endif %}
+
+      <div class="col3-grid events-upcoming-grid">
+        {%- for e in eo_upcoming %}
+        {% include event-card.html event=e lang=eo_lang %}
+        {%- endfor %}
+      </div>
+      <p class="no-events events-filter-empty" hidden>
+        {% if eo_lang == "en" %}No upcoming events of this type.{% else %}Keine kommenden Veranstaltungen dieser Art.{% endif %}
+      </p>
+      {%- endif %}
+    </section>
+
+    {%- comment -%} ===== 2. Vergangene Veranstaltungen ===== {%- endcomment %}
+    <section class="events-archive" aria-labelledby="events-archive-title">
+      <h2 id="events-archive-title" class="arrow arrow-left">
+        {% if eo_lang == "en" %}Past events{% else %}Vergangene Veranstaltungen{% endif %}
+        <span class="events-count">({{ eo_past.size }})</span>
+      </h2>
+
+      <nav class="events-archive-nav" aria-label="{% if eo_lang == 'en' %}Past events by type{% else %}Vergangene Veranstaltungen nach Art{% endif %}">
+        <ul>
+          {%- for t in eo_types %}
+            {%- assign eo_n = eo_past | where_exp: "e", "e.event_types_known contains t.id" | size -%}
+            {%- if eo_n > 0 %}
+          <li><a href="#{{ t.id | slugify }}">{% if eo_lang == "en" %}{{ t.name_en }}{% else %}{{ t.name_de }}{% endif %} ({{ eo_n }})</a></li>
+            {%- endif %}
+          {%- endfor %}
+          {%- if eo_past_untyped.size > 0 %}
+          <li><a href="#{{ eo_other_id }}">{% if eo_lang == "en" %}Other events{% else %}Weitere Veranstaltungen{% endif %} ({{ eo_past_untyped.size }})</a></li>
+          {%- endif %}
+        </ul>
+      </nav>
+
+      {%- for t in eo_types %}
+        {%- assign eo_group = eo_past | where_exp: "e", "e.event_types_known contains t.id" -%}
+        {%- if eo_group.size > 0 %}
+          {%- if eo_lang == "en" -%}{%- assign eo_group_title = t.name_en -%}{%- else -%}{%- assign eo_group_title = t.name_de -%}{%- endif -%}
+          {% include sections/events-archive-group.html id=t.id title=eo_group_title events=eo_group lang=eo_lang %}
+        {%- endif %}
+      {%- endfor %}
+      {%- if eo_past_untyped.size > 0 %}
+        {%- if eo_lang == "en" -%}{%- assign eo_group_title = "Other events" -%}{%- else -%}{%- assign eo_group_title = "Weitere Veranstaltungen" -%}{%- endif -%}
+        {% include sections/events-archive-group.html id=eo_other_id title=eo_group_title events=eo_past_untyped lang=eo_lang %}
+      {%- endif %}
+    </section>
+  </div>
+</section>
+<script src="{{ '/assets/js/events-filter.js' | relative_url }}" defer></script>

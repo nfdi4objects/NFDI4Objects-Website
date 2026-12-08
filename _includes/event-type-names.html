@@ -1,0 +1,12 @@
+{%- comment -%}
+  Lesbare Namen der Veranstaltungstypen, durch " · " getrennt.
+  Parameter: types (Liste von Typ-IDs), lang ("de"/"en")
+  Unbekannte IDs werden unverändert ausgegeben.
+{%- endcomment -%}
+{%- for etn_id in include.types -%}
+  {%- assign etn_cat = site.data.event_categories.event_types | where: "id", etn_id | first -%}
+  {%- if etn_cat -%}
+    {%- if include.lang == "en" -%}{{ etn_cat.name_en }}{%- else -%}{{ etn_cat.name_de }}{%- endif -%}
+  {%- else -%}{{ etn_id }}{%- endif -%}
+  {%- unless forloop.last %} · {% endunless -%}
+{%- endfor -%}

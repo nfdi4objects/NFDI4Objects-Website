@@ -1,0 +1,11 @@
+{%- comment -%}
+  Datum bzw. Zeitraum einer Veranstaltung als <time>-Element(e).
+  Parameter: event (Dokument aus site.events), lang ("de"/"en")
+  Nutzt event_start/event_end aus _plugins/event_dates.rb.
+{%- endcomment -%}
+{%- assign ed_event = include.event -%}
+{%- if include.lang == "en" -%}{%- assign ed_format = "%-m/%-d/%Y" -%}{%- else -%}{%- assign ed_format = "%-d. %-m. %Y" -%}{%- endif -%}
+{%- assign ed_start = ed_event.event_start | date: "%Y-%m-%d" -%}
+{%- assign ed_end = ed_event.event_end | date: "%Y-%m-%d" -%}
+<time datetime="{{ ed_start }}">{{ ed_event.event_start | date: ed_format }}</time>
+{%- if ed_end != ed_start %} – <time datetime="{{ ed_end }}">{{ ed_event.event_end | date: ed_format }}</time>{% endif -%}
