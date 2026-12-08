@@ -131,15 +131,17 @@
 // Karten der Übersichten (Commons, OER, Angebote): _includes/entry-card.html
 .entry-card {
    // Logo als Bild oben auf der Karte (wie das Teaser-Bild der
-   // Veranstaltungen): weißes Band über die volle Breite, in dem Logos mit
-   // weißem Hintergrund aufgehen; Seitenverhältnis wie Teaser-Grafiken
+   // Veranstaltungen): Band im hellen Sandton der Veranstaltungskarten über
+   // die volle Breite, Seitenverhältnis wie Teaser-Grafiken. "multiply" lässt
+   // weiße Logo-Hintergründe im Sandton aufgehen (transparente Logos bleiben
+   // unverändert), bis die Logos überarbeitet sind
    .entry-card-logo {
       display: flex;
       align-items: center;
       justify-content: center;
       aspect-ratio: 2 / 1;
       padding: var(--spacing-md) var(--spacing-lg);
-      background-color: var(--color-white);
+      background-color: var(--color-sand-light);
       border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
 
       img {
@@ -147,6 +149,7 @@
          height: 100%;
          object-fit: contain;
          border-radius: 0;
+         mix-blend-mode: multiply;
       }
    }
    h2 {
