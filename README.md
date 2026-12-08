@@ -18,3 +18,18 @@ Lokal bauen:
 bundle install
 bundle exec jekyll serve --future
 ```
+
+Vor dem Veröffentlichen prüft die Action den Build mit
+[`scripts/check_site.py`](scripts/check_site.py): Defekte interne Links oder
+ungültiges JSON-LD lassen den Build fehlschlagen, die Website bleibt dann auf
+dem letzten Stand. Das Ergebnis steht in der Zusammenfassung des Laufs
+(Tab *Actions*). Lokal nach `jekyll build`:
+
+```bash
+python3 scripts/check_site.py _site
+```
+
+Bekannte, noch nicht behebbare Links stehen in
+[`scripts/known-broken-links.txt`](scripts/known-broken-links.txt).
+Fremdbibliotheken (Suche, Icons, SPARQL-Editor) liegen selbst gehostet in
+[`assets/vendor/`](assets/vendor/README.md).

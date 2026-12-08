@@ -57,6 +57,13 @@ jobs:
       - name: Suchindex prüfen (gültiges JSON)
         run: ruby check_json_validity.rb
 
+      # Defekte interne Links und ungültiges JSON-LD lassen den Build
+      # fehlschlagen (es wird dann nichts veröffentlicht). Hinweise zu
+      # Beschreibungen und großen Bildern stehen in der Zusammenfassung.
+      # Bekannte Altlasten: scripts/known-broken-links.txt
+      - name: Links und strukturierte Daten prüfen
+        run: python3 scripts/check_site.py _site
+
       - name: JavaScript minifizieren
         run: |
           npm install --no-save --no-audit --no-fund

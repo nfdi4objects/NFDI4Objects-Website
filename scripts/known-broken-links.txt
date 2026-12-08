@@ -1,0 +1,22 @@
+# Bekannte defekte Links, die die Prüfung (scripts/check_site.py) nur als
+# Hinweis meldet statt als Fehler. Eine URL pro Zeile, genau wie im Build.
+#
+# Grund: Diese Ziele gibt es auf der Website (noch) nicht – die Veranstaltungen
+# bzw. die Datei wurden nicht aus dem alten Portal übernommen. Sobald das Ziel
+# existiert oder der Link in den Inhalten geändert wurde, die Zeile löschen.
+
+# Community Meeting 2025 (Programm) – Veranstaltung fehlt in _events/
+https://www.nfdi4objects.net/activities/n4o_activity_20250324-0956/
+https://www.nfdi4objects.net/activities/n4o_activity_20250324-0956/#programm
+https://www.nfdi4objects.net/activities/n4o_activity_20250324-0956/#vorl%C3%A4ufiges-programm
+https://www.nfdi4objects.net/en/activities/n4o_activity_20250324-0956/
+https://www.nfdi4objects.net/en/activities/n4o_activity_20250324-0956/#provisional-agenda
+
+# Weitere Veranstaltungen, die in _events/ fehlen
+https://www.nfdi4objects.net/activities/n4o_activity_20240419-0632/#die-gewinnerinnen-des-nfdi4objects-dataship-2024
+https://www.nfdi4objects.net/activities/n4o_activity_20241016-0856/
+https://www.nfdi4objects.net/activities/n4o_activity_20241113-1536/
+https://www.nfdi4objects.net/en/activities/n4o_activity_20250224-1201/
+
+# Antragsformular Reisekosten Community Meeting 2024 – Datei fehlt in assets/
+/assets/pdf/reisekosten_CM_2024.pdf
