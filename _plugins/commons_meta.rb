@@ -19,6 +19,10 @@
 #   commons_teaser     Anreißer als HTML für die Übersicht: excerpt aus dem
 #                      Front Matter, sonst der erste Absatz des Textes
 #                      (Überschriften wie "### Beschreibung" übersprungen)
+#   commons_origins    Herkunft für den Filter der Übersicht: Liste aus
+#                      "areas", "ccs", "twgs", "trails" – je nachdem, welche
+#                      dieser Felder gefüllt sind (Text oder Liste)
+#   commons_areas      areas als Liste, z.B. ["ta2", "ta6"]
 
 module Jekyll
   module N4O
@@ -30,6 +34,7 @@ module Jekyll
       ZENODO_RECORD = %r{zenodo\.org/records?/(\d+)}i.freeze
       DOI_URL = %r{doi\.org/(10\.\S+?)/?\z}i.freeze
       DEFAULT_LICENSE = "CC BY 4.0"
+      ORIGINS = %w[areas ccs twgs trails].freeze
 
       def generate(site)
         commons = site.collections["commons"]
@@ -56,6 +61,8 @@ module Jekyll
           data["commons_license"] = license.empty? ? nil : license
           data["commons_citation"] = citation(authors, year, data["commons_title"], doi) if doi
           data["commons_teaser"] = teaser(doc, markdown)
+          data["commons_areas"] = ids(data["areas"])
+          data["commons_origins"] = ORIGINS.reject { |key| ids(data[key]).empty? }
         end
       end
 
@@ -73,6 +80,11 @@ module Jekyll
         elsif (m = url.match(ZENODO_RECORD))
           "10.5281/zenodo.#{m[1]}"
         end
+      end
+
+      # Text oder Liste -> Liste nicht-leerer IDs
+      def ids(value)
+        Array(value).map { |v| v.to_s.strip }.reject(&:empty?)
       end
 
       def teaser(doc, markdown)

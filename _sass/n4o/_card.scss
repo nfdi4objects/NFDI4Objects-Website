@@ -66,3 +66,13 @@ article.card {
     margin-top: var(--spacing-sm);   ;
 }
 }
+
+// Filterleiste über Karten (assets/js/card-filter.js): erst sichtbar, wenn das
+// Skript läuft; gefilterte Karten werden ausgeblendet
+.card-filter {
+    margin-bottom: var(--spacing-2xl);
+}
+.card-filter[hidden],
+[data-filter-tags][hidden] {
+    display: none;
+}

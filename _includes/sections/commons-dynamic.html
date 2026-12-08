@@ -1,49 +1,87 @@
-{% comment %} Performance: Erst filtern, dann sortieren {% endcomment %}
-{% assign filtered = site.commons | where: "lang", page.lang | sort: "date" | reverse %}
+{%- comment -%}
+  ========================================
+  COMMONS-ÜBERSICHT (/commons/, /en/commons/)
+  ========================================
+  Alle Commons-Beiträge der Sprache als Karten, neueste zuerst, nach Herkunft
+  filterbar (Task Areas, Community Cluster, TWGs, TRAILs; assets/js/card-filter.js,
+  ohne JS alle sichtbar). Herkunft, Autor:innen und Anreißer kommen aus
+  _plugins/commons_meta.rb.
+
+  Parameter (optional): lang, limit, all_url
+{%- endcomment -%}
+{%- assign cd_lang = include.lang | default: page.lang | default: "de" -%}
+{%- assign filtered = site.commons | where: "lang", cd_lang | sort: "date" | reverse -%}
+{%- assign cd_origins = "areas,ccs,twgs,trails" | split: "," -%}
+{%- if cd_lang == "en" -%}
+  {%- assign cd_origin_names = "Task Areas|Community Clusters|Temporary Working Groups|TRAILs" | split: "|" -%}
+  {%- assign cd_origin_short = "Task Area|Community Cluster|TWG|TRAIL" | split: "|" -%}
+{%- else -%}
+  {%- assign cd_origin_names = "Task Areas|Community Cluster|Temporary Working Groups|TRAILs" | split: "|" -%}
+  {%- assign cd_origin_short = "Task Area|Community Cluster|TWG|TRAIL" | split: "|" -%}
+{%- endif -%}
 
 {% if filtered.size == 0 %}
   <p class="no-commons">
-    {% if page.lang == "en" %}
-      No commons available.
-    {% else %}
-      Keine Commons Beiträge verfügbar.
-    {% endif %}
+    {% if cd_lang == "en" %}No Commons contributions available.{% else %}Keine Commons-Beiträge verfügbar.{% endif %}
   </p>
 {% else %}
-  <section class="space-top-0">
+  <section class="space-top-0 commons-overview">
     <div class="container">
+      <h2 class="arrow arrow-left">
+        {% if cd_lang == "en" %}All contributions{% else %}Alle Beiträge{% endif %}
+        <span class="events-count">({{ filtered.size }})</span>
+      </h2>
 
-      <div class="col3-grid">
-        {% for item in filtered limit: include.limit %}
-          {% assign has_image = item.teaser_image %}
-          {% comment %} Process srcset to add relative_url to each path {% endcomment %}
-          {% if item.teaser_image_srcset %}
-            {% assign srcset_parts = item.teaser_image_srcset | split: ", " %}
-            {% assign processed_srcset = "" %}
-            {% for part in srcset_parts %}
-              {% assign path_and_descriptor = part | split: " " %}
-              {% if path_and_descriptor.size == 2 %}
-                {% assign path = path_and_descriptor[0] | relative_url %}
-                {% assign descriptor = path_and_descriptor[1] %}
-                {% if processed_srcset != "" %}
-                  {% assign processed_srcset = processed_srcset | append: ", " %}
-                {% endif %}
-                {% assign processed_srcset = processed_srcset | append: path | append: " " | append: descriptor %}
-              {% endif %}
-            {% endfor %}
-          {% endif %}
-          <article class="card commons-card {% if has_image %}teaser-img{% endif %}">
-            {% if has_image %}
+      {%- comment -%} Filter nur für Herkünfte, die vorkommen {%- endcomment -%}
+      {%- assign cd_used = 0 -%}
+      {%- for o in cd_origins -%}
+        {%- assign cd_n = filtered | where_exp: "c", "c.commons_origins contains o" | size -%}
+        {%- if cd_n > 0 -%}{%- assign cd_used = cd_used | plus: 1 -%}{%- endif -%}
+      {%- endfor -%}
+      {%- if cd_used > 1 %}
+      <div class="category-tags card-filter" data-card-filter="commons-grid" data-filter-empty="commons-filter-empty" role="group" aria-label="{% if cd_lang == 'en' %}Filter by origin{% else %}Nach Herkunft filtern{% endif %}" hidden>
+        <button type="button" class="category-tag btn btn-primary-outline active" data-filter="all" aria-pressed="true">
+          {% if cd_lang == "en" %}All{% else %}Alle{% endif %}
+        </button>
+        {%- for o in cd_origins %}
+          {%- assign cd_n = filtered | where_exp: "c", "c.commons_origins contains o" | size -%}
+          {%- if cd_n > 0 %}
+        <button type="button" class="category-tag btn btn-primary-outline" data-filter="{{ o }}" aria-pressed="false">
+          {{ cd_origin_names[forloop.index0] }}
+        </button>
+          {%- endif %}
+        {%- endfor %}
+      </div>
+      {%- endif %}
+
+      <div class="col3-grid" id="commons-grid">
+        {%- for item in filtered limit: include.limit %}
+          {%- assign has_image = item.teaser_image -%}
+          {%- comment -%} srcset: relative_url für jeden Pfad {%- endcomment -%}
+          {%- if item.teaser_image_srcset -%}
+            {%- assign srcset_parts = item.teaser_image_srcset | split: ", " -%}
+            {%- assign processed_srcset = "" -%}
+            {%- for part in srcset_parts -%}
+              {%- assign path_and_descriptor = part | split: " " -%}
+              {%- if path_and_descriptor.size == 2 -%}
+                {%- assign path = path_and_descriptor[0] | relative_url -%}
+                {%- if processed_srcset != "" -%}{%- assign processed_srcset = processed_srcset | append: ", " -%}{%- endif -%}
+                {%- assign processed_srcset = processed_srcset | append: path | append: " " | append: path_and_descriptor[1] -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif %}
+          <article class="card commons-card{% if has_image %} teaser-img{% endif %}" data-filter-tags="{{ item.commons_origins | join: ' ' }}">
+            {%- if has_image %}
               <img src="{{ item.teaser_image | relative_url }}"
-                   {% if item.teaser_image_srcset %}srcset="{{ processed_srcset }}"{% endif %}
-                   {% if item.teaser_image_srcset %}sizes="{{ item.teaser_image_sizes | default: '(min-width: 768px) 600px, 100vw' }}"{% endif %}
-                   alt="{{ item.teaser_image_alt | default: item.title }}">
+                   {% if item.teaser_image_srcset %}srcset="{{ processed_srcset }}"
+                   sizes="{{ item.teaser_image_sizes | default: '(min-width: 768px) 600px, 100vw' }}"{% endif %}
+                   alt="{{ item.teaser_image_alt | default: item.title | escape }}" loading="lazy">
               <div class="card-content">
-            {% endif %}
+            {%- endif %}
                 {%- if item.date %}
                 <div class="card-date">
                   <i class="fa fa-calendar-days" aria-hidden="true"></i>
-                  <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{% if page.lang == "en" %}{{ item.date | date: "%-m/%-d/%Y" }}{% else %}{{ item.date | date: "%-d. %-m. %Y" }}{% endif %}</time>
+                  <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{% if cd_lang == "en" %}{{ item.date | date: "%-m/%-d/%Y" }}{% else %}{{ item.date | date: "%-d. %-m. %Y" }}{% endif %}</time>
                 </div>
                 {%- endif %}
                 <h2><a href="{{ item.url | relative_url }}" class="read-more">{{ item.title }}</a></h2>
@@ -51,31 +89,48 @@
                 {%- if ca.size > 0 %}
                 <p class="commons-card-authors">
                   {%- if ca.size > 3 -%}
-                    {{ ca | slice: 0, 3 | join: ", " }} {% if page.lang == "en" %}et al.{% else %}u. a.{% endif %}
+                    {{ ca | slice: 0, 3 | join: ", " }} {% if cd_lang == "en" %}et al.{% else %}u. a.{% endif %}
                   {%- else -%}
                     {{ ca | join: ", " }}
                   {%- endif -%}
                 </p>
                 {%- endif %}
-                {%- comment -%} Anreißer aus _plugins/commons_meta.rb {%- endcomment -%}
                 {%- assign teaser = item.commons_teaser | strip_html | normalize_whitespace | strip -%}
                 {%- if teaser != "" %}
                 <p>{{ teaser | truncatewords: 30 }}</p>
                 {%- endif %}
-            {% if has_image %}
+                {%- if item.commons_origins.size > 0 %}
+                <ul class="commons-origins" aria-label="{% if cd_lang == 'en' %}Origin{% else %}Herkunft{% endif %}">
+                  {%- for o in cd_origins -%}
+                    {%- unless item.commons_origins contains o -%}{%- continue -%}{%- endunless -%}
+                    {%- if o == "areas" -%}
+                      {%- for a in item.commons_areas %}
+                  <li>TA {{ a | remove_first: "ta" }}</li>
+                      {%- endfor -%}
+                    {%- else %}
+                  <li>{{ cd_origin_short[forloop.index0] }}</li>
+                    {%- endif -%}
+                  {%- endfor %}
+                </ul>
+                {%- endif %}
+            {%- if has_image %}
               </div>
-            {% endif %}
+            {%- endif %}
           </article>
-        {% endfor %}
+        {%- endfor %}
       </div>
+      <p class="no-commons" id="commons-filter-empty" hidden>
+        {% if cd_lang == "en" %}No contributions of this origin.{% else %}Keine Beiträge dieser Herkunft.{% endif %}
+      </p>
 
-      {% if include.all_url %}
-        <div class="text-center">
-          <a href="{{ include.all_url | relative_url }}" class="btn btn-primary">
-            {% if include.lang == "en" %}All Commons{% else %}Alle Commons Beiträge{% endif %}
-          </a>
-        </div>
-      {% endif %}
+      {%- if include.all_url %}
+      <div class="text-center">
+        <a href="{{ include.all_url | relative_url }}" class="btn btn-primary">
+          {% if cd_lang == "en" %}All Commons{% else %}Alle Commons-Beiträge{% endif %}
+        </a>
+      </div>
+      {%- endif %}
     </div>
   </section>
+  <script src="{{ '/assets/js/card-filter.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
 {% endif %}

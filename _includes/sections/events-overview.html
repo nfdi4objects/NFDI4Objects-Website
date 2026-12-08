@@ -3,7 +3,7 @@
   VERANSTALTUNGSÜBERSICHT (/events/, /en/events/)
   ========================================
   1. Demnächst: alle laufenden und kommenden Veranstaltungen als Karten,
-     nach Typ filterbar (assets/js/events-filter.js; ohne JS alle sichtbar)
+     nach Typ filterbar (assets/js/card-filter.js; ohne JS alle sichtbar)
   2. Vergangene Veranstaltungen: nach Typ gruppiert (Anker #<typ-id>, z.B.
      #workshop), darin nach Jahr. Veranstaltungen mit mehreren Typen stehen in
      jedem ihrer Typen; ohne bekannten Typ unter #weitere bzw. #other.
@@ -44,7 +44,7 @@
           {%- if eo_n > 0 -%}{%- assign eo_filter_types = eo_filter_types | push: t -%}{%- endif -%}
         {%- endfor -%}
         {%- if eo_filter_types.size > 1 %}
-      <div class="category-tags events-filter" role="group" aria-label="{% if eo_lang == 'en' %}Filter by event type{% else %}Nach Veranstaltungsart filtern{% endif %}" hidden>
+      <div class="category-tags card-filter events-filter" data-card-filter="events-upcoming-grid" data-filter-empty="events-filter-empty" role="group" aria-label="{% if eo_lang == 'en' %}Filter by event type{% else %}Nach Veranstaltungsart filtern{% endif %}" hidden>
         <button type="button" class="category-tag btn btn-primary-outline active" data-filter="all" aria-pressed="true">
           {% if eo_lang == "en" %}All{% else %}Alle{% endif %}
         </button>
@@ -56,12 +56,12 @@
       </div>
         {%- endif %}
 
-      <div class="col3-grid events-upcoming-grid">
+      <div class="col3-grid events-upcoming-grid" id="events-upcoming-grid">
         {%- for e in eo_upcoming %}
         {% include event-card.html event=e lang=eo_lang %}
         {%- endfor %}
       </div>
-      <p class="no-events events-filter-empty" hidden>
+      <p class="no-events events-filter-empty" id="events-filter-empty" hidden>
         {% if eo_lang == "en" %}No upcoming events of this type.{% else %}Keine kommenden Veranstaltungen dieser Art.{% endif %}
       </p>
       {%- endif %}
@@ -102,4 +102,4 @@
     </section>
   </div>
 </section>
-<script src="{{ '/assets/js/events-filter.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+<script src="{{ '/assets/js/card-filter.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
