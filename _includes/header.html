@@ -96,9 +96,9 @@
 
             {% comment %} Events Collection {% endcomment %}
             {% if page.collection == "events" %}
-              {% if lang == "en" and item.url == "/en/events/" %}
+              {% if lang == "en" and item.url == "/en/events/all/" %}
                 {% assign isActive = true %}
-              {% elsif lang != "en" and item.url == "/events/" %}
+              {% elsif lang != "en" and item.url == "/events/all/" %}
                 {% assign isActive = true %}
               {% endif %}
             {% endif %}
