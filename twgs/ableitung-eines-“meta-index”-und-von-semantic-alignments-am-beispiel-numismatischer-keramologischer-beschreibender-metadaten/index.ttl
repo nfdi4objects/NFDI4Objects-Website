@@ -13,4 +13,4 @@
     skos:prefLabel "Ableitung eines “Meta-Index” und von "Semantic Alignments" am Beispiel numismatischer/ keramologischer beschreibender Metadaten"@de ;
     dcterms:identifier "TWG 2023.3" ;
     n4o:status "completed" ;
-    dcterms:date "2026-12-08 19:45:15 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-09 08:43:37 +0100"^^xsd:date ;.
