@@ -13,4 +13,4 @@
     skos:prefLabel "Integration vorhandener kontrollierter Vokabulare in den Vokabularkatalog "museumsvokabular.de""@de ;
     dcterms:identifier "TWG 2023.2" ;
     n4o:status "active" ;
-    dcterms:date "2026-12-09 13:45:21 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-09 16:28:00 +0100"^^xsd:date ;.

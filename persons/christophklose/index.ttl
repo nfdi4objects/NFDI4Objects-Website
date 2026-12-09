@@ -20,7 +20,7 @@
     skos:prefLabel "Christoph Klose"@de ;
     foaf:givenName "Christoph" ;
     foaf:familyName "Klose" ;
-    n4o:orcidId "" ;
+    n4o:orcidId "0000-0001-8779-8868" ;
     n4o:affiliation "stiftung-preußischer-kulturbesitz" ;
     foaf:img "/assets/images/persons/N4O-Portraits-VanessaLiebler-Klose-Christoph-2.jpg" ;
     n4o:memberOf "staff" ;
