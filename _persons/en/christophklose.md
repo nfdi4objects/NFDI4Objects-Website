@@ -8,7 +8,7 @@ groups:
 - staff
 - coordination
 institution: stiftung-preußischer-kulturbesitz
-orcid: ''
+orcid: 0000-0001-8779-8868
 areas:
 - ta2
 permalink: /en/persons/christophklose/
