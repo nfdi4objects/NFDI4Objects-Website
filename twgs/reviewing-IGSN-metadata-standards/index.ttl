@@ -12,4 +12,4 @@
     rdf:type n4o:Organization ;
     skos:prefLabel "Reviewing IGSN Metadata Standards for Archaeological and Heritage Samples"@de ;
     n4o:status "active" ;
-    dcterms:date "2026-12-09 08:43:37 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-09 13:45:21 +0100"^^xsd:date ;.
