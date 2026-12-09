@@ -19,3 +19,13 @@ permalink: /events/n4o_activity_20261211-CC_Digitale_Provenienzforschung/
 ---
 ### Am Donnerstag, den 11. Dezember 2026 trifft sich das Community Cluster Digitale Provenienzforschung online ab 11 Uhr zur letzten Sitzung des Jahres 2026.
 
+**Themen:**
+
+💠 Rückblick auf 2026
+ - Paper „Provenienzen dokumentieren“: https://lnkd.in/eispQ_sW
+ - Workshop „Provenienzdaten archäologischer Objekte“
+
+💠 Vorschau auf 2027
+ - Workshops, Planungen, Themen und Austausch über gemeinsame Aktivitäten, und vieles mehr.
+
+**Direkt zum Meeting:** [https://spk-berlin.webex.com/meet/a.berthold](https://spk-berlin.webex.com/meet/a.berthold) 
