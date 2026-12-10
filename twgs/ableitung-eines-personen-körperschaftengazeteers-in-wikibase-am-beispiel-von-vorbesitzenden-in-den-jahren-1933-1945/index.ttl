@@ -13,4 +13,4 @@
     skos:prefLabel "Prototypische Modellierung eines Provenienzgazetteers zur FAIRen Bereitstellung in einer Wikibase"@de ;
     dcterms:identifier "TWG 2024.3" ;
     n4o:status "active" ;
-    dcterms:date "2026-12-09 16:28:00 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-10 11:21:27 +0100"^^xsd:date ;.
