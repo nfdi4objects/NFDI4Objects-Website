@@ -13,4 +13,4 @@
     skos:prefLabel "Umfeldanalyse zur FDM-Landschaft im Bereich der Erhaltung und Pflege kulturellen Erbes"@de ;
     dcterms:identifier "TWG 2024.8" ;
     n4o:status "active" ;
-    dcterms:date "2026-12-10 12:19:28 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-10 14:09:08 +0100"^^xsd:date ;.
