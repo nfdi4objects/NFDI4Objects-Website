@@ -13,4 +13,4 @@
     skos:prefLabel "ArboDat+"@de ;
     dcterms:identifier "TWG 2025.3" ;
     n4o:status "planned" ;
-    dcterms:date "2026-12-11 13:04:49 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-12 13:21:27 +0100"^^xsd:date ;.

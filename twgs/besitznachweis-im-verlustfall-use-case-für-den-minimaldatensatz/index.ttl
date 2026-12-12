@@ -13,4 +13,4 @@
     skos:prefLabel "Besitznachweis im Verlustfall: Use-Case für den Minimaldatensatz"@de ;
     dcterms:identifier "TWG 2024.6" ;
     n4o:status "active" ;
-    dcterms:date "2026-12-11 13:04:49 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-12 13:21:27 +0100"^^xsd:date ;.
