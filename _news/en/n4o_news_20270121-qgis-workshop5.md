@@ -33,11 +33,3 @@ Further information about the workshop series can be found here:
    url="/en/events/n4o_activity_20250715-1837/"
    style="primary"
 %}
-
-{% include blocks/image-centered.html
-   image="/assets/images/activities/n4o_ws_dasv_plakat5.png"
-   alt="Flyer of the 5th DASV-QGIS-Workshops"
-   caption=""
-   width="560"
-   class="img-center"
-%} 
