@@ -18,7 +18,7 @@ Speaker is **[Kai-Christian Bruhn](https://i3mainz.hs-mainz.de/team/kaichristian
 
 The workshop builds on the topic of the previous event, **"Vectorization and Mapping in QGIS"** (see [4th QGIS Workshop](https://www.nfdi4objects.net/en/events/n4o_activity_20250715-1837/#4th-qgis-workshop--july-2026)). However, newcomers are also very welcome.
 
-Suggestions for additional topics can be submitted via the [NFDI4Objects Helpdesk](https://www.nfdi4objects.net/en/help/) by xxx. To do so, please select **"GIS"** under *"Your concern".*
+Suggestions for additional topics can be submitted via the [NFDI4Objects Helpdesk](https://www.nfdi4objects.net/en/help/). To do so, please select **"GIS"** under *"Your concern".*
 
 Click the following link to join the event on January 21:
 

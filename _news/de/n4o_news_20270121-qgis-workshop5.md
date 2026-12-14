@@ -18,7 +18,7 @@ Referent ist **[Kai-Christian Bruhn](https://i3mainz.hs-mainz.de/team/kaichristi
 
 Der Workshop setzt das Thema der letzen Veranstaltung (4. QGIS-Workshop) **"Vektorisieren und Kartieren in QGIS"** fort. Trotzdem sind auch Neueinsteiger*innen herzlich willkommen. 
 
-**Zusätzliche Themenwünsche** können bis zum **xxx** über den NFDI4Objects Helpdesk eingereicht werden, indem bei **"Ihr Anliegen** *"GIS* ausgewählt wird: **[Link zum Helpdeskformular](https://www.nfdi4objects.net/help/)**
+**Zusätzliche Themenwünsche** können über den NFDI4Objects Helpdesk eingereicht werden, indem bei **"Ihr Anliegen** *"GIS* ausgewählt wird: **[Link zum Helpdeskformular](https://www.nfdi4objects.net/help/)**
 
 Über folgenden Link geht es am 21. Januar zur Veranstaltung:
 **[zoom-Link]()**
