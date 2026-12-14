@@ -174,7 +174,7 @@
 
   {
     "title": "News",
-    "content": "Home News News 12/3/2026 FORGE27 - Call for Contributions In 2027, the FORGE conference — Research Data in the Humanities — will take place from 27 to 29 September 2027 at the Academy of Sciences and Literature, Mainz. The... 11/30/2026 Documenting Provenance: Guidelines, Models, and Vocabularies New Contribution in our Commons 11/26/2026 Events from the LIDO-Servicestation From out network 11/23/2026...",
+    "content": "Home News News 1/21/2027 5th DASV-QGIS-Workshop in cooperation with NFDI4Objects Announcement and Information about the Workshop on January 21, 2027. 12/3/2026 FORGE27 - Call for Contributions In 2027, the FORGE conference — Research Data in the Humanities — will take place from 27 to 29 September 2027 at the Academy of Sciences and Literature, Mainz. The... 11/30/2026 Documenting Provenance: Guidelines,...",
     "url": "https://www.nfdi4objects.net/en/news/",
     "type": "news",
     "tags": []
@@ -3381,6 +3381,14 @@
   },
 
   {
+    "title": "5th DASV-QGIS-Workshop in cooperation with NFDI4Objects",
+    "content": "The 5th QGIS Workshop organized by the AG Digitalisierung of DASV e.V. in cooperation with NFDI4Objects, will take place online on 21 January 2027 at 6:00 p.m. sharp (CET). Speaker is **Kai-Christian Bruhn. The workshop builds on the topic of the previous event, “Vectorization and Mapping in QGIS” (see 4th QGIS Workshop). However, newcomers are also very welcome. Suggestions for...",
+    "url": "https://www.nfdi4objects.net/news/en/n4o_news_20270121-qgis-workshop5/",
+    "type": "news",
+    "tags": []
+  },
+
+  {
     "title": "Documentation of (Relational) Databases",
     "content": "In many research projects, research data are stored in relational databases. To import data into a database and to document it for reuse, you need to describe the data using metadata. In this script, you will learn the key concepts for documenting (relational) databases. This knowledge will help you plan your own database, reuse databases created by others, and archive...",
     "url": "https://www.nfdi4objects.net/en/oers/dokumentation_von_rel_datenbanken/",
@@ -3582,7 +3590,7 @@
 
   {
     "title": "News",
-    "content": "Home News News 12/3/2026 FORGE27 - Call for Contributions In 2027, the FORGE conference — Research Data in the Humanities — will take place from 27 to 29 September 2027 at the Academy of Sciences and Literature, Mainz. The... 11/30/2026 Documenting Provenance: Guidelines, Models, and Vocabularies New Contribution in our Commons 11/26/2026 Events from the LIDO-Servicestation From out network 11/23/2026...",
+    "content": "Home News News 1/21/2027 5th DASV-QGIS-Workshop in cooperation with NFDI4Objects Announcement and Information about the Workshop on January 21, 2027. 12/3/2026 FORGE27 - Call for Contributions In 2027, the FORGE conference — Research Data in the Humanities — will take place from 27 to 29 September 2027 at the Academy of Sciences and Literature, Mainz. The... 11/30/2026 Documenting Provenance: Guidelines,...",
     "url": "https://www.nfdi4objects.net/en/news/",
     "type": "news",
     "tags": []

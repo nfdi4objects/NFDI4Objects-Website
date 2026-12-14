@@ -5,8 +5,16 @@
   <link href="https://www.nfdi4objects.net/en/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://www.nfdi4objects.net/en/news/" rel="alternate" type="text/html"/>
   <id>https://www.nfdi4objects.net/en/feed.xml</id>
-  <updated>2026-12-03T00:00:00+01:00</updated>
+  <updated>2027-01-21T00:00:00+01:00</updated>
   <author><name>NFDI4Objects</name></author>
+  <entry>
+    <title>5th DASV-QGIS-Workshop in cooperation with NFDI4Objects</title>
+    <link href="https://www.nfdi4objects.net/news/en/n4o_news_20270121-qgis-workshop5/" rel="alternate" type="text/html"/>
+    <id>https://www.nfdi4objects.net/news/en/n4o_news_20270121-qgis-workshop5/</id>
+    <published>2027-01-21T00:00:00+01:00</published>
+    <updated>2027-01-21T00:00:00+01:00</updated>
+    <summary>Announcement and Information about the Workshop on January 21, 2027.</summary>
+  </entry>
   <entry>
     <title>FORGE27 - Call for Contributions</title>
     <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261203-CfC_FORGE27/" rel="alternate" type="text/html"/>
@@ -158,14 +166,6 @@
     <published>2026-10-21T00:00:00+02:00</published>
     <updated>2026-10-21T00:00:00+02:00</updated>
     <summary>NFDI4Objects-Workshop</summary>
-  </entry>
-  <entry>
-    <title>3rd BASE4NFDI User Conference on 24 and 25 November 2026 in Berlin </title>
-    <link href="https://www.nfdi4objects.net/en/news/n4o_news_20261017-BASE_Anmeldung_User_Conference/" rel="alternate" type="text/html"/>
-    <id>https://www.nfdi4objects.net/en/news/n4o_news_20261017-BASE_Anmeldung_User_Conference/</id>
-    <published>2026-10-15T00:00:00+02:00</published>
-    <updated>2026-10-15T00:00:00+02:00</updated>
-    <summary>From out network</summary>
   </entry>
 </feed>
 
