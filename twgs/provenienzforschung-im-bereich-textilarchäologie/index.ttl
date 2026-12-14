@@ -13,4 +13,4 @@
     skos:prefLabel "Provenienzforschung im Bereich Textilarchäologie"@de ;
     dcterms:identifier "TWG 2025.4" ;
     n4o:status "active" ;
-    dcterms:date "2026-12-14 16:06:29 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-14 16:19:40 +0100"^^xsd:date ;.
