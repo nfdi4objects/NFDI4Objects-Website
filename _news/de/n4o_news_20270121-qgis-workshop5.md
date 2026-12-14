@@ -14,14 +14,13 @@ permalink: /news/n4o_news_20270121-qgis-workshop5/
 ---
 Am **21. Januar 2027 um 18:00 s.t.** findet der Der 5. QGIS-Workshop der **AG Digitalisierung des DASV e.V.** in Kooperation mit **NFDI4Objects** online statt. 
 
-Referent ist **[Kai-Christian Bruhn](https://i3mainz.hs-mainz.de/team/kaichristianbruhn/).
+Referent ist **[Kai-Christian Bruhn](https://i3mainz.hs-mainz.de/team/kaichristianbruhn/)**.
 
-Der Workshop setzt das Thema der letzen Veranstaltung (4. QGIS-Workshop) **"Vektorisieren und Kartieren in QGIS"** fort. Trotzdem sind auch Neueinsteiger*innen herzlich willkommen. 
+Der Workshop setzt das Thema der letzen Veranstaltung **"Vektorisieren und Kartieren in QGIS"** fort (siehe [4. QGIS-Workshop](https://www.nfdi4objects.net/events/n4o_activity_20250715-1837/#4-qgis-workshop---juli-2026)). Trotzdem sind auch Neueinsteiger*innen herzlich willkommen. 
 
-**Zusätzliche Themenwünsche** können über den NFDI4Objects Helpdesk eingereicht werden, indem bei **"Ihr Anliegen** *"GIS* ausgewählt wird: **[Link zum Helpdeskformular](https://www.nfdi4objects.net/help/)**
+**Zusätzliche Themenwünsche** können über den NFDI4Objects Helpdesk eingereicht werden, indem bei *"Ihr Anliegen"* die Kategorie *"GIS"* ausgewählt wird: **[Link zum Helpdeskformular](https://www.nfdi4objects.net/help/)**
 
-Über folgenden Link geht es am 21. Januar zur Veranstaltung:
-**[zoom-Link]()**
+Der Link zur Veranstaltung wird noch bekannt gegeben.
 
 Die Veranstaltung ist Teil einer Workshopreihe zu QGIS für Archäolog:innen des DASV e.V. in Zusammenarbeit mit NFDI4Objects.
 
