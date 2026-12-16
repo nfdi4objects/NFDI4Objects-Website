@@ -150,7 +150,7 @@
 
   {
     "title": "Alle Veranstaltungen",
-    "content": "Startseite Alle Veranstaltungen Alle Veranstaltungen Demnächst (4) Alle CC- &amp; TWG-Treffen Workshops Konferenzen Netzwerktreffen Workshops 21. 1. 2027 DASV-Workshopreihe zu QGIS für Archäolog:innen Workshopreihe der AG Digitalisierung des Dachverbands Archäologischer Studierendenvertretungen e.V. in Zusammenarbeit mit NFDI4Objects CC- &amp; TWG-Treffen 21. 1. 2027 online Treffen des CC Objekte als Informationsträger ab 14 Uhr Netzwerktreffen 26. 1. 2027 – 27. 1. 2027...",
+    "content": "Startseite Alle Veranstaltungen Alle Veranstaltungen Demnächst (5) Alle CC- &amp; TWG-Treffen Workshops Konferenzen Netzwerktreffen CC- &amp; TWG-Treffen 13. 1. 2027 online Clustertreffen des CC Authority Files and Community-driven Vocabularies Von historischen Fundchroniken in den Knowledge Graph: Normdatenzentrierte Informationsextraktion mit SKOS, hierarchie-augmentierten Embeddings und Human-in-the-Loop (ArchaeoExtract-Rhineland) Workshops 21. 1. 2027 DASV-Workshopreihe zu QGIS für Archäolog:innen Workshopreihe der AG Digitalisierung des Dachverbands...",
     "url": "https://www.nfdi4objects.net/events/",
     "type": "page",
    "tags": []
@@ -1472,6 +1472,14 @@
     "title": "Treffen des CC Objekte als Informationsträger",
     "content": "Am Donnerstag, den 21. Januar 2027 findet ab 14.00 Uhr eine Sitzung des Community Cluster statt! In dieser wird die Schwerpunktverlagerung von Objekten als Schriftträgern zu Objekten als Bildträger des CCs in der zweiten Phase von NFDI4Objects thematisiert. Weiterhin werden Ulrike Peter, Jan Köster und Claus Franke von der Berlin-Brandenburgischen Akademie der Wissenschaften Inhalte und Ziele des Akademieprojektes “Imagines Nummorum:...",
     "url": "https://www.nfdi4objects.net/events/n4o_activity_20270121-CC_Objekte_Inschriftentraeger/",
+    "type": "page",
+   "tags": []
+  },
+
+  {
+    "title": "Clustertreffen des CC Authority Files and Community-driven Vocabularies",
+    "content": "Hiermit laden wir zur ersten Clustersitzung des CC Authority Files and Community-driven Vocabularies am 13. Januar 2027, 14:00 bis 15:30 Uhr, ein. Matthias Lang vom Bonn Center for Digital Humanities wird ArchaeoExtract-Rhineland vorstellen. Historische Fundchroniken wie die Bonner Jahrbücher (1970–2014) enthalten umfangreiche raum-zeitliche Primärdaten zur Archäologie, liegen jedoch meist nur als unstrukturierte PDF-Digitalisate mit wechselnden Layouts, OCR-Artefakten und historisch gewachsener...",
+    "url": "https://www.nfdi4objects.net/events/n4o_activity_20270113-CC_AF_archeoextract_rhineland/",
     "type": "page",
    "tags": []
   },
@@ -3590,7 +3598,7 @@
 
   {
     "title": "Alle Veranstaltungen",
-    "content": "Startseite Alle Veranstaltungen Alle Veranstaltungen Demnächst (4) Alle CC- &amp; TWG-Treffen Workshops Konferenzen Netzwerktreffen Workshops 21. 1. 2027 DASV-Workshopreihe zu QGIS für Archäolog:innen Workshopreihe der AG Digitalisierung des Dachverbands Archäologischer Studierendenvertretungen e.V. in Zusammenarbeit mit NFDI4Objects CC- &amp; TWG-Treffen 21. 1. 2027 online Treffen des CC Objekte als Informationsträger ab 14 Uhr Netzwerktreffen 26. 1. 2027 – 27. 1. 2027...",
+    "content": "Startseite Alle Veranstaltungen Alle Veranstaltungen Demnächst (5) Alle CC- &amp; TWG-Treffen Workshops Konferenzen Netzwerktreffen CC- &amp; TWG-Treffen 13. 1. 2027 online Clustertreffen des CC Authority Files and Community-driven Vocabularies Von historischen Fundchroniken in den Knowledge Graph: Normdatenzentrierte Informationsextraktion mit SKOS, hierarchie-augmentierten Embeddings und Human-in-the-Loop (ArchaeoExtract-Rhineland) Workshops 21. 1. 2027 DASV-Workshopreihe zu QGIS für Archäolog:innen Workshopreihe der AG Digitalisierung des Dachverbands...",
     "url": "https://www.nfdi4objects.net/events/",
     "type": "page",
    "tags": []
