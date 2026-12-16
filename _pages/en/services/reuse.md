@@ -5,10 +5,6 @@ lang: en
 translation_key: services-reuse
 permalink: /en/services/reuse/
 cards:
-  - title: "re3dragon"
-    icon: "/assets/images/services/re3dragon-logo.png"
-    url: "/en/services/re3dragon/"
-    description: "Tool for <strong>3D reconstruction</strong> of archaeological objects and structures."
   - title: "Workflow Tool for Archaeological Experiments"
     icon: "/assets/images/services/n4o_website_symbolgraphiken_portal_services.png"
     url: "/en/services/workflow-tool-für-archäologische-experimente/"
