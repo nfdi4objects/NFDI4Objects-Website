@@ -12,6 +12,7 @@ cochairs:
   person_ref: elisaroßberger
 - name: Bernhard Weisser
   person_ref: bernhard_weisser
+- name: Ulrike Peter
 areas:
 - ta2
 permalink: /en/ccs/cc_objects_as_information_carriers/
@@ -19,16 +20,16 @@ permalink: /en/ccs/cc_objects_as_information_carriers/
 
 ## Description
 
-The cluster aims to establish an open community representing both collecting and editing institutions as well as researchers from disciplines that deal with written artefacts as a material tradition from different areas and periods. 
+The Cluster functions as an open community, bringing together institutions—such as collections and editorial projects—and researchers from various disciplines focused on artifacts that bear writing or imagery, viewed as material evidence from diverse regions and eras. The first phase centered on objects as carriers of (semantic) information, expressed through texts, individual letters, or other signs. In the second phase, beginning in 2027, the focus will shift toward iconographic information found in depictions and visual elements.
 
-The cluster focuses on objects as carriers of (semantic) information that can be expressed in texts, individual letters or signs. The overarching goal is to capture the interrelations between the materiality of an object, the respective object history and the semantic information conveyed by texts/letters/signs from the perspective of research data management. Needs, goals and feasibility are therefore to be defined in processes driven by the members of the cluster. 
+The overarching objective is to analyze the relationships between an object’s materiality, its specific history, and the semantic information conveyed by texts, signs, or visual motifs—all from the perspective of research data management. To this end, members of the Cluster will drive processes to define specific needs, goals, and feasibility.
 
-These may include topics such as: 
+Relevant topics may include:
 
-* qualification of research data through generally accepted and semantically coordinated authority files, vocabularies and ontologies developed by the community at the interface between textual, object-descriptive, visual and (geo-)spatial information. 
-* improving the interoperability of existing data collections and data discovery services. 
-* transfer of high-quality research standards from reference works (e.g. CIL, CSIR, IG, LIMC, RPC) to the semantic web. 
-* criteria for the development and systematic improvement of data collections / databases that record aspects of the materiality of written artefacts in a structured manner
+- Enhancing the quality of research data through the use of widely accepted, semantically aligned authority data, as well as community-developed vocabularies and ontologies that bridge textual, iconographic, object-descriptive, and (geo-)spatial information.
+- Improving the interoperability of existing data collections and databases.
+- Migrating established research standards—derived from established corpora and reference works (e.g., CIL, CSIR, IG, LIMC, RPC)—into the Semantic Web.
+- Establishing criteria for the creation and systematic expansion of data collections and databases that capture the materiality of artifacts bearing writing or imagery in a structured manner.
 
 Rocket Chat: <https://n4o-chat.nfdi.de/channel/CC-Objekte-als-Inschriftentraeger>
 
