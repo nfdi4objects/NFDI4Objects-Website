@@ -10,5 +10,5 @@
 
 <https://nfdi4objects.net/ccs/cc_objects_as_information_carriers>
     rdf:type n4o:Organization ;
-    skos:prefLabel "Objekte als Inschriftenträger"@de ;
+    skos:prefLabel "Objekte als Informationsträger"@de ;
     n4o:status "active" ;.

@@ -150,7 +150,7 @@
 
   {
     "title": "Alle Veranstaltungen",
-    "content": "Startseite Alle Veranstaltungen Alle Veranstaltungen Demnächst (5) Alle CC- &amp; TWG-Treffen Workshops Konferenzen Netzwerktreffen Heute CC- &amp; TWG-Treffen 15. 12. 2026 online Clustertreffen des CC Experimentelle Archäologie Von 9 bis 10 Uhr Workshops 21. 1. 2027 DASV-Workshopreihe zu QGIS für Archäolog:innen Workshopreihe der AG Digitalisierung des Dachverbands Archäologischer Studierendenvertretungen e.V. in Zusammenarbeit mit NFDI4Objects CC- &amp; TWG-Treffen 21. 1. 2027...",
+    "content": "Startseite Alle Veranstaltungen Alle Veranstaltungen Demnächst (4) Alle CC- &amp; TWG-Treffen Workshops Konferenzen Netzwerktreffen Workshops 21. 1. 2027 DASV-Workshopreihe zu QGIS für Archäolog:innen Workshopreihe der AG Digitalisierung des Dachverbands Archäologischer Studierendenvertretungen e.V. in Zusammenarbeit mit NFDI4Objects CC- &amp; TWG-Treffen 21. 1. 2027 online Treffen des CC Objekte als Informationsträger ab 14 Uhr Netzwerktreffen 26. 1. 2027 – 27. 1. 2027...",
     "url": "https://www.nfdi4objects.net/events/",
     "type": "page",
    "tags": []
@@ -278,7 +278,7 @@
 
   {
     "title": "Nachnutzung von Daten",
-    "content": "Nachnutzung von Daten Wiederverwendung existierender Daten für neue Fragestellungen re3dragon Werkzeug zur 3D-Rekonstruktion von archäologischen Objekten und Strukturen. Workflow-Tool für archäologische Experimente und Analytik Unterstützt die strukturierte Dokumentation und Auswertung von experimentellen archäologischen Daten. NDP - Normdatenportal des Münzkabinetts Berlin Numismatische Normdaten als Linked Open Data",
+    "content": "Nachnutzung von Daten Wiederverwendung existierender Daten für neue Fragestellungen Workflow-Tool für archäologische Experimente und Analytik Unterstützt die strukturierte Dokumentation und Auswertung von experimentellen archäologischen Daten. NDP - Normdatenportal des Münzkabinetts Berlin Numismatische Normdaten als Linked Open Data",
     "url": "https://www.nfdi4objects.net/services/reuse/",
     "type": "page",
    "tags": []
@@ -573,8 +573,8 @@
   },
 
   {
-    "title": "Objekte als Inschriftenträger",
-    "content": "Beschreibung Das Cluster versteht sich als offene Gemeinschaft, in der sowohl Sammlungs- und Editionsinstitutionen als auch Forschende aus Disziplinen vertreten sind, die sich mit schrifttragenden Artefakten als materiale Überlieferung aus verschiedenen Räumen und Epochen beschäftigen. Im Mittelpunkt stehen Objekte als Träger von (semantischen) Informationen, die in Texten, einzelnen Buchstaben oder auch Zeichen ausgedrückt werden können. Übergeordnetes Ziel ist, die Beziehungen...",
+    "title": "Objekte als Informationsträger",
+    "content": "Beschreibung Das Cluster versteht sich als offene Gemeinschaft, in der sowohl Sammlungs- und Editionsinstitutionen als auch Forschende aus Disziplinen vertreten sind, die sich mit schrift- und bildtragenden Artefakten als materielle Überlieferung aus verschiedenen Räumen und Epochen beschäftigen. Im Mittelpunkt der ersten Phase standen Objekte als Träger von (semantischen) Informationen, die in Texten, einzelnen Buchstaben oder auch Zeichen ausgedrückt werden können....",
     "url": "https://www.nfdi4objects.net/ccs/cc_objects_as_information_carriers/",
     "type": "page",
    "tags": []
@@ -3590,7 +3590,7 @@
 
   {
     "title": "Alle Veranstaltungen",
-    "content": "Startseite Alle Veranstaltungen Alle Veranstaltungen Demnächst (5) Alle CC- &amp; TWG-Treffen Workshops Konferenzen Netzwerktreffen Heute CC- &amp; TWG-Treffen 15. 12. 2026 online Clustertreffen des CC Experimentelle Archäologie Von 9 bis 10 Uhr Workshops 21. 1. 2027 DASV-Workshopreihe zu QGIS für Archäolog:innen Workshopreihe der AG Digitalisierung des Dachverbands Archäologischer Studierendenvertretungen e.V. in Zusammenarbeit mit NFDI4Objects CC- &amp; TWG-Treffen 21. 1. 2027...",
+    "content": "Startseite Alle Veranstaltungen Alle Veranstaltungen Demnächst (4) Alle CC- &amp; TWG-Treffen Workshops Konferenzen Netzwerktreffen Workshops 21. 1. 2027 DASV-Workshopreihe zu QGIS für Archäolog:innen Workshopreihe der AG Digitalisierung des Dachverbands Archäologischer Studierendenvertretungen e.V. in Zusammenarbeit mit NFDI4Objects CC- &amp; TWG-Treffen 21. 1. 2027 online Treffen des CC Objekte als Informationsträger ab 14 Uhr Netzwerktreffen 26. 1. 2027 – 27. 1. 2027...",
     "url": "https://www.nfdi4objects.net/events/",
     "type": "page",
    "tags": []
@@ -3718,7 +3718,7 @@
 
   {
     "title": "Nachnutzung von Daten",
-    "content": "Nachnutzung von Daten Wiederverwendung existierender Daten für neue Fragestellungen re3dragon Werkzeug zur 3D-Rekonstruktion von archäologischen Objekten und Strukturen. Workflow-Tool für archäologische Experimente und Analytik Unterstützt die strukturierte Dokumentation und Auswertung von experimentellen archäologischen Daten. NDP - Normdatenportal des Münzkabinetts Berlin Numismatische Normdaten als Linked Open Data",
+    "content": "Nachnutzung von Daten Wiederverwendung existierender Daten für neue Fragestellungen Workflow-Tool für archäologische Experimente und Analytik Unterstützt die strukturierte Dokumentation und Auswertung von experimentellen archäologischen Daten. NDP - Normdatenportal des Münzkabinetts Berlin Numismatische Normdaten als Linked Open Data",
     "url": "https://www.nfdi4objects.net/services/reuse/",
     "type": "page",
    "tags": []
@@ -5469,14 +5469,6 @@
   },
 
   {
-    "title": "re3dragon",
-    "content": "Beschreibung A lookup and resolve tool for LOD resources Verantwortliche: Florian Thiery (LEIZA) / Allard W. Mees (LEIZA) Das FAIRification Research Tool re3dragon (REsearch REsource REgistry for DataDragons) stellt einen Online-Katalog von Linked Open Data (LOD) Ressourcen (z.B. kontrollierte Vokabulare, Gazetteers) zur Verfügung. Diese Online-Ressourcen können mit re3dragon Research Tool durchsucht werden. Die Ergebnisse werden im standardisierten JSKOS-Format als RDF...",
-    "url": "https://www.nfdi4objects.net/services/re3dragon/",
-    "type": "page",
-   "tags": []
-  },
-
-  {
     "title": "Research Software Engineering Toolkits for Knowledge Modelling",
     "content": "Beschreibung Verantwortliche: Florian Thiery (LEIZA) / Karsten Tolle (Uni Frankfurt) / Lutz Schubert (CAA-DE) The Research Software Engineering (RSE) Toolkits for Knowledge Modelling describe a collection of RSE Research/FAIRification Tools, whitepapers such as Good Practices, Recommendations or Community Standards, training material, bluepapers such as format descriptions, implementation guidelines or ontologies, including the subject of fuzzy and wobbly semantics. This service...",
     "url": "https://www.nfdi4objects.net/services/research-software-engineering-toolkits-for-knowledge-modelling/",
@@ -5640,14 +5632,6 @@
     "title": "Vom Feld in die Datenbank: Referenzworkflows für Einsatz und Integration der NFDI4Objects Tools",
     "content": "Beschreibung Ziel des TRAILs ist Unterstützung der N4O-Community bei der Durchführung und Dokumentation archäologischer Feldforschung. Die zentrale Herausforderung ist, dass diverse, im Konsortium entwickelte und in Zukunft zu zertifizierende Tools (u.a. iDAI.field, survey2GIS, ArboDat+, )komplementäre, aber auch überlappende Funktionen bieten. Diese parallelen Entwicklungen sind bisher nicht ausreichend koordiniert, was die Praxistauglichkeit (Usability) mindert und die (FAIR-konforme) Nachnutzbarkeit der Daten erschwert....",
     "url": "https://www.nfdi4objects.net/trails/1.4_second_TRAILs/",
-    "type": "page",
-   "tags": []
-  },
-
-  {
-    "title": "Research Registry Resource FAIRification Tool for LOD resources",
-    "content": "Beschreibung Der TRAIL Research Registry Resource FAIRification Tool for LOD Resources adressiert die Herausforderung, heterogene terminologische Ressourcen und Linked Open Data (LOD) aus der collection research und dem objektbezogenen Forschungsdatenmanagement (FDM) nachhaltig zugänglich und interoperabel zu machen. Aktuell fehlt ein Lookup-Werkzeug, das klassische Authority Files (z. B. GND, Getty AAT), community-getriebene Vokabulare (z. B. Wikidata, FactGrid, OpenStreetMap) sowie TS4NFDI- und...",
-    "url": "https://www.nfdi4objects.net/trails/2.7_second_TRAILs/",
     "type": "page",
    "tags": []
   },

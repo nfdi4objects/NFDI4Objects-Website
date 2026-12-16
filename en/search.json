@@ -150,7 +150,7 @@
 
   {
     "title": "All Events",
-    "content": "Home All Events All Events Upcoming events (5) All CC- &amp; TWG-Meetings Workshops Conferences Networking meetings Today CC- &amp; TWG-Meetings 12/15/2026 online Clustermeeting of the CC Experimental archaeology From 9 a.m. to 10 a.m. Workshops 1/21/2027 QGIS workshop for beginners Workshop of the AG Digitalisierung of the Dachverband Archäologischer Studierendenvertretungen e.V. (DASV e.V.) with the support of NFDI4Objects CC- &amp;...",
+    "content": "Home All Events All Events Upcoming events (4) All CC- &amp; TWG-Meetings Workshops Conferences Networking meetings Workshops 1/21/2027 QGIS workshop for beginners Workshop of the AG Digitalisierung of the Dachverband Archäologischer Studierendenvertretungen e.V. (DASV e.V.) with the support of NFDI4Objects CC- &amp; TWG-Meetings 1/21/2027 online Meeting of the CC Objects as information carriers from 14 pm Networking meetings 1/26/2027 –...",
     "url": "https://www.nfdi4objects.net/en/events/",
     "type": "page",
     "tags": []
@@ -270,7 +270,7 @@
 
   {
     "title": "Data Reuse",
-    "content": "Data Reuse Reusing existing data for new research questions re3dragon Tool for 3D reconstruction of archaeological objects and structures. Workflow Tool for Archaeological Experiments Supports structured documentation and analysis of experimental archaeological data. NDP - Münzkabinett Authority File Portal Numismatic standard data as Linked Open Data",
+    "content": "Data Reuse Reusing existing data for new research questions Workflow Tool for Archaeological Experiments Supports structured documentation and analysis of experimental archaeological data. NDP - Münzkabinett Authority File Portal Numismatic standard data as Linked Open Data",
     "url": "https://www.nfdi4objects.net/en/services/reuse/",
     "type": "page",
     "tags": []
@@ -574,7 +574,7 @@
 
   {
     "title": "Objects as information carriers",
-    "content": "Description The cluster aims to establish an open community representing both collecting and editing institutions as well as researchers from disciplines that deal with written artefacts as a material tradition from different areas and periods. The cluster focuses on objects as carriers of (semantic) information that can be expressed in texts, individual letters or signs. The overarching goal is to...",
+    "content": "Description The Cluster functions as an open community, bringing together institutions—such as collections and editorial projects—and researchers from various disciplines focused on artifacts that bear writing or imagery, viewed as material evidence from diverse regions and eras. The first phase centered on objects as carriers of (semantic) information, expressed through texts, individual letters, or other signs. In the second phase,...",
     "url": "https://www.nfdi4objects.net/en/ccs/cc_objects_as_information_carriers/",
     "type": "page",
     "tags": []
@@ -3566,7 +3566,7 @@
 
   {
     "title": "All Events",
-    "content": "Home All Events All Events Upcoming events (5) All CC- &amp; TWG-Meetings Workshops Conferences Networking meetings Today CC- &amp; TWG-Meetings 12/15/2026 online Clustermeeting of the CC Experimental archaeology From 9 a.m. to 10 a.m. Workshops 1/21/2027 QGIS workshop for beginners Workshop of the AG Digitalisierung of the Dachverband Archäologischer Studierendenvertretungen e.V. (DASV e.V.) with the support of NFDI4Objects CC- &amp;...",
+    "content": "Home All Events All Events Upcoming events (4) All CC- &amp; TWG-Meetings Workshops Conferences Networking meetings Workshops 1/21/2027 QGIS workshop for beginners Workshop of the AG Digitalisierung of the Dachverband Archäologischer Studierendenvertretungen e.V. (DASV e.V.) with the support of NFDI4Objects CC- &amp; TWG-Meetings 1/21/2027 online Meeting of the CC Objects as information carriers from 14 pm Networking meetings 1/26/2027 –...",
     "url": "https://www.nfdi4objects.net/en/events/",
     "type": "page",
     "tags": []
@@ -3686,7 +3686,7 @@
 
   {
     "title": "Data Reuse",
-    "content": "Data Reuse Reusing existing data for new research questions re3dragon Tool for 3D reconstruction of archaeological objects and structures. Workflow Tool for Archaeological Experiments Supports structured documentation and analysis of experimental archaeological data. NDP - Münzkabinett Authority File Portal Numismatic standard data as Linked Open Data",
+    "content": "Data Reuse Reusing existing data for new research questions Workflow Tool for Archaeological Experiments Supports structured documentation and analysis of experimental archaeological data. NDP - Münzkabinett Authority File Portal Numismatic standard data as Linked Open Data",
     "url": "https://www.nfdi4objects.net/en/services/reuse/",
     "type": "page",
     "tags": []
@@ -5453,14 +5453,6 @@
   },
 
   {
-    "title": "re3dragon",
-    "content": "Description A lookup and resolve tool for LOD resources Responsible persons: Florian Thiery (LEIZA) / Allard W. Mees (LEIZA) The FAIRification Research Tool re3dragon (REsearch REsource REgistry for DataDragons) provides an online catalogue of Linked Open Data (LOD) resources (e.g., controlled vocabularies, gazetteers). These online resources can be searched using the re3dragon research tool, and the results are output in...",
-    "url": "https://www.nfdi4objects.net/en/services/re3dragon/",
-    "type": "page",
-    "tags": []
-  },
-
-  {
     "title": "Research Software Engineering Toolkits for Knowledge Modelling",
     "content": "Description Verantwortliche: Florian Thiery (LEIZA) / Karsten Tolle (Uni Frankfurt) / Lutz Schubert (CAA-DE) The Research Software Engineering (RSE) Toolkits for Knowledge Modelling describe a collection of RSE Research/FAIRification Tools, whitepapers such as Good Practices, Recommendations or Community Standards, training material, bluepapers such as format descriptions, implementation guidelines or ontologies, including the subject of fuzzy and wobbly semantics. This service...",
     "url": "https://www.nfdi4objects.net/en/services/research-software-engineering-toolkits-for-knowledge-modelling/",
@@ -5624,14 +5616,6 @@
     "title": "From the Field to the Database, Reference Workflows for Deploying and Integrating NFDI4Objects Tools",
     "content": "Description The goal of TRAIL is to support the N4O community in conducting and documenting archaeological fieldwork. The central challenge is that various tools developed within the consortium and to be certified in the future (including iDAI.field, survey2GIS, ArboDat+, etc.) offer complementary but also overlapping functions. These parallel developments have not yet been sufficiently coordinated, which reduces usability and complicates...",
     "url": "https://www.nfdi4objects.net/en/trails/1.4_second_TRAILs/",
-    "type": "page",
-    "tags": []
-  },
-
-  {
-    "title": "Research Registry Resource FAIRification Tool for LOD resources",
-    "content": "Description The TRAIL Research Registry Resource FAIRification Tool for LOD Resources addresses the challenge of making heterogeneous terminological resources and Linked Open Data (LOD) from collection research and object-oriented research data management (FDM) sustainably accessible and interoperable. Currently, there is no lookup tool capable of querying traditional authority files (e.g., GND, Getty AAT), community-driven vocabularies (e.g., Wikidata, FactGrid, OpenStreetMap), as...",
-    "url": "https://www.nfdi4objects.net/en/trails/2.7_second_TRAILs/",
     "type": "page",
     "tags": []
   },

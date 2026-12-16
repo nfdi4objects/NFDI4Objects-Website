@@ -13,14 +13,7 @@
 @prefix nfdicore: <https://nfdi.fiz-karlsruhe.de/ontology#> .
 @prefix n4o: <https://nfdi4objects.net/ontology#> .
 
-<https://nfdi4objects.net/trails/2.7_second_TRAILs>
+<https://nfdi4objects.net/trails/>
     rdf:type nfdicore:Project ;
-    skos:prefLabel "Research Registry Resource FAIRification Tool for LOD resources"@de ;
-    dcterms:date "2026-01-01"^^xsd:date ;
-    foaf:homepage </trails/2.7_second_TRAILs/> ;
-    n4o:relatedTaskArea <https://nfdi4objects.net/areas/ta2> ;
-    n4o:involvedInstitution "leiza" ;
-    n4o:involvedInstitution "institut-fuer-digital-humanities-universitaet-koeln" ;
-    n4o:involvedInstitution "computer-anwendungen-&-quantitative-methoden-in-der-archaeologie-sektion-deutschland" ;
-    n4o:involvedInstitution "frankfurt-big-data-lab-goethe-universität-frankfurt" ;
+    skos:prefLabel ""@ ;
     dcterms:isPartOf <https://nfdi4objects.net> .

@@ -8,10 +8,7 @@
 @prefix nfdicore: <https://nfdi.fiz-karlsruhe.de/ontology#> .
 @prefix n4o: <https://nfdi4objects.net/ontology#> .
 
-<https://nfdi4objects.net/services/re3dragon>
+<https://nfdi4objects.net/services/>
     rdf:type nfdicore:Service ;
-    skos:prefLabel "re3dragon"@de ;
-    foaf:homepage </services/re3dragon/> ;
-    foaf:logo "/assets/images/services/re3dragon-logo2_500px.png" ;
-    n4o:relatedTaskArea <https://nfdi4objects.net/areas/ta2> ;
+    skos:prefLabel ""@ ;
     dcterms:isPartOf <https://nfdi4objects.net> .
