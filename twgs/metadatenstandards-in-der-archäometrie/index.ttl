@@ -13,4 +13,4 @@
     skos:prefLabel "Metadatenstandards in der Archäometrie"@de ;
     dcterms:identifier "TWG 2024.2" ;
     n4o:status "active" ;
-    dcterms:date "2026-12-20 02:58:15 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-21 03:12:47 +0100"^^xsd:date ;.
