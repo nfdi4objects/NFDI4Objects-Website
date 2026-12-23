@@ -11,4 +11,4 @@
 <https://nfdi4objects.net/twgs/twgs_overview>
     rdf:type n4o:Organization ;
     skos:prefLabel "Temporary Working Groups"@de ;
-    dcterms:date "2026-12-22 04:57:40 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-23 04:22:16 +0100"^^xsd:date ;.
