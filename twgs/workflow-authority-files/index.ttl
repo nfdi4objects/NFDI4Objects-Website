@@ -13,4 +13,4 @@
     skos:prefLabel "Workflow Authority Files"@de ;
     dcterms:identifier "TWG 2024.7" ;
     n4o:status "completed" ;
-    dcterms:date "2026-12-29 05:40:19 +0100"^^xsd:date ;.
+    dcterms:date "2026-12-30 04:33:23 +0100"^^xsd:date ;.
